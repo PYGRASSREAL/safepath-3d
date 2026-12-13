@@ -1,0 +1,33 @@
+{
+  "$schema": "https://raw.githubusercontent.com/cognizant-ai-labs/agentic-web/main/schemas/agent-manifest.schema.json",
+  "name": "PyGrassReal Siam Floating Web",
+  "version": "1.0.0",
+  "networks": [
+    {
+      "name": "siam_artisan_3d_village",
+      "front_man": "klong_concierge_agent",
+      "hocon": "./agents/siam_artisan.network.json",
+      "description": "Interactive 3D Siam Floating Market scene builder powered by .py3s single-container assets with real-time 1:1 solid physics collision in the browser.",
+      "tags": [
+        "3d",
+        "spatial-web",
+        "py3s",
+        "physics-collision",
+        "siam-artisan",
+        "webmcp"
+      ]
+    }
+  ],
+  "llm_router": {
+    "provider": "mozilla-otari",
+    "endpoint": "https://api.otari.ai/api/v1",
+    "default_model": "alibaba/qwen3.8-flash",
+    "byok": true
+  },
+  "peer_policy": {
+    "mode": "open"
+  },
+  "allowed_peers": [
+    "*"
+  ]
+}

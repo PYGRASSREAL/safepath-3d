@@ -1,0 +1,50 @@
+# Open Agentic Web - Declarative Multi-Agent Network (Neuro SAN HOCON)
+# Project: PyGrassReal Siam Floating Web (Siam Artisan 3D Agentic Village)
+version = 1
+
+llm_config {
+  model_name = "alibaba/qwen3.8-flash"
+  byok_required = false
+  zero_key_fallback = true
+}
+
+networks {
+  siam_artisan_3d_village {
+    front_man = "klong_concierge_agent"
+    description = "Multi-agent 3D floating market builder inspecting 20 static .py3s binary containers via WebMCP and placing zero-overlap 1:1 physics colliders in the browser."
+
+    agents = [
+      {
+        name = "klong_concierge_agent"
+        role = "front_man"
+        title = "Klong Concierge Director"
+        instructions = "Receive the visitor's Thai or English 3D market request, delegate asset selection to artisan_curator_agent, delegate binary inspection and zero-overlap spatial layout to py3s_physics_agent, and spawn the scene only after Visitor Consent Gate approval."
+        tools = [
+          "artisan_curator_agent",
+          "py3s_physics_agent",
+          "website_spawn_py3s_scene",
+          "website_toggle_collision_mode"
+        ]
+      },
+      {
+        name = "artisan_curator_agent"
+        role = "curator"
+        title = "Siam Artisan Curator"
+        instructions = "Query the 20-item static .py3s catalog across architecture, furniture, nature, and props to assemble a cohesive Thai waterside scene matching the visitor's intent."
+        tools = [
+          "website_list_py3s_catalog"
+        ]
+      },
+      {
+        name = "py3s_physics_agent"
+        role = "physics_verifier"
+        title = ".py3s Binary & Collision Verifier"
+        instructions = "Read the 128-byte PY3S header, verify CRC-32 integrity, inspect embedded 1:1 GLB collider bounds, and compute non-overlapping (x, y, z, yaw) placements with zero collisions."
+        tools = [
+          "website_inspect_py3s_binary",
+          "website_solve_non_overlapping_layout"
+        ]
+      }
+    ]
+  }
+}

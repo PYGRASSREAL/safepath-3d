@@ -1,0 +1,90 @@
+#!/usr/bin/env node
+/**
+ * Conformance validator for PyGrassReal Siam Floating Web.
+ * Verifies .nojekyll, root + .well-known agent-manifest.json, siam_artisan.network.json,
+ * links.json, catalog_20.json, and every .py3s v2.0 binary header & CRC-32 checksum.
+ */
+
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const rootDir = path.resolve(__dirname, '..');
+
+const CRC32_TABLE = (() => {
+  const table = new Uint32Array(256);
+  for (let i = 0; i < 256; i++) {
+    let c = i;
+    for (let b = 0; b < 8; b++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+    table[i] = c >>> 0;
+  }
+  return table;
+})();
+
+function computeContainerCrc32(bytes) {
+  let crc = 0xffffffff;
+  for (let i = 0; i < bytes.length; i++) {
+    const val = (i >= 0x60 && i < 0x68) ? 0 : bytes[i];
+    crc = CRC32_TABLE[(crc ^ val) & 0xff] ^ (crc >>> 8);
+  }
+  return (crc ^ 0xffffffff) >>> 0;
+}
+
+function assert(cond, msg) {
+  if (!cond) {
+    console.error(`[FAIL] ${msg}`);
+    process.exit(1);
+  }
+}
+
+assert(fs.existsSync(path.join(rootDir, '.nojekyll')), 'Missing .nojekyll for GitHub Pages dotfiles');
+
+const rootManifestPath = path.join(rootDir, 'agent-manifest.json');
+const wellKnownManifestPath = path.join(rootDir, '.well-known', 'agent-manifest.json');
+assert(fs.existsSync(rootManifestPath), 'Missing root agent-manifest.json');
+assert(fs.existsSync(wellKnownManifestPath), 'Missing .well-known/agent-manifest.json');
+
+const rootManifest = JSON.parse(fs.readFileSync(rootManifestPath, 'utf8'));
+const wkManifest = JSON.parse(fs.readFileSync(wellKnownManifestPath, 'utf8'));
+
+for (const [label, manifest] of [['root', rootManifest], ['.well-known', wkManifest]]) {
+  assert(Array.isArray(manifest.networks) && manifest.networks.length >= 1, `${label} manifest missing networks[]`);
+  const net = manifest.networks[0];
+  assert(net.name === 'siam_artisan_3d_village', `${label} manifest unexpected network name`);
+  assert(typeof net.front_man === 'string' && net.front_man.length > 0, `${label} manifest missing front_man`);
+  const resolvedNetworkPath = path.resolve(
+    label === 'root' ? rootDir : path.join(rootDir, '.well-known'),
+    net.hocon
+  );
+  assert(fs.existsSync(resolvedNetworkPath), `${label} manifest hocon target missing: ${resolvedNetworkPath}`);
+}
+
+const networkJson = JSON.parse(fs.readFileSync(path.join(rootDir, 'agents', 'siam_artisan.network.json'), 'utf8'));
+assert(networkJson.front_man === 'klong_concierge_agent', 'Network front_man mismatch');
+assert(Array.isArray(networkJson.agents) && networkJson.agents.length === 3, 'Expected 3 agents in network');
+assert(networkJson.agents.some((a) => a.name === networkJson.front_man), 'front_man not present in agents[]');
+for (const ag of networkJson.agents) {
+  assert(ag.function && ag.function.parameters, `Agent ${ag.name} missing function.parameters schema`);
+}
+
+const linksJson = JSON.parse(fs.readFileSync(path.join(rootDir, 'agents', 'links.json'), 'utf8'));
+assert(linksJson.network === networkJson.networkName, 'links.json network name mismatch');
+
+const catalog = JSON.parse(fs.readFileSync(path.join(rootDir, 'agents', 'catalog_20.json'), 'utf8'));
+assert(catalog.totalAssets === 20 && catalog.assets.length === 20, 'catalog_20.json must contain 20 assets');
+
+for (const asset of catalog.assets) {
+  const filePath = path.join(rootDir, asset.py3sUrl.replace(/^\.\//, ''));
+  assert(fs.existsSync(filePath), `Missing .py3s file: ${filePath}`);
+  const buf = new Uint8Array(fs.readFileSync(filePath));
+  assert(buf.length >= 128, `Buffer < 128 bytes: ${asset.slug}`);
+  const magic = String.fromCharCode(buf[0], buf[1], buf[2], buf[3]);
+  assert(magic === 'PY3S', `Invalid PY3S magic on ${asset.slug}`);
+  const dv = new DataView(buf.buffer, buf.byteOffset, buf.byteLength);
+  const storedCrc = dv.getUint32(0x60, true);
+  const actualCrc = computeContainerCrc32(buf);
+  assert(storedCrc === actualCrc, `CRC-32 mismatch on ${asset.slug}`);
+}
+
+console.log('[PASS] All Open Agentic Web manifests, network JSON, links.json, and 20 .py3s containers verified!');

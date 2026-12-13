@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PyGrassReal Siam Floating Web | Open Agentic 3D Spatial Village</title>
+  <link rel="icon" type="image/png" href="./assets/pygrassreal-logo.png" />
+  <link rel="stylesheet" href="./css/style.css" />
+
+  <!-- Three.js r128 + OrbitControls + GLTFLoader -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+  <!-- Top Navigation & Mode Switches -->
+  <header class="top-bar">
+    <div class="brand">
+      <img src="./assets/pygrassreal-logo.png" alt="PyGrassReal Logo" />
+      <div>
+        <div class="brand-title">PyGrassReal Siam Floating Web</div>
+        <div class="brand-sub">Open Agentic Web • 20 Static <code>.py3s</code> (3DGS + 1:1 Collider)</div>
+      </div>
+    </div>
+
+    <div class="top-center">
+      <div class="seg-group" title="Switch between Agent Design Camera and Playable Collision Test">
+        <button type="button" class="seg-btn active" data-app-mode="design">🧭 Agent Design</button>
+        <button type="button" class="seg-btn" data-app-mode="play">🎮 Play &amp; Test Collision</button>
+      </div>
+
+      <div class="seg-group" title="Switch .py3s Layer View: 3DGS Solid / 1:1 Collider X-Ray / Print 3D Slicer Preview">
+        <button type="button" class="seg-btn active" data-physics-mode="solid">🧱 Solid (.py3s)</button>
+        <button type="button" class="seg-btn" data-physics-mode="xray">🔬 Collider X-Ray</button>
+        <button type="button" class="seg-btn" data-physics-mode="print3d">🖨️ Print 3D</button>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <button type="button" class="nav-pill" id="btn-open-story">📖 Story</button>
+      <button type="button" class="nav-pill" id="btn-open-manifest">📄 Manifest JSON</button>
+      <button type="button" class="nav-pill" id="btn-open-graph">🕸️ Agent Graph</button>
+      <button type="button" class="nav-pill" id="btn-open-byok"><span id="byok-status-badge">⚡ Zero-Key Demo</span></button>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="workspace">
+    <section class="viewport-wrap">
+      <div id="threejs-viewport"></div>
+
+      <div class="hud-stats" id="hud-scene-stats">📦 Loading Siam Floating Market...</div>
+      <div class="drop-hint">💡 Tip: Drag &amp; drop any <code>.py3s</code> file onto the 3D pier to inspect its binary header &amp; collider live.</div>
+      <div class="collision-telemetry" id="collision-telemetry"></div>
+
+      <!-- Selected .py3s Inspector Pill -->
+      <div class="inspector-pill" id="py3s-inspector-pill">
+        <div class="insp-head">
+          <span id="insp-title">📦 .py3s Inspector</span>
+          <button type="button" class="btn-secondary" id="btn-insp-close" style="padding:2px 8px;">✕</button>
+        </div>
+        <div class="insp-meta" id="insp-meta"></div>
+        <div class="insp-actions">
+          <button type="button" class="btn-primary" id="btn-insp-download">⬇ Download .py3s</button>
+          <button type="button" class="btn-secondary" id="btn-insp-stl">🖨️ Export .STL</button>
+        </div>
+      </div>
+
+      <!-- Play Mode WASD Touch/Click HUD -->
+      <div class="wasd-hud" id="wasd-hud">
+        <div class="wasd-title">🎮 WASD / Shift / Space</div>
+        <div class="wasd-row">
+          <button type="button" class="wasd-btn" data-wasd-key="w" onpointerdown="SiamCharacter.setVirtualKey('w', true)" onpointerup="SiamCharacter.setVirtualKey('w', false)" onpointerleave="SiamCharacter.setVirtualKey('w', false)">W</button>
+        </div>
+        <div class="wasd-row">
+          <button type="button" class="wasd-btn" data-wasd-key="a" onpointerdown="SiamCharacter.setVirtualKey('a', true)" onpointerup="SiamCharacter.setVirtualKey('a', false)" onpointerleave="SiamCharacter.setVirtualKey('a', false)">A</button>
+          <button type="button" class="wasd-btn" data-wasd-key="s" onpointerdown="SiamCharacter.setVirtualKey('s', true)" onpointerup="SiamCharacter.setVirtualKey('s', false)" onpointerleave="SiamCharacter.setVirtualKey('s', false)">S</button>
+          <button type="button" class="wasd-btn" data-wasd-key="d" onpointerdown="SiamCharacter.setVirtualKey('d', true)" onpointerup="SiamCharacter.setVirtualKey('d', false)" onpointerleave="SiamCharacter.setVirtualKey('d', false)">D</button>
+        </div>
+        <div class="wasd-row">
+          <button type="button" class="wasd-btn" data-wasd-key="shift" style="padding:0 7px;" onpointerdown="SiamCharacter.setVirtualKey('shift', true)" onpointerup="SiamCharacter.setVirtualKey('shift', false)" onpointerleave="SiamCharacter.setVirtualKey('shift', false)">SHIFT</button>
+          <button type="button" class="wasd-btn" data-wasd-key="space" style="padding:0 7px;" onpointerdown="SiamCharacter.setVirtualKey('space', true)">SPACE</button>
+        </div>
+        <div class="wasd-row">
+          <button type="button" class="wasd-btn" id="btn-cam-toggle" style="padding:0 7px;" onclick="SiamCharacter.toggleCamera()">📷 Follow (C)</button>
+          <button type="button" class="wasd-btn" style="padding:0 7px;" onclick="SiamCharacter.warpHome()">🏠 Home (H)</button>
+        </div>
+      </div>
+
+      <!-- Bottom 20-Item Catalog Dock -->
+      <div class="catalog-dock" id="catalog-dock">
+        <div class="catalog-bar">
+          <div class="cat-tabs">
+            <button type="button" class="cat-tab active" data-cat-tab="all">All 20 (.py3s)</button>
+            <button type="button" class="cat-tab" data-cat-tab="architecture">🏛️ Architecture (5)</button>
+            <button type="button" class="cat-tab" data-cat-tab="furniture">🪑 Furniture (5)</button>
+            <button type="button" class="cat-tab" data-cat-tab="nature">🌿 Nature (5)</button>
+            <button type="button" class="cat-tab" data-cat-tab="props">🏮 Props (5)</button>
+          </div>
+          <button type="button" class="cat-tab" id="btn-toggle-dock">🎒 Hide Catalog ▼</button>
+        </div>
+        <div class="catalog-grid" id="catalog-dock-grid"></div>
+      </div>
+    </section>
+
+    <!-- Right Panel: Multi-Agent Runtime & Execution Trace -->
+    <aside class="agent-panel">
+      <div class="panel-head">
+        <div class="panel-title">🤖 Multi-Agent Studio &amp; Trace</div>
+        <button type="button" class="btn-secondary" id="btn-clear-scene" style="padding:4px 9px;font-size:11px;">🧹 Clear</button>
+      </div>
+
+      <div class="preset-grid">
+        <button type="button" class="preset-btn" data-preset-prompt="จัดลานศาลาตลาดน้ำริมคลองและร้านหัตถกรรม 8 ชิ้น">🏛️ ลานศาลาตลาดน้ำ (8 ชิ้น)</button>
+        <button type="button" class="preset-btn" data-preset-prompt="สร้างสะพานไม้ ม้านั่ง และตั่งไม้ไผ่สำหรับทดสอบกระโดดชน">🌉 สะพาน+ด่านทดสอบชน</button>
+        <button type="button" class="preset-btn" data-preset-prompt="จัดตลาดน้ำงานหัตถกรรมยามค่ำเต็มรูปแบบ 14 ชิ้น">🏮 ตลาดน้ำเต็มรูปแบบ (14 ชิ้น)</button>
+        <button type="button" class="preset-btn" data-preset-prompt="จัดมุมสวนบัวหลวงมินิมอลริมตลิ่ง">🪷 สวนบัวหลวงมินิมอล</button>
+      </div>
+
+      <div class="trace-stream" id="agent-trace-stream"></div>
+
+      <form class="prompt-form" id="agent-prompt-form">
+        <input type="text" id="agent-prompt-input" placeholder="สั่ง Agent จัดตลาดน้ำ (ไทย / EN)..." autocomplete="off" />
+        <button type="submit" class="btn-primary" id="btn-agent-send">Run ↵</button>
+      </form>
+    </aside>
+  </main>
+
+  <!-- Modal: Visitor Consent Gate -->
+  <div class="modal-backdrop" id="consent-modal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2>🛡️ Visitor Consent Gate — Approve 3D Scene Hydration</h2>
+      </div>
+      <p style="font-size:12.5px;color:#cbd5e1;margin-top:0;">
+        Agent <code id="consent-agent-name"></code> at origin <code id="consent-origin"></code> requests permission to hydrate verified <code>.py3s</code> containers into the Three.js scene.
+      </p>
+      <div class="consent-stats" id="consent-stats"></div>
+      <div class="consent-list" id="consent-asset-list"></div>
+      <label style="display:flex;align-items:center;gap:8px;font-size:12px;color:#cbd5e1;margin-bottom:14px;">
+        <input type="checkbox" id="consent-remember-session" />
+        Remember my approval for this browser session
+      </label>
+      <div style="display:flex;justify-content:flex-end;gap:10px;">
+        <button type="button" class="btn-secondary" id="btn-consent-deny">✕ Deny</button>
+        <button type="button" class="btn-primary" id="btn-consent-approve">✅ Approve &amp; Hydrate Scene</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: BYOK Settings -->
+  <div class="modal-backdrop" id="byok-modal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2>⚙ AI Model Settings (Client-Side BYOK)</h2>
+        <button type="button" class="btn-secondary" id="btn-byok-close">✕</button>
+      </div>
+      <p id="byok-help-text" style="font-size:12px;color:#cbd5e1;margin-top:0;"></p>
+      <div class="form-field">
+        <label for="byok-provider">Provider / Gateway</label>
+        <select id="byok-provider">
+          <option value="local_demo">⚡ Zero-Key Local Agent Engine (Free Demo)</option>
+          <option value="otari">🦊 Mozilla Otari (Recommended)</option>
+          <option value="gemini">✨ Google Gemini (OpenAI-Compat)</option>
+          <option value="openrouter">🌐 OpenRouter</option>
+          <option value="ollama">💻 Ollama (Localhost)</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label for="byok-endpoint">API Base URL</label>
+        <input type="text" id="byok-endpoint" placeholder="https://api.otari.ai/api/v1" />
+      </div>
+      <div class="form-field">
+        <label for="byok-model">Model ID</label>
+        <input type="text" id="byok-model" placeholder="alibaba/qwen3.8-flash" />
+      </div>
+      <div class="form-field">
+        <label for="byok-api-key">API Key (Stored strictly in browser localStorage)</label>
+        <input type="password" id="byok-api-key" placeholder="Paste your personal Otari / Gemini / OpenRouter key..." />
+      </div>
+      <div style="display:flex;justify-content:space-between;gap:10px;margin-top:12px;">
+        <button type="button" class="btn-secondary" id="btn-byok-clear">🗑️ Clear Stored Key</button>
+        <button type="button" class="btn-primary" id="btn-byok-save">💾 Save BYOK Settings</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Manifest & Network JSON Viewer -->
+  <div class="modal-backdrop" id="manifest-modal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2>📄 Open Agentic Web Specification Files</h2>
+        <button type="button" class="btn-secondary" data-close-modal="manifest-modal">✕</button>
+      </div>
+      <p style="font-size:12px;color:#cbd5e1;margin-top:0;">
+        Exposed publicly at <code>/.well-known/agent-manifest.json</code> and <code>./agent-manifest.json</code>.
+      </p>
+      <h4 style="margin:8px 0 4px;color:var(--gold-light);font-size:12.5px;">agent-manifest.json</h4>
+      <pre class="json-box" id="manifest-json-viewer"></pre>
+      <h4 style="margin:12px 0 4px;color:var(--gold-light);font-size:12.5px;">agents/siam_artisan.network.json</h4>
+      <pre class="json-box" id="network-json-viewer"></pre>
+    </div>
+  </div>
+
+  <!-- Modal: Agent Graph -->
+  <div class="modal-backdrop" id="graph-modal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2>🕸️ Declarative Multi-Agent Network Graph</h2>
+        <button type="button" class="btn-secondary" data-close-modal="graph-modal">✕</button>
+      </div>
+      <div class="graph-flow">
+        <div class="graph-node">
+          <h4>🧭 klong_concierge_agent</h4>
+          <div><strong>Role:</strong> <code>front_man</code></div>
+          <p>Orchestrates visitor requests, triggers Visitor Consent Gate, and controls 3D scene hydration.</p>
+        </div>
+        <div class="graph-node">
+          <h4>🪷 artisan_curator_agent</h4>
+          <div><strong>Tool:</strong> <code>website_list_py3s_catalog</code></div>
+          <p>Selects cohesive Thai Floating Market assets from 20 static <code>.py3s</code> containers.</p>
+        </div>
+        <div class="graph-node">
+          <h4>🧱 py3s_physics_agent</h4>
+          <div><strong>Tools:</strong> <code>website_inspect_py3s_binary</code>, <code>website_solve_non_overlapping_layout</code></div>
+          <p>Unpacks 128-byte headers, verifies CRC-32, and solves zero-overlap 1:1 collider layouts.</p>
+        </div>
+      </div>
+      <p style="font-size:12px;color:var(--muted);margin-bottom:0;">
+        Network config compiled from <code>agents/siam_artisan.hocon</code> → <code>agents/siam_artisan.network.json</code>.
+      </p>
+    </div>
+  </div>
+
+  <!-- Modal: Village Story -->
+  <div class="modal-backdrop" id="story-modal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2>📖 Story: Siam Artisan 3D Agentic Village</h2>
+        <button type="button" class="btn-secondary" data-close-modal="story-modal">✕</button>
+      </div>
+      <p style="font-size:13px;line-height:1.6;color:#e2e8f0;">
+        Traditional 3D Gaussian Splatting files (<code>.ply</code>) are massive (50–200 MB) and act like <strong>ghosts</strong>—characters walk straight through walls and furniture.
+      </p>
+      <p style="font-size:13px;line-height:1.6;color:#e2e8f0;">
+        <strong>PyGrassReal Siam Floating Web</strong> brings an open-source multi-agent village to life in your browser using <strong>20 static <code>.py3s</code> containers</strong> (IANA: <code>model/vnd.pygrassreal.py3s</code>). Each tiny KB-scale file unifies 3DGS visuals, a <strong>1:1 watertight GLB physics collider</strong>, and a CRC-32 integrity checksum—so browser agents can verify, assemble, and let you walk &amp; collide inside a Thai floating market with zero server cost.
+      </p>
+    </div>
+  </div>
+
+  <!-- App Modules -->
+  <script src="./js/webmcp/py3s-codec.js"></script>
+  <script src="./js/webmcp/py3s-webmcp-tools.js"></script>
+  <script src="./js/runtime/consent-gate.js"></script>
+  <script src="./js/byok-settings.js"></script>
+  <script src="./js/runtime/agent-runtime.js"></script>
+  <script src="./js/scene3d.js"></script>
+  <script src="./js/character.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

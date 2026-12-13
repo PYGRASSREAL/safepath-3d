@@ -1,0 +1,874 @@
+{
+  "schemaVersion": "1.0.0",
+  "format": "model/vnd.pygrassreal.py3s",
+  "totalAssets": 20,
+  "categories": [
+    "architecture",
+    "furniture",
+    "nature",
+    "props"
+  ],
+  "assets": [
+    {
+      "id": "01",
+      "slug": "01_thai_sala_pavilion",
+      "name": "Teak Sala Pavilion",
+      "nameTh": "ศาลาไม้สักริมน้ำ",
+      "shortName": "Sala Pavilion",
+      "icon": "🏛️",
+      "category": "architecture",
+      "tags": [
+        "sala",
+        "pavilion",
+        "centerpiece",
+        "thai",
+        "architecture",
+        "ศาลา"
+      ],
+      "py3sUrl": "./assets/models_py3s/01_thai_sala_pavilion.py3s",
+      "thumbnailUrl": "./assets/thumbnails/01_thai_sala_pavilion.svg",
+      "fileSizeBytes": 107403,
+      "splatBytes": 92672,
+      "colliderGlbBytes": 12436,
+      "estimatedRawPlyBytes": 755516,
+      "splatCount": 2896,
+      "dimensions": [
+        3.4,
+        3.4,
+        3.4
+      ],
+      "bounds": {
+        "min": [
+          -1.7,
+          0.0,
+          -1.7
+        ],
+        "max": [
+          1.7,
+          3.4,
+          1.7
+        ]
+      },
+      "walkableTop": true,
+      "emitsLight": false,
+      "containerCrc32Hex": "0xC29FEA40"
+    },
+    {
+      "id": "02",
+      "slug": "02_wooden_canal_bridge",
+      "name": "Arched Canal Bridge",
+      "nameTh": "สะพานไม้ข้ามคลอง",
+      "shortName": "Canal Bridge",
+      "icon": "🌉",
+      "category": "architecture",
+      "tags": [
+        "bridge",
+        "walkable",
+        "steps",
+        "canal",
+        "สะพาน"
+      ],
+      "py3sUrl": "./assets/models_py3s/02_wooden_canal_bridge.py3s",
+      "thumbnailUrl": "./assets/thumbnails/02_wooden_canal_bridge.svg",
+      "fileSizeBytes": 88099,
+      "splatBytes": 70432,
+      "colliderGlbBytes": 15088,
+      "estimatedRawPlyBytes": 591112,
+      "splatCount": 2201,
+      "dimensions": [
+        3.55,
+        0.985,
+        1.56
+      ],
+      "bounds": {
+        "min": [
+          -1.775,
+          0.0,
+          -0.78
+        ],
+        "max": [
+          1.775,
+          0.985,
+          0.78
+        ]
+      },
+      "walkableTop": true,
+      "emitsLight": false,
+      "containerCrc32Hex": "0xE5EAFD5D"
+    },
+    {
+      "id": "03",
+      "slug": "03_market_arch_gate",
+      "name": "Siam Market Arch Gate",
+      "nameTh": "ซุ้มประตูตลาดน้ำ",
+      "shortName": "Arch Gate",
+      "icon": "⛩️",
+      "category": "architecture",
+      "tags": [
+        "gate",
+        "arch",
+        "entrance",
+        "thai",
+        "ซุ้มประตู"
+      ],
+      "py3sUrl": "./assets/models_py3s/03_market_arch_gate.py3s",
+      "thumbnailUrl": "./assets/thumbnails/03_market_arch_gate.svg",
+      "fileSizeBytes": 37129,
+      "splatBytes": 29952,
+      "colliderGlbBytes": 5340,
+      "estimatedRawPlyBytes": 248148,
+      "splatCount": 936,
+      "dimensions": [
+        3.1,
+        3.17,
+        1.05
+      ],
+      "bounds": {
+        "min": [
+          -1.55,
+          0.0,
+          -0.525
+        ],
+        "max": [
+          1.55,
+          3.17,
+          0.525
+        ]
+      },
+      "walkableTop": false,
+      "emitsLight": false,
+      "containerCrc32Hex": "0x7D0F34C1"
+    },
+    {
+      "id": "04",
+      "slug": "04_bamboo_vendor_stall",
+      "name": "Bamboo Vendor Stall",
+      "nameTh": "แผงร้านค้าไม้ไผ่",
+      "shortName": "Vendor Stall",
+      "icon": "🏪",
+      "category": "architecture",
+      "tags": [
+        "stall",
+        "shop",
+        "market",
+        "bamboo",
+        "ร้านค้า"
+      ],
+      "py3sUrl": "./assets/models_py3s/04_bamboo_vendor_stall.py3s",
+      "thumbnailUrl": "./assets/thumbnails/04_bamboo_vendor_stall.svg",
+      "fileSizeBytes": 54617,
+      "splatBytes": 42976,
+      "colliderGlbBytes": 9660,
+      "estimatedRawPlyBytes": 362044,
+      "splatCount": 1343,
+      "dimensions": [
+        2.35,
+        2.62,
+        1.65
+      ],
+      "bounds": {
+        "min": [
+          -1.175,
+          0.0,
+          -0.825
+        ],
+        "max": [
+          1.175,
+          2.62,
+          0.825
+        ]
+      },
+      "walkableTop": false,
+      "emitsLight": false,
+      "containerCrc32Hex": "0xC268A499"
+    },
+    {
+      "id": "05",
+      "slug": "05_carved_wooden_dock_post",
+      "name": "Carved Pier Mooring Post",
+      "nameTh": "เสาเทียบเรือไม้แกะสลัก",
+      "shortName": "Dock Post",
+      "icon": "⚓",
+      "category": "architecture",
+      "tags": [
+        "dock",
+        "pier",
+        "post",
+        "sign",
+        "ท่าน้ำ"
+      ],
+      "py3sUrl": "./assets/models_py3s/05_carved_wooden_dock_post.py3s",
+      "thumbnailUrl": "./assets/thumbnails/05_carved_wooden_dock_post.svg",
+      "fileSizeBytes": 21677,
+      "splatBytes": 14432,
+      "colliderGlbBytes": 5364,
+      "estimatedRawPlyBytes": 127940,
+      "splatCount": 451,
+      "dimensions": [
+        0.95,
+        2.19,
+        0.65
+      ],
+      "bounds": {
+        "min": [
+          -0.475,
+          0.0,
+          -0.325
+        ],
+        "max": [
+          0.475,
+          2.19,
+          0.325
+        ]
+      },
+      "walkableTop": false,
+      "emitsLight": false,
+      "containerCrc32Hex": "0x64D297BD"
+    },
+    {
+      "id": "06",
+      "slug": "06_teak_low_table",
+      "name": "Teak Craftsman Table",
+      "nameTh": "โต๊ะเตี้ยไม้สัก",
+      "shortName": "Teak Table",
+      "icon": "🪵",
+      "category": "furniture",
+      "tags": [
+        "table",
+        "teak",
+        "seating",
+        "dining",
+        "โต๊ะ"
+      ],
+      "py3sUrl": "./assets/models_py3s/06_teak_low_table.py3s",
+      "thumbnailUrl": "./assets/thumbnails/06_teak_low_table.svg",
+      "fileSizeBytes": 21483,
+      "splatBytes": 13856,
+      "colliderGlbBytes": 5720,
+      "estimatedRawPlyBytes": 124544,
+      "splatCount": 433,
+      "dimensions": [
+        1.38,
+        0.51,
+        0.88
+      ],
+      "bounds": {
+        "min": [
+          -0.69,
+          0.0,
+          -0.44
+        ],
+        "max": [
+          0.69,
+          0.51,
+          0.44
+        ]
+      },
+      "walkableTop": true,
+      "emitsLight": false,
+      "containerCrc32Hex": "0x8F1A43CF"
+    },
+    {
+      "id": "07",
+      "slug": "07_reed_mat_cushion_set",
+      "name": "Reed Mat & Cushion Set",
+      "nameTh": "ชุดเสื่อกกและหมอนขวาน",
+      "shortName": "Reed Mat",
+      "icon": "🛋️",
+      "category": "furniture",
+      "tags": [
+        "mat",
+        "cushion",
+        "seating",
+        "relax",
+        "เสื่อ"
+      ],
+      "py3sUrl": "./assets/models_py3s/07_reed_mat_cushion_set.py3s",
+      "thumbnailUrl": "./assets/thumbnails/07_reed_mat_cushion_set.svg",
+      "fileSizeBytes": 31479,
+      "splatBytes": 24832,
+      "colliderGlbBytes": 4784,
+      "estimatedRawPlyBytes": 206800,
+      "splatCount": 776,
+      "dimensions": [
+        1.75,
+        0.36,
+        1.45
+      ],
+      "bounds": {
+        "min": [
+          -0.875,
+          0.0,
+          -0.725
+        ],
+        "max": [
+          0.875,
+          0.36,
+          0.725
+        ]
+      },
+      "walkableTop": true,
+      "emitsLight": false,
+      "containerCrc32Hex": "0xABD9876D"
+    },
+    {
+      "id": "08",
+      "slug": "08_carved_thai_bench",
+      "name": "Carved Waterside Bench",
+      "nameTh": "ม้านั่งไม้แกะสลัก",
+      "shortName": "Thai Bench",
+      "icon": "🪑",
+      "category": "furniture",
+      "tags": [
+        "bench",
+        "walkable",
+        "seating",
+        "jump",
+        "ม้านั่ง"
+      ],
+      "py3sUrl": "./assets/models_py3s/08_carved_thai_bench.py3s",
+      "thumbnailUrl": "./assets/thumbnails/08_carved_thai_bench.svg",
+      "fileSizeBytes": 24999,
+      "splatBytes": 18368,
+      "colliderGlbBytes": 4784,
+      "estimatedRawPlyBytes": 156704,
+      "splatCount": 574,
+      "dimensions": [
+        1.55,
+        0.945,
+        0.58
+      ],
+      "bounds": {
+        "min": [
+          -0.775,
+          0.0,
+          -0.29
+        ],
+        "max": [
+          0.775,
+          0.945,
+          0.29
+        ]
+      },
+      "walkableTop": true,
+      "emitsLight": false,
+      "containerCrc32Hex": "0x98B7AC08"
+    },
+    {
+      "id": "09",
+      "slug": "09_craft_display_shelf",
+      "name": "Artisan Display Shelf",
+      "nameTh": "ชั้นวางงานหัตถกรรม",
+      "shortName": "Craft Shelf",
+      "icon": "🗄️",
+      "category": "furniture",
+      "tags": [
+        "shelf",
+        "craft",
+        "display",
+        "shop",
+        "ชั้นวาง"
+      ],
+      "py3sUrl": "./assets/models_py3s/09_craft_display_shelf.py3s",
+      "thumbnailUrl": "./assets/thumbnails/09_craft_display_shelf.svg",
+      "fileSizeBytes": 44009,
+      "splatBytes": 33920,
+      "colliderGlbBytes": 8168,
+      "estimatedRawPlyBytes": 287384,
+      "splatCount": 1060,
+      "dimensions": [
+        1.46,
+        1.75,
+        0.52
+      ],
+      "bounds": {
+        "min": [
+          -0.73,
+          0.0,
+          -0.26
+        ],
+        "max": [
+          0.73,
+          1.75,
+          0.26
+        ]
+      },
+      "walkableTop": false,
+      "emitsLight": false,
+      "containerCrc32Hex": "0x4F693C2A"
+    },
+    {
+      "id": "10",
+      "slug": "10_bamboo_daybed_tang",
+      "name": "Bamboo Daybed (Tang)",
+      "nameTh": "ตั่งไม้ไผ่ริมน้ำ",
+      "shortName": "Bamboo Tang",
+      "icon": "🛏️",
+      "category": "furniture",
+      "tags": [
+        "daybed",
+        "tang",
+        "walkable",
+        "bamboo",
+        "ตั่ง"
+      ],
+      "py3sUrl": "./assets/models_py3s/10_bamboo_daybed_tang.py3s",
+      "thumbnailUrl": "./assets/thumbnails/10_bamboo_daybed_tang.svg",
+      "fileSizeBytes": 31865,
+      "splatBytes": 22080,
+      "colliderGlbBytes": 7812,
+      "estimatedRawPlyBytes": 194556,
+      "splatCount": 690,
+      "dimensions": [
+        1.85,
+        0.74,
+        1.25
+      ],
+      "bounds": {
+        "min": [
+          -0.925,
+          0.0,
+          -0.625
+        ],
+        "max": [
+          0.925,
+          0.74,
+          0.625
+        ]
+      },
+      "walkableTop": true,
+      "emitsLight": false,
+      "containerCrc32Hex": "0x127132D0"
+    },
+    {
+      "id": "11",
+      "slug": "11_lotus_terracotta_basin",
+      "name": "Sacred Lotus Basin",
+      "nameTh": "อ่างดินเผาบัวหลวง",
+      "shortName": "Lotus Basin",
+      "icon": "🪷",
+      "category": "nature",
+      "tags": [
+        "lotus",
+        "garden",
+        "water",
+        "zen",
+        "บัวหลวง"
+      ],
+      "py3sUrl": "./assets/models_py3s/11_lotus_terracotta_basin.py3s",
+      "thumbnailUrl": "./assets/thumbnails/11_lotus_terracotta_basin.svg",
+      "fileSizeBytes": 18172,
+      "splatBytes": 9376,
+      "colliderGlbBytes": 7160,
+      "estimatedRawPlyBytes": 94144,
+      "splatCount": 293,
+      "dimensions": [
+        1.04,
+        0.9,
+        1.04
+      ],
+      "bounds": {
+        "min": [
+          -0.52,
+          0.0,
+          -0.52
+        ],
+        "max": [
+          0.52,
+          0.9,
+          0.52
+        ]
+      },
+      "walkableTop": false,
+      "emitsLight": false,
+      "containerCrc32Hex": "0x01DC119A"
+    },
+    {
+      "id": "12",
+      "slug": "12_banana_clump",
+      "name": "Tropical Banana Clump",
+      "nameTh": "กอกล้วยริมคลอง",
+      "shortName": "Banana Tree",
+      "icon": "🌴",
+      "category": "nature",
+      "tags": [
+        "banana",
+        "tree",
+        "garden",
+        "nature",
+        "กอกล้วย"
+      ],
+      "py3sUrl": "./assets/models_py3s/12_banana_clump.py3s",
+      "thumbnailUrl": "./assets/thumbnails/12_banana_clump.svg",
+      "fileSizeBytes": 39442,
+      "splatBytes": 27328,
+      "colliderGlbBytes": 10336,
+      "estimatedRawPlyBytes": 242800,
+      "splatCount": 854,
+      "dimensions": [
+        1.905,
+        1.84,
+        0.87
+      ],
+      "bounds": {
+        "min": [
+          -0.9525,
+          0.0,
+          -0.435
+        ],
+        "max": [
+          0.9525,
+          1.84,
+          0.435
+        ]
+      },
+      "walkableTop": false,
+      "emitsLight": false,
+      "containerCrc32Hex": "0xE57965F9"
+    },
+    {
+      "id": "13",
+      "slug": "13_frangipani_pot",
+      "name": "Potted Frangipani Tree",
+      "nameTh": "กระถางต้นลีลาวดี",
+      "shortName": "Frangipani",
+      "icon": "🌺",
+      "category": "nature",
+      "tags": [
+        "flower",
+        "tree",
+        "garden",
+        "pot",
+        "ลีลาวดี"
+      ],
+      "py3sUrl": "./assets/models_py3s/13_frangipani_pot.py3s",
+      "thumbnailUrl": "./assets/thumbnails/13_frangipani_pot.svg",
+      "fileSizeBytes": 23659,
+      "splatBytes": 14368,
+      "colliderGlbBytes": 7524,
+      "estimatedRawPlyBytes": 133924,
+      "splatCount": 449,
+      "dimensions": [
+        1.16,
+        1.975,
+        1.16
+      ],
+      "bounds": {
+        "min": [
+          -0.58,
+          0.0,
+          -0.58
+        ],
+        "max": [
+          0.58,
+          1.975,
+          0.58
+        ]
+      },
+      "walkableTop": false,
+      "emitsLight": false,
+      "containerCrc32Hex": "0x2187C7F2"
+    },
+    {
+      "id": "14",
+      "slug": "14_moss_river_rock_cluster",
+      "name": "Mossy Canal Rock Cluster",
+      "nameTh": "โขดหินมอสริมตลิ่ง",
+      "shortName": "River Rocks",
+      "icon": "🪨",
+      "category": "nature",
+      "tags": [
+        "rock",
+        "moss",
+        "garden",
+        "canal",
+        "โขดหิน"
+      ],
+      "py3sUrl": "./assets/models_py3s/14_moss_river_rock_cluster.py3s",
+      "thumbnailUrl": "./assets/thumbnails/14_moss_river_rock_cluster.svg",
+      "fileSizeBytes": 23543,
+      "splatBytes": 17984,
+      "colliderGlbBytes": 3844,
+      "estimatedRawPlyBytes": 150908,
+      "splatCount": 562,
+      "dimensions": [
+        1.24,
+        0.72,
+        0.83
+      ],
+      "bounds": {
+        "min": [
+          -0.62,
+          0.0,
+          -0.415
+        ],
+        "max": [
+          0.62,
+          0.72,
+          0.415
+        ]
+      },
+      "walkableTop": false,
+      "emitsLight": false,
+      "containerCrc32Hex": "0x3FFB95DD"
+    },
+    {
+      "id": "15",
+      "slug": "15_ornamental_bamboo_planter",
+      "name": "Golden Bamboo Planter",
+      "nameTh": "กระถางกอไผ่สีสุก",
+      "shortName": "Bamboo Pot",
+      "icon": "🎋",
+      "category": "nature",
+      "tags": [
+        "bamboo",
+        "garden",
+        "green",
+        "planter",
+        "กอไผ่"
+      ],
+      "py3sUrl": "./assets/models_py3s/15_ornamental_bamboo_planter.py3s",
+      "thumbnailUrl": "./assets/thumbnails/15_ornamental_bamboo_planter.svg",
+      "fileSizeBytes": 39047,
+      "splatBytes": 26496,
+      "colliderGlbBytes": 10624,
+      "estimatedRawPlyBytes": 237216,
+      "splatCount": 828,
+      "dimensions": [
+        1.15,
+        2.225,
+        0.65
+      ],
+      "bounds": {
+        "min": [
+          -0.575,
+          0.0,
+          -0.325
+        ],
+        "max": [
+          0.575,
+          2.225,
+          0.325
+        ]
+      },
+      "walkableTop": false,
+      "emitsLight": false,
+      "containerCrc32Hex": "0x9093E330"
+    },
+    {
+      "id": "16",
+      "slug": "16_woven_thai_lantern",
+      "name": "Woven Bamboo Lantern",
+      "nameTh": "เสาโคมไฟสานไม้ไผ่",
+      "shortName": "Thai Lantern",
+      "icon": "🏮",
+      "category": "props",
+      "tags": [
+        "lantern",
+        "light",
+        "night",
+        "warm",
+        "โคมไฟ"
+      ],
+      "py3sUrl": "./assets/models_py3s/16_woven_thai_lantern.py3s",
+      "thumbnailUrl": "./assets/thumbnails/16_woven_thai_lantern.svg",
+      "fileSizeBytes": 17886,
+      "splatBytes": 10720,
+      "colliderGlbBytes": 5336,
+      "estimatedRawPlyBytes": 99088,
+      "splatCount": 335,
+      "dimensions": [
+        0.68,
+        2.24,
+        0.68
+      ],
+      "bounds": {
+        "min": [
+          -0.34,
+          0.0,
+          -0.34
+        ],
+        "max": [
+          0.34,
+          2.24,
+          0.34
+        ]
+      },
+      "walkableTop": false,
+      "emitsLight": true,
+      "containerCrc32Hex": "0x38CE29D3"
+    },
+    {
+      "id": "17",
+      "slug": "17_benjarong_water_jar",
+      "name": "Benjarong Ceramic Jar",
+      "nameTh": "โอ่งเบญจรงค์ลายทอง",
+      "shortName": "Benjarong Jar",
+      "icon": "🏺",
+      "category": "props",
+      "tags": [
+        "jar",
+        "ceramic",
+        "art",
+        "prop",
+        "โอ่ง"
+      ],
+      "py3sUrl": "./assets/models_py3s/17_benjarong_water_jar.py3s",
+      "thumbnailUrl": "./assets/thumbnails/17_benjarong_water_jar.svg",
+      "fileSizeBytes": 15704,
+      "splatBytes": 8000,
+      "colliderGlbBytes": 5936,
+      "estimatedRawPlyBytes": 79808,
+      "splatCount": 250,
+      "dimensions": [
+        0.84,
+        0.92,
+        0.84
+      ],
+      "bounds": {
+        "min": [
+          -0.42,
+          0.0,
+          -0.42
+        ],
+        "max": [
+          0.42,
+          0.92,
+          0.42
+        ]
+      },
+      "walkableTop": false,
+      "emitsLight": false,
+      "containerCrc32Hex": "0x12C734AB"
+    },
+    {
+      "id": "18",
+      "slug": "18_brass_fruit_tray",
+      "name": "Brass Fruit Tray (Phan)",
+      "nameTh": "พานทองเหลืองผลไม้",
+      "shortName": "Brass Tray",
+      "icon": "🍍",
+      "category": "props",
+      "tags": [
+        "tray",
+        "fruit",
+        "brass",
+        "prop",
+        "พาน"
+      ],
+      "py3sUrl": "./assets/models_py3s/18_brass_fruit_tray.py3s",
+      "thumbnailUrl": "./assets/thumbnails/18_brass_fruit_tray.svg",
+      "fileSizeBytes": 12311,
+      "splatBytes": 5248,
+      "colliderGlbBytes": 5360,
+      "estimatedRawPlyBytes": 56752,
+      "splatCount": 164,
+      "dimensions": [
+        0.68,
+        0.49,
+        0.68
+      ],
+      "bounds": {
+        "min": [
+          -0.34,
+          0.0,
+          -0.34
+        ],
+        "max": [
+          0.34,
+          0.49,
+          0.34
+        ]
+      },
+      "walkableTop": false,
+      "emitsLight": false,
+      "containerCrc32Hex": "0xE57ACFB2"
+    },
+    {
+      "id": "19",
+      "slug": "19_wooden_paddle_rack",
+      "name": "Canal Boat Paddle Rack",
+      "nameTh": "แท่นวางพายเรือไม้สัก",
+      "shortName": "Paddle Rack",
+      "icon": "🛶",
+      "category": "props",
+      "tags": [
+        "paddle",
+        "boat",
+        "canal",
+        "prop",
+        "พายเรือ"
+      ],
+      "py3sUrl": "./assets/models_py3s/19_wooden_paddle_rack.py3s",
+      "thumbnailUrl": "./assets/thumbnails/19_wooden_paddle_rack.svg",
+      "fileSizeBytes": 25822,
+      "splatBytes": 17312,
+      "colliderGlbBytes": 6656,
+      "estimatedRawPlyBytes": 154136,
+      "splatCount": 541,
+      "dimensions": [
+        0.98,
+        1.375,
+        0.48
+      ],
+      "bounds": {
+        "min": [
+          -0.49,
+          0.0,
+          -0.24
+        ],
+        "max": [
+          0.49,
+          1.375,
+          0.24
+        ]
+      },
+      "walkableTop": false,
+      "emitsLight": false,
+      "containerCrc32Hex": "0x9FDC60B9"
+    },
+    {
+      "id": "20",
+      "slug": "20_rattan_basket_cluster",
+      "name": "Rattan Market Baskets",
+      "nameTh": "ชุดตะกร้าหวายสาน",
+      "shortName": "Rattan Baskets",
+      "icon": "🧺",
+      "category": "props",
+      "tags": [
+        "basket",
+        "rattan",
+        "market",
+        "prop",
+        "ตะกร้า"
+      ],
+      "py3sUrl": "./assets/models_py3s/20_rattan_basket_cluster.py3s",
+      "thumbnailUrl": "./assets/thumbnails/20_rattan_basket_cluster.svg",
+      "fileSizeBytes": 12756,
+      "splatBytes": 6272,
+      "colliderGlbBytes": 4708,
+      "estimatedRawPlyBytes": 62732,
+      "splatCount": 196,
+      "dimensions": [
+        1.04,
+        0.52,
+        0.85
+      ],
+      "bounds": {
+        "min": [
+          -0.52,
+          0.0,
+          -0.425
+        ],
+        "max": [
+          0.52,
+          0.52,
+          0.425
+        ]
+      },
+      "walkableTop": false,
+      "emitsLight": false,
+      "containerCrc32Hex": "0x58A19DC4"
+    }
+  ]
+}

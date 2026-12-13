@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="120" viewBox="0 0 160 120">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#090d16"/>
+    </linearGradient>
+  </defs>
+  <rect width="160" height="120" rx="14" fill="url(#g)" stroke="#f59e0b" stroke-opacity="0.45" stroke-width="2"/>
+  <rect x="44" y="24" width="72" height="50" rx="10" fill="#f59e0b" fill-opacity="0.16" stroke="#f59e0b" stroke-dasharray="4 3"/>
+  <text x="80" y="57" text-anchor="middle" font-size="28">🪑</text>
+  <text x="80" y="92" text-anchor="middle" fill="#f8fafc" font-family="system-ui,sans-serif" font-size="11" font-weight="700">Reed Mat</text>
+  <text x="80" y="108" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="9">1.8×0.4×1.4m • .py3s</text>
+</svg>

@@ -1,0 +1,29 @@
+# Internal planning & prompt docs (KEEP LOCAL ONLY - NEVER PUBLISH TO PUBLIC GITHUB)
+MASTER_PLAN_OPEN_AGENTIC_WEB.md
+DEVPOST_SUBMISSION_PLAN.md
+ASSET_20_CATALOG_PLAN.md
+DEMO_VIDEO_2MIN_SCRIPT.md
+/serve.py
+/scripts/generate_*.py
+
+# Local environment & secret files (NEVER COMMIT)
+.env
+.env*
+*.local
+
+# User local API key files (NEVER COMMIT)
+*-api.txt
+*-keys.txt
+*.secrets.txt
+otari-key.txt
+
+# Node / Build / Python / OS / Editor
+node_modules/
+__pycache__/
+*.py[cod]
+*.log
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
