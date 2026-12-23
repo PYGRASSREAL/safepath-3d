@@ -60,7 +60,7 @@
     u8[bo + 40] = r; u8[bo + 41] = g; u8[bo + 42] = b; u8[bo + 43] = a;
   }
 
-  function spzCloudToG3dBuffer(G3D, cloud, scaleMultiplier = 1.12, minAlpha = 34) {
+  function spzCloudToG3dBuffer(G3D, cloud, scaleMultiplier = 1.02, minAlpha = 34) {
     const n = (cloud && cloud.numPoints) ? cloud.numPoints : 0;
     const pos = cloud && cloud.positions;
     const sca = cloud && cloud.scales;
@@ -295,7 +295,7 @@
     if (encoding === 'spz-v2' || isGzipBytes(spzBytes)) {
       const spz = await getSpzModule();
       const cloud = spz.loadSpzFromBuffer(spzBytes, { to: spz.CoordinateSystem.RUB });
-      const splatBuffer = spzCloudToG3dBuffer(G3D, cloud, 1.12, 34);
+      const splatBuffer = spzCloudToG3dBuffer(G3D, cloud, 1.02, 34);
       const structProfile = computeCloudStructuralProfile(cloud);
       return { splatBuffer, cloud, structProfile, encoding: 'spz-v2', numPoints: cloud.numPoints || 0 };
     }
@@ -311,23 +311,21 @@
    */
   function applyCrispSplatShader(mat, opts = {}) {
     if (!mat || !mat.userData || mat.userData._crispSplatPatched) return;
-    const alphaDiscard = Number.isFinite(opts.alphaDiscard) ? opts.alphaDiscard : 0.36;
+    const alphaDiscard = Number.isFinite(opts.alphaDiscard) ? opts.alphaDiscard : 0.46;
     const solidSurface = Boolean(opts.solidSurface);
     const radius = solidSurface ? 'sqrt(3.2)' : '2.05';
     if (typeof mat.vertexShader === 'string') {
       mat.vertexShader = mat.vertexShader
         .replace('const float sqrt8 = sqrt(8.0);', `const float sqrt8 = ${radius};`)
-        .replace(/cov2Dm\[0\]\[0\]\s*\+=\s*(?:0\.3|\$\{kernel2DSize\});/g, 'cov2Dm[0][0] += 0.05;')
-        .replace(/cov2Dm\[1\]\[1\]\s*\+=\s*(?:0\.3|\$\{kernel2DSize\});/g, 'cov2Dm[1][1] += 0.05;')
-        .replace(/cov2Dm\[0\]\[0\]\s*\+=\s*0\.3;/g, 'cov2Dm[0][0] += 0.05;')
-        .replace(/cov2Dm\[1\]\[1\]\s*\+=\s*0\.3;/g, 'cov2Dm[1][1] += 0.05;');
+        .replace(/cov2Dm\[0\]\[0\]\s*\+=\s*(?:0\.3|\$\{kernel2DSize\});/g, 'cov2Dm[0][0] += 0.04;')
+        .replace(/cov2Dm\[1\]\[1\]\s*\+=\s*(?:0\.3|\$\{kernel2DSize\});/g, 'cov2Dm[1][1] += 0.04;');
     }
     if (typeof mat.fragmentShader === 'string') {
       const falloff = solidSurface
         ? '1.0 - smoothstep(0.35, 3.2, A)'
-        : 'clamp(exp(-0.26 * A * A - 0.18 * A) * (1.0 - smoothstep(2.4, 4.0, A)) * 1.10, 0.0, 1.0)';
+        : 'clamp(exp(-0.28 * A * A - 0.16 * A) * (1.0 - smoothstep(2.2, 3.6, A)) * 1.12, 0.0, 1.0)';
       mat.fragmentShader = mat.fragmentShader
-        .replace('if (A > 8.0) discard;', 'if (A > 4.2) discard;')
+        .replace('if (A > 8.0) discard;', 'if (A > 3.8) discard;')
         .replace(
           /float\s+opacity\s*=\s*exp\(-0\.5\s*\*\s*A\)\s*\*\s*vColor\.a;/,
           `float edgeFade = ${falloff};\n                float opacity = edgeFade * vColor.a;\n                if (opacity < ${alphaDiscard.toFixed(2)}) discard;`

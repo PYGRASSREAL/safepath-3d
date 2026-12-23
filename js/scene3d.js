@@ -24,12 +24,11 @@
   camera.position.set(0.4, 7.2, 11.2);
 
   const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
   renderer.setSize(Math.max(1, container.clientWidth), Math.max(1, container.clientHeight));
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.05;
+  renderer.toneMapping = THREE.NoToneMapping;
   container.appendChild(renderer.domElement);
 
   const controls = new THREE.OrbitControls(camera, renderer.domElement);
@@ -274,33 +273,23 @@
   spawnRing.position.set(0, 0.018, 3.8);
   roomGroup.add(spawnRing);
 
-  const fallbackShellGroup = new THREE.Group();
-  fallbackShellGroup.add(floorSlab, floorSurface, borderN, borderS, borderW, borderE, northWall, westWall, bbN, bbW);
-  roomGroup.add(fallbackShellGroup);
+  roomGroup.add(floorSlab, floorSurface, borderN, borderS, borderW, borderE, northWall, westWall, bbN, bbW);
   scene.add(roomGroup);
 
-  let roomShellSplatBuffer = null;
-  let roomShellPromise = null;
-  function ensureRoomShellLoaded() {
-    if (!roomShellPromise && global.Py3sSpz && global.Py3sCodec && G3D) {
-      roomShellPromise = fetch('./assets/room_shell.py3s')
-        .then((r) => (r.ok ? r.arrayBuffer() : null))
-        .then(async (buf) => {
-          if (!buf) return null;
-          const unpacked = global.Py3sCodec.unpack(buf);
-          const decoded = await global.Py3sSpz.decodeContainerToG3dBuffer(G3D, unpacked);
-          roomShellSplatBuffer = decoded.splatBuffer;
-          return roomShellSplatBuffer;
-        })
-        .catch(() => null);
-    }
-    return roomShellPromise || Promise.resolve(null);
-  }
-
-  function syncFallbackShellVisibility() {
-    const use3dgsShell = Boolean(roomShellSplatBuffer && activeSplatViewer && physicsMode !== 'print3d');
-    fallbackShellGroup.visible = !use3dgsShell;
-  }
+  // Soft ground contact shadow texture so every 3DGS model sits crisply grounded on the oak floor
+  const contactShadowTex = (() => {
+    const c = document.createElement('canvas');
+    c.width = 64;
+    c.height = 64;
+    const g = c.getContext('2d');
+    const grad = g.createRadialGradient(32, 32, 4, 32, 32, 31);
+    grad.addColorStop(0, 'rgba(15, 23, 42, 0.34)');
+    grad.addColorStop(0.65, 'rgba(15, 23, 42, 0.14)');
+    grad.addColorStop(1, 'rgba(15, 23, 42, 0.0)');
+    g.fillStyle = grad;
+    g.fillRect(0, 0, 64, 64);
+    return new THREE.CanvasTexture(c);
+  })();
 
   // Live pulsing red ADA Barrier markers
   const barrierMarkersGroup = new THREE.Group();
@@ -522,19 +511,14 @@
   async function rebuildDropInViewer() {
     if (!G3D || !global.Py3sSpz) return;
     const mySeq = ++splatMountSeq;
-    const shellBuf = await ensureRoomShellLoaded();
-    if (mySeq !== splatMountSeq) return;
+    const valid = placedEntities.filter((e) => e.splatBuffer).slice(0, 32);
 
-    const maxObjects = shellBuf ? 31 : 32;
-    const valid = placedEntities.filter((e) => e.splatBuffer).slice(0, maxObjects);
-
-    if (valid.length === 0 && !shellBuf) {
+    if (valid.length === 0) {
       if (activeSplatViewer) {
         splatHolder.remove(activeSplatViewer);
         try { if (typeof activeSplatViewer.dispose === 'function') activeSplatViewer.dispose(); } catch (_) {}
         activeSplatViewer = null;
       }
-      syncFallbackShellVisibility();
       return;
     }
 
@@ -548,24 +532,15 @@
       sphericalHarmonicsDegree: 0,
       antialiased: false,
       optimizeSplatData: false,
-      maxScreenSpaceSplatSize: 220,
+      maxScreenSpaceSplatSize: 160,
       focalAdjustment: 1.0,
     });
     nextViewer.renderOrder = 20;
-    nextViewer.viewer.devicePixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+    nextViewer.viewer.devicePixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
     nextViewer.viewer.updateForDropInMode(renderer, camera);
 
     const buffers = [];
     const options = [];
-    if (shellBuf) {
-      buffers.push(shellBuf);
-      options.push({
-        splatAlphaRemovalThreshold: 34,
-        position: [0, -0.008, 0],
-        rotation: [0, 0, 0, 1],
-        scale: [1, 1, 1],
-      });
-    }
     const tmpQuat = new THREE.Quaternion();
     const tmpEuler = new THREE.Euler();
     for (const e of valid) {
@@ -597,7 +572,7 @@
     if (nextViewer.splatMesh) {
       nextViewer.splatMesh.renderOrder = 20;
       if (nextViewer.splatMesh.material) {
-        global.Py3sSpz.applyCrispSplatShader(nextViewer.splatMesh.material, { solidSurface: false, alphaDiscard: 0.36 });
+        global.Py3sSpz.applyCrispSplatShader(nextViewer.splatMesh.material, { solidSurface: false, alphaDiscard: 0.46 });
       }
     }
     if (typeof nextViewer.viewer.updateSplatMesh === 'function') nextViewer.viewer.updateSplatMesh();
@@ -610,7 +585,6 @@
     }
     activeSplatViewer = nextViewer;
     splatHolder.visible = physicsMode !== 'print3d';
-    syncFallbackShellVisibility();
     lastSortCamPos.set(Infinity, Infinity, Infinity);
     triggerFrontSortNow();
   }
@@ -720,7 +694,6 @@
   function setPhysicsMode(mode) {
     physicsMode = mode === 'ghost' ? 'print3d' : mode;
     splatHolder.visible = physicsMode !== 'print3d';
-    syncFallbackShellVisibility();
     placedEntities.forEach(applyEntityVisualMode);
     document.querySelectorAll('[data-physics-mode]').forEach((btn) => {
       btn.classList.toggle('active', btn.dataset.physicsMode === physicsMode);
@@ -822,10 +795,17 @@
     edgeOverlayGroup.visible = false;
     group.add(edgeOverlayGroup);
 
-    // 2.5) 3D Print Build-Plate Slicer Brim Outline
+    // 2.5) Soft ground contact shadow + 3D Print Build-Plate Slicer Brim Outline
     const baseBounds = info.bounds || { min: [-0.5, 0, -0.5], max: [0.5, 1, 0.5] };
     const bw = Math.max(0.35, (baseBounds.max[0] - baseBounds.min[0]) + 0.22);
     const bd = Math.max(0.35, (baseBounds.max[2] - baseBounds.min[2]) + 0.22);
+    const shadowPlane = new THREE.Mesh(
+      new THREE.PlaneGeometry(bw * 1.06, bd * 1.06),
+      new THREE.MeshBasicMaterial({ map: contactShadowTex, transparent: true, depthWrite: false })
+    );
+    shadowPlane.rotation.x = -Math.PI / 2;
+    shadowPlane.position.y = 0.005;
+    group.add(shadowPlane);
     const brimMesh = new THREE.LineLoop(
       new THREE.BufferGeometry().setFromPoints([
         new THREE.Vector3(-bw * 0.5, 0.02, -bd * 0.5),

@@ -1,9 +1,9 @@
 {
-  "schemaVersion": "2.1.0",
+  "schemaVersion": "2.2.0",
   "format": "model/vnd.pygrassreal.py3s",
   "splatEncoding": "spz-v2",
   "totalAssets": 20,
-  "totalBytes": 2029337,
+  "totalBytes": 1060839,
   "categories": [
     "room_barriers",
     "furniture",
@@ -32,16 +32,16 @@
       ],
       "py3sUrl": "./assets/models_py3s/01_raised_door_threshold.py3s",
       "thumbnailUrl": "./assets/thumbnails/01_raised_door_threshold.png",
-      "fileSizeBytes": 46645,
-      "splatBytes": 34190,
-      "colliderGlbBytes": 1444,
+      "fileSizeBytes": 44911,
+      "splatBytes": 32285,
+      "colliderGlbBytes": 1464,
       "print3mfBytes": 0,
-      "estimatedRawPlyBytes": 2493012,
-      "splatCount": 10035,
+      "estimatedRawPlyBytes": 2323440,
+      "splatCount": 9351,
       "colliderTris": 56,
       "dimensions": [
         1.3,
-        0.09,
+        0.088,
         0.36
       ],
       "bounds": {
@@ -52,14 +52,14 @@
         ],
         "max": [
           0.65,
-          0.09,
+          0.088,
           0.18
         ]
       },
       "walkableTop": false,
       "emitsLight": false,
       "splatEncoding": "spz-v2",
-      "containerCrc32Hex": "0xDE7B5B29"
+      "containerCrc32Hex": "0x91A45F55"
     },
     {
       "id": "02",
@@ -82,16 +82,16 @@
       ],
       "py3sUrl": "./assets/models_py3s/02_entry_two_step_stairs.py3s",
       "thumbnailUrl": "./assets/thumbnails/02_entry_two_step_stairs.png",
-      "fileSizeBytes": 68783,
-      "splatBytes": 54481,
-      "colliderGlbBytes": 1368,
+      "fileSizeBytes": 59330,
+      "splatBytes": 44680,
+      "colliderGlbBytes": 1388,
       "print3mfBytes": 0,
-      "estimatedRawPlyBytes": 3449072,
-      "splatCount": 13891,
+      "estimatedRawPlyBytes": 2841284,
+      "splatCount": 11440,
       "colliderTris": 48,
       "dimensions": [
         1.8,
-        0.374,
+        0.361,
         0.916
       ],
       "bounds": {
@@ -102,14 +102,14 @@
         ],
         "max": [
           0.9,
-          0.374,
+          0.3613,
           0.458
         ]
       },
       "walkableTop": false,
       "emitsLight": false,
       "splatEncoding": "spz-v2",
-      "containerCrc32Hex": "0xACE4EB4E"
+      "containerCrc32Hex": "0x5315396C"
     },
     {
       "id": "03",
@@ -132,16 +132,16 @@
       ],
       "py3sUrl": "./assets/models_py3s/03_narrow_hallway_partition.py3s",
       "thumbnailUrl": "./assets/thumbnails/03_narrow_hallway_partition.png",
-      "fileSizeBytes": 40569,
-      "splatBytes": 27512,
-      "colliderGlbBytes": 1188,
+      "fileSizeBytes": 32374,
+      "splatBytes": 18893,
+      "colliderGlbBytes": 1204,
       "print3mfBytes": 0,
-      "estimatedRawPlyBytes": 1281508,
-      "splatCount": 5153,
+      "estimatedRawPlyBytes": 810356,
+      "splatCount": 3253,
       "colliderTris": 36,
       "dimensions": [
         2.22,
-        2.2,
+        2.189,
         0.25
       ],
       "bounds": {
@@ -152,14 +152,14 @@
         ],
         "max": [
           1.11,
-          2.2,
+          2.189,
           0.125
         ]
       },
       "walkableTop": false,
       "emitsLight": false,
       "splatEncoding": "spz-v2",
-      "containerCrc32Hex": "0x9702DC06"
+      "containerCrc32Hex": "0x6B4DDF13"
     },
     {
       "id": "04",
@@ -182,16 +182,16 @@
       ],
       "py3sUrl": "./assets/models_py3s/04_doorframe_archway.py3s",
       "thumbnailUrl": "./assets/thumbnails/04_doorframe_archway.png",
-      "fileSizeBytes": 56412,
-      "splatBytes": 42137,
-      "colliderGlbBytes": 1536,
+      "fileSizeBytes": 48485,
+      "splatBytes": 33489,
+      "colliderGlbBytes": 1556,
       "print3mfBytes": 0,
-      "estimatedRawPlyBytes": 2463528,
-      "splatCount": 9915,
+      "estimatedRawPlyBytes": 1962132,
+      "splatCount": 7893,
       "colliderTris": 60,
       "dimensions": [
         1.37,
-        2.18,
+        2.178,
         0.268
       ],
       "bounds": {
@@ -202,14 +202,14 @@
         ],
         "max": [
           0.685,
-          2.18,
+          2.1781,
           0.1338
         ]
       },
       "walkableTop": false,
       "emitsLight": false,
       "splatEncoding": "spz-v2",
-      "containerCrc32Hex": "0x9828C1B8"
+      "containerCrc32Hex": "0x677496FD"
     },
     {
       "id": "05",
@@ -232,16 +232,16 @@
       ],
       "py3sUrl": "./assets/models_py3s/05_loose_rug_edge_hazard.py3s",
       "thumbnailUrl": "./assets/thumbnails/05_loose_rug_edge_hazard.png",
-      "fileSizeBytes": 69438,
-      "splatBytes": 53613,
-      "colliderGlbBytes": 2276,
+      "fileSizeBytes": 55531,
+      "splatBytes": 40045,
+      "colliderGlbBytes": 1896,
       "print3mfBytes": 0,
-      "estimatedRawPlyBytes": 3469900,
-      "splatCount": 13964,
-      "colliderTris": 124,
+      "estimatedRawPlyBytes": 2734432,
+      "splatCount": 11003,
+      "colliderTris": 92,
       "dimensions": [
         1.55,
-        0.06,
+        0.058,
         0.985
       ],
       "bounds": {
@@ -252,14 +252,14 @@
         ],
         "max": [
           0.775,
-          0.06,
+          0.0582,
           0.4925
         ]
       },
       "walkableTop": false,
       "emitsLight": false,
       "splatEncoding": "spz-v2",
-      "containerCrc32Hex": "0x115CB212"
+      "containerCrc32Hex": "0x8D575E5A"
     },
     {
       "id": "06",
@@ -282,16 +282,16 @@
       ],
       "py3sUrl": "./assets/models_py3s/06_hospital_care_bed.py3s",
       "thumbnailUrl": "./assets/thumbnails/06_hospital_care_bed.png",
-      "fileSizeBytes": 125277,
-      "splatBytes": 103851,
-      "colliderGlbBytes": 6176,
+      "fileSizeBytes": 100639,
+      "splatBytes": 79053,
+      "colliderGlbBytes": 5424,
       "print3mfBytes": 0,
-      "estimatedRawPlyBytes": 4576520,
-      "splatCount": 18379,
-      "colliderTris": 432,
+      "estimatedRawPlyBytes": 3404448,
+      "splatCount": 13662,
+      "colliderTris": 368,
       "dimensions": [
         2.144,
-        0.84,
+        0.838,
         1.172
       ],
       "bounds": {
@@ -302,14 +302,14 @@
         ],
         "max": [
           1.072,
-          0.84,
+          0.8381,
           0.586
         ]
       },
       "walkableTop": false,
       "emitsLight": false,
       "splatEncoding": "spz-v2",
-      "containerCrc32Hex": "0x00DA9BAF"
+      "containerCrc32Hex": "0xDAFFE322"
     },
     {
       "id": "07",
@@ -332,16 +332,16 @@
       ],
       "py3sUrl": "./assets/models_py3s/07_living_sofa_3seat.py3s",
       "thumbnailUrl": "./assets/thumbnails/07_living_sofa_3seat.png",
-      "fileSizeBytes": 73786,
-      "splatBytes": 58243,
-      "colliderGlbBytes": 3172,
+      "fileSizeBytes": 58829,
+      "splatBytes": 42405,
+      "colliderGlbBytes": 3192,
       "print3mfBytes": 0,
-      "estimatedRawPlyBytes": 2507124,
-      "splatCount": 10071,
+      "estimatedRawPlyBytes": 1738384,
+      "splatCount": 6971,
       "colliderTris": 188,
       "dimensions": [
         1.99,
-        0.86,
+        0.855,
         0.925
       ],
       "bounds": {
@@ -352,14 +352,14 @@
         ],
         "max": [
           0.995,
-          0.86,
+          0.8546,
           0.4625
         ]
       },
       "walkableTop": false,
       "emitsLight": false,
       "splatEncoding": "spz-v2",
-      "containerCrc32Hex": "0x380A870E"
+      "containerCrc32Hex": "0x5403922F"
     },
     {
       "id": "08",
@@ -382,16 +382,16 @@
       ],
       "py3sUrl": "./assets/models_py3s/08_sharp_coffee_table.py3s",
       "thumbnailUrl": "./assets/thumbnails/08_sharp_coffee_table.png",
-      "fileSizeBytes": 34533,
-      "splatBytes": 21042,
-      "colliderGlbBytes": 2212,
+      "fileSizeBytes": 33061,
+      "splatBytes": 19286,
+      "colliderGlbBytes": 2232,
       "print3mfBytes": 0,
-      "estimatedRawPlyBytes": 1010788,
-      "splatCount": 4049,
+      "estimatedRawPlyBytes": 878168,
+      "splatCount": 3514,
       "colliderTris": 108,
       "dimensions": [
         1.24,
-        0.481,
+        0.475,
         0.78
       ],
       "bounds": {
@@ -402,14 +402,14 @@
         ],
         "max": [
           0.62,
-          0.481,
+          0.4751,
           0.39
         ]
       },
       "walkableTop": false,
       "emitsLight": false,
       "splatEncoding": "spz-v2",
-      "containerCrc32Hex": "0x33E30B85"
+      "containerCrc32Hex": "0xB41201CE"
     },
     {
       "id": "09",
@@ -431,16 +431,16 @@
       ],
       "py3sUrl": "./assets/models_py3s/09_dining_table_set.py3s",
       "thumbnailUrl": "./assets/thumbnails/09_dining_table_set.png",
-      "fileSizeBytes": 50244,
-      "splatBytes": 35463,
-      "colliderGlbBytes": 2448,
+      "fileSizeBytes": 47129,
+      "splatBytes": 31626,
+      "colliderGlbBytes": 2468,
       "print3mfBytes": 0,
-      "estimatedRawPlyBytes": 1747808,
-      "splatCount": 7018,
+      "estimatedRawPlyBytes": 1468620,
+      "splatCount": 5892,
       "colliderTris": 128,
       "dimensions": [
         1.48,
-        0.76,
+        0.754,
         1.163
       ],
       "bounds": {
@@ -451,14 +451,14 @@
         ],
         "max": [
           0.74,
-          0.76,
+          0.754,
           0.5815
         ]
       },
       "walkableTop": false,
       "emitsLight": false,
       "splatEncoding": "spz-v2",
-      "containerCrc32Hex": "0x0EFD26D6"
+      "containerCrc32Hex": "0xD006CB55"
     },
     {
       "id": "10",
@@ -480,34 +480,34 @@
       ],
       "py3sUrl": "./assets/models_py3s/10_tall_wardrobe_cabinet.py3s",
       "thumbnailUrl": "./assets/thumbnails/10_tall_wardrobe_cabinet.png",
-      "fileSizeBytes": 81720,
-      "splatBytes": 63855,
-      "colliderGlbBytes": 2632,
+      "fileSizeBytes": 72396,
+      "splatBytes": 55118,
+      "colliderGlbBytes": 1796,
       "print3mfBytes": 0,
-      "estimatedRawPlyBytes": 3503456,
-      "splatCount": 14095,
-      "colliderTris": 152,
+      "estimatedRawPlyBytes": 2874004,
+      "splatCount": 11567,
+      "colliderTris": 80,
       "dimensions": [
         1.22,
-        2.0,
-        0.668
+        1.998,
+        0.675
       ],
       "bounds": {
         "min": [
           -0.61,
           0.0,
-          -0.3339
+          -0.3375
         ],
         "max": [
           0.61,
-          2.0,
-          0.3339
+          1.9979,
+          0.3375
         ]
       },
       "walkableTop": false,
       "emitsLight": false,
       "splatEncoding": "spz-v2",
-      "containerCrc32Hex": "0xD8A2C601"
+      "containerCrc32Hex": "0x60FAE994"
     },
     {
       "id": "11",
@@ -530,16 +530,16 @@
       ],
       "py3sUrl": "./assets/models_py3s/11_accessible_toilet_unit.py3s",
       "thumbnailUrl": "./assets/thumbnails/11_accessible_toilet_unit.png",
-      "fileSizeBytes": 129697,
-      "splatBytes": 64562,
-      "colliderGlbBytes": 52264,
+      "fileSizeBytes": 41420,
+      "splatBytes": 25550,
+      "colliderGlbBytes": 3048,
       "print3mfBytes": 0,
-      "estimatedRawPlyBytes": 2177000,
-      "splatCount": 8146,
-      "colliderTris": 4288,
+      "estimatedRawPlyBytes": 913352,
+      "splatCount": 3646,
+      "colliderTris": 184,
       "dimensions": [
         0.48,
-        0.842,
+        0.833,
         0.714
       ],
       "bounds": {
@@ -550,14 +550,14 @@
         ],
         "max": [
           0.24,
-          0.842,
+          0.8334,
           0.357
         ]
       },
       "walkableTop": false,
       "emitsLight": false,
       "splatEncoding": "spz-v2",
-      "containerCrc32Hex": "0x6364BEB4"
+      "containerCrc32Hex": "0xFF03449D"
     },
     {
       "id": "12",
@@ -579,16 +579,16 @@
       ],
       "py3sUrl": "./assets/models_py3s/12_roll_under_sink_vanity.py3s",
       "thumbnailUrl": "./assets/thumbnails/12_roll_under_sink_vanity.png",
-      "fileSizeBytes": 76318,
-      "splatBytes": 35605,
-      "colliderGlbBytes": 28068,
+      "fileSizeBytes": 39154,
+      "splatBytes": 22883,
+      "colliderGlbBytes": 2904,
       "print3mfBytes": 0,
-      "estimatedRawPlyBytes": 1315772,
-      "splatCount": 4966,
-      "colliderTris": 2096,
+      "estimatedRawPlyBytes": 852656,
+      "splatCount": 3403,
+      "colliderTris": 172,
       "dimensions": [
         0.94,
-        1.022,
+        1.015,
         0.56
       ],
       "bounds": {
@@ -599,14 +599,14 @@
         ],
         "max": [
           0.47,
-          1.022,
+          1.0145,
           0.28
         ]
       },
       "walkableTop": false,
       "emitsLight": false,
       "splatEncoding": "spz-v2",
-      "containerCrc32Hex": "0x42961BA0"
+      "containerCrc32Hex": "0xAC99C743"
     },
     {
       "id": "13",
@@ -629,16 +629,16 @@
       ],
       "py3sUrl": "./assets/models_py3s/13_shower_transfer_bench.py3s",
       "thumbnailUrl": "./assets/thumbnails/13_shower_transfer_bench.png",
-      "fileSizeBytes": 62735,
-      "splatBytes": 41378,
-      "colliderGlbBytes": 4712,
-      "print3mfBytes": 3818,
-      "estimatedRawPlyBytes": 1630600,
-      "splatCount": 6518,
-      "colliderTris": 320,
+      "fileSizeBytes": 51996,
+      "splatBytes": 30586,
+      "colliderGlbBytes": 4344,
+      "print3mfBytes": 3590,
+      "estimatedRawPlyBytes": 1167968,
+      "splatCount": 4657,
+      "colliderTris": 288,
       "dimensions": [
         0.91,
-        0.66,
+        0.658,
         0.44
       ],
       "bounds": {
@@ -649,14 +649,14 @@
         ],
         "max": [
           0.455,
-          0.66,
+          0.658,
           0.22
         ]
       },
       "walkableTop": true,
       "emitsLight": false,
       "splatEncoding": "spz-v2",
-      "containerCrc32Hex": "0x2CCDD761"
+      "containerCrc32Hex": "0x3BB1048F"
     },
     {
       "id": "14",
@@ -679,16 +679,16 @@
       ],
       "py3sUrl": "./assets/models_py3s/14_bedside_medicine_stand.py3s",
       "thumbnailUrl": "./assets/thumbnails/14_bedside_medicine_stand.png",
-      "fileSizeBytes": 45436,
-      "splatBytes": 30334,
-      "colliderGlbBytes": 2356,
+      "fileSizeBytes": 41187,
+      "splatBytes": 25797,
+      "colliderGlbBytes": 2372,
       "print3mfBytes": 0,
-      "estimatedRawPlyBytes": 1397356,
-      "splatCount": 5606,
+      "estimatedRawPlyBytes": 1153372,
+      "splatCount": 4622,
       "colliderTris": 124,
       "dimensions": [
         0.56,
-        0.666,
+        0.664,
         0.485
       ],
       "bounds": {
@@ -699,14 +699,14 @@
         ],
         "max": [
           0.28,
-          0.666,
+          0.6639,
           0.2425
         ]
       },
       "walkableTop": false,
       "emitsLight": false,
       "splatEncoding": "spz-v2",
-      "containerCrc32Hex": "0x41AA1C8A"
+      "containerCrc32Hex": "0x713181C4"
     },
     {
       "id": "15",
@@ -729,16 +729,16 @@
       ],
       "py3sUrl": "./assets/models_py3s/15_walker_storage_rack.py3s",
       "thumbnailUrl": "./assets/thumbnails/15_walker_storage_rack.png",
-      "fileSizeBytes": 112526,
-      "splatBytes": 57106,
-      "colliderGlbBytes": 41584,
+      "fileSizeBytes": 50778,
+      "splatBytes": 31295,
+      "colliderGlbBytes": 5112,
       "print3mfBytes": 0,
-      "estimatedRawPlyBytes": 2047248,
-      "splatCount": 7752,
-      "colliderTris": 3388,
+      "estimatedRawPlyBytes": 1119680,
+      "splatCount": 4453,
+      "colliderTris": 348,
       "dimensions": [
         0.66,
-        0.956,
+        0.947,
         0.44
       ],
       "bounds": {
@@ -749,14 +749,14 @@
         ],
         "max": [
           0.33,
-          0.956,
+          0.9472,
           0.22
         ]
       },
       "walkableTop": false,
       "emitsLight": false,
       "splatEncoding": "spz-v2",
-      "containerCrc32Hex": "0xC9E0E53F"
+      "containerCrc32Hex": "0xB5BA751A"
     },
     {
       "id": "16",
@@ -781,16 +781,16 @@
       ],
       "py3sUrl": "./assets/models_py3s/16_modular_threshold_ramp.py3s",
       "thumbnailUrl": "./assets/thumbnails/16_modular_threshold_ramp.png",
-      "fileSizeBytes": 179858,
-      "splatBytes": 156825,
-      "colliderGlbBytes": 3052,
-      "print3mfBytes": 2784,
-      "estimatedRawPlyBytes": 11814452,
-      "splatCount": 47602,
+      "fileSizeBytes": 123761,
+      "splatBytes": 100731,
+      "colliderGlbBytes": 3068,
+      "print3mfBytes": 2793,
+      "estimatedRawPlyBytes": 6050236,
+      "splatCount": 24359,
       "colliderTris": 168,
       "dimensions": [
         1.401,
-        0.172,
+        0.176,
         1.15
       ],
       "bounds": {
@@ -801,14 +801,14 @@
         ],
         "max": [
           0.7005,
-          0.172,
+          0.1758,
           0.575
         ]
       },
       "walkableTop": true,
       "emitsLight": false,
       "splatEncoding": "spz-v2",
-      "containerCrc32Hex": "0xC18453ED"
+      "containerCrc32Hex": "0x0CFA358C"
     },
     {
       "id": "17",
@@ -832,16 +832,16 @@
       ],
       "py3sUrl": "./assets/models_py3s/17_wall_grab_bar_mount.py3s",
       "thumbnailUrl": "./assets/thumbnails/17_wall_grab_bar_mount.png",
-      "fileSizeBytes": 89072,
-      "splatBytes": 37708,
-      "colliderGlbBytes": 21328,
-      "print3mfBytes": 17235,
-      "estimatedRawPlyBytes": 1571824,
-      "splatCount": 6080,
-      "colliderTris": 1708,
+      "fileSizeBytes": 44909,
+      "splatBytes": 25601,
+      "colliderGlbBytes": 3100,
+      "print3mfBytes": 2839,
+      "estimatedRawPlyBytes": 1060820,
+      "splatCount": 4240,
+      "colliderTris": 188,
       "dimensions": [
         0.92,
-        0.86,
+        0.854,
         0.282
       ],
       "bounds": {
@@ -852,14 +852,14 @@
         ],
         "max": [
           0.46,
-          0.86,
+          0.8542,
           0.141
         ]
       },
       "walkableTop": false,
       "emitsLight": false,
       "splatEncoding": "spz-v2",
-      "containerCrc32Hex": "0x4623DBF3"
+      "containerCrc32Hex": "0xD157C7EA"
     },
     {
       "id": "18",
@@ -883,16 +883,16 @@
       ],
       "py3sUrl": "./assets/models_py3s/18_corner_bumper_guard_set.py3s",
       "thumbnailUrl": "./assets/thumbnails/18_corner_bumper_guard_set.png",
-      "fileSizeBytes": 370213,
-      "splatBytes": 134623,
-      "colliderGlbBytes": 137920,
-      "print3mfBytes": 86382,
-      "estimatedRawPlyBytes": 4751032,
-      "splatCount": 17489,
-      "colliderTris": 11424,
+      "fileSizeBytes": 42020,
+      "splatBytes": 22977,
+      "colliderGlbBytes": 4392,
+      "print3mfBytes": 3497,
+      "estimatedRawPlyBytes": 987816,
+      "splatCount": 3930,
+      "colliderTris": 288,
       "dimensions": [
         0.56,
-        0.174,
+        0.164,
         0.56
       ],
       "bounds": {
@@ -903,14 +903,14 @@
         ],
         "max": [
           0.28,
-          0.174,
+          0.1642,
           0.28
         ]
       },
       "walkableTop": false,
       "emitsLight": false,
       "splatEncoding": "spz-v2",
-      "containerCrc32Hex": "0x5482C56B"
+      "containerCrc32Hex": "0x0948F39F"
     },
     {
       "id": "19",
@@ -934,16 +934,16 @@
       ],
       "py3sUrl": "./assets/models_py3s/19_ergonomic_door_lever.py3s",
       "thumbnailUrl": "./assets/thumbnails/19_ergonomic_door_lever.png",
-      "fileSizeBytes": 78872,
-      "splatBytes": 26770,
-      "colliderGlbBytes": 22288,
-      "print3mfBytes": 18565,
-      "estimatedRawPlyBytes": 1008272,
-      "splatCount": 3796,
-      "colliderTris": 1792,
+      "fileSizeBytes": 33387,
+      "splatBytes": 16852,
+      "colliderGlbBytes": 2544,
+      "print3mfBytes": 2527,
+      "estimatedRawPlyBytes": 676240,
+      "splatCount": 2696,
+      "colliderTris": 144,
       "dimensions": [
         0.52,
-        0.44,
+        0.437,
         0.36
       ],
       "bounds": {
@@ -954,14 +954,14 @@
         ],
         "max": [
           0.26,
-          0.44,
+          0.4372,
           0.18
         ]
       },
       "walkableTop": false,
       "emitsLight": false,
       "splatEncoding": "spz-v2",
-      "containerCrc32Hex": "0xEC7907C2"
+      "containerCrc32Hex": "0xCE74193A"
     },
     {
       "id": "20",
@@ -986,16 +986,16 @@
       ],
       "py3sUrl": "./assets/models_py3s/20_deaf_visual_strobe_beacon.py3s",
       "thumbnailUrl": "./assets/thumbnails/20_deaf_visual_strobe_beacon.png",
-      "fileSizeBytes": 237203,
-      "splatBytes": 66870,
-      "colliderGlbBytes": 93256,
-      "print3mfBytes": 64097,
-      "estimatedRawPlyBytes": 2327752,
-      "splatCount": 8258,
-      "colliderTris": 7704,
+      "fileSizeBytes": 39542,
+      "splatBytes": 20083,
+      "colliderGlbBytes": 3432,
+      "print3mfBytes": 3019,
+      "estimatedRawPlyBytes": 684112,
+      "splatCount": 2717,
+      "colliderTris": 216,
       "dimensions": [
         0.52,
-        1.826,
+        1.727,
         0.52
       ],
       "bounds": {
@@ -1006,14 +1006,14 @@
         ],
         "max": [
           0.26,
-          1.8265,
+          1.7274,
           0.26
         ]
       },
       "walkableTop": false,
       "emitsLight": true,
       "splatEncoding": "spz-v2",
-      "containerCrc32Hex": "0x3AEEFF27"
+      "containerCrc32Hex": "0x4C26AF74"
     }
   ]
 }

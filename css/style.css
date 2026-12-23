@@ -778,7 +778,7 @@ pre.json-box {
   color: var(--teal-light);
 }
 
-@media (max-width: 1380px) {
+@media (max-width: 1440px) {
   .brand-sub {
     display: none;
   }
