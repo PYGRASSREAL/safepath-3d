@@ -529,15 +529,16 @@
       sharedMemoryForWorkers: false,
       gpuAcceleratedSort: false,
       integerBasedSort: true,
-      halfPrecisionCovariancesOnGPU: true,
+      halfPrecisionCovariancesOnGPU: false,
       sphericalHarmonicsDegree: 0,
       antialiased: false,
       optimizeSplatData: false,
       maxScreenSpaceSplatSize: 384,
       focalAdjustment: 1.0,
     });
-    nextViewer.renderOrder = 20;
-    nextViewer.viewer.devicePixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    nextViewer.renderOrder = 0;
+    nextViewer.viewer.devicePixelRatio = dpr;
     nextViewer.viewer.updateForDropInMode(renderer, camera);
 
     const buffers = [];
@@ -572,8 +573,9 @@
     if (typeof nextViewer.updateSplatMesh === 'function') nextViewer.updateSplatMesh();
     if (nextViewer.splatMesh) {
       nextViewer.splatMesh.renderOrder = 20;
+      nextViewer.splatMesh.devicePixelRatio = dpr;
       if (nextViewer.splatMesh.material) {
-        global.Py3sSpz.applyCrispSplatShader(nextViewer.splatMesh.material, { solidSurface: false, alphaDiscard: 0.20, depthWrite: false });
+        global.Py3sSpz.applyCrispSplatShader(nextViewer.splatMesh.material, { solidSurface: true, alphaDiscard: 0.15, depthWrite: false });
       }
     }
     if (typeof nextViewer.viewer.updateSplatMesh === 'function') nextViewer.viewer.updateSplatMesh();

@@ -8,7 +8,7 @@
 
   const SH_C0 = 0.28209479177387814;
   const IS_LITTLE_ENDIAN = new Uint8Array(new Uint32Array([1]).buffer)[0] === 1;
-  const DEFAULT_SPLAT_ALPHA_DISCARD = 0.20;
+  const DEFAULT_SPLAT_ALPHA_DISCARD = 0.15;
   const PLA_PETG_YIELD_MPA = 52.0; // Conservative FDM printed PETG/PLA-HT structural yield
 
   let spzModulePromise = null;
@@ -319,14 +319,17 @@
       mat.vertexShader = mat.vertexShader
         .replace('const float sqrt8 = sqrt(8.0);', `const float sqrt8 = ${radius};`)
         .replace(/cov2Dm\[0\]\[0\]\s*\+=\s*(?:0\.3|\$\{kernel2DSize\});/g, 'cov2Dm[0][0] += 0.14;')
-        .replace(/cov2Dm\[1\]\[1\]\s*\+=\s*(?:0\.3|\$\{kernel2DSize\});/g, 'cov2Dm[1][1] += 0.14;');
+        .replace(/cov2Dm\[1\]\[1\]\s*\+=\s*(?:0\.3|\$\{kernel2DSize\});/g, 'cov2Dm[1][1] += 0.14;')
+        .replace(/float term2 = .*?;/, 'float term2 = sqrt(max(1e-8, 0.25 * (a - d) * (a - d) + b * b));')
+        .replace('normalize(vec2(b, eigenValue1 - a))', 'normalize(a > d ? vec2(eigenValue1 - d, b) : vec2(b, eigenValue1 - a))');
     }
     if (typeof mat.fragmentShader === 'string') {
       const falloff = solidSurface
-        ? '1.0 - smoothstep(0.35, 3.2, A)'
+        ? '1.0 - smoothstep(1.0, 3.2, A)'
         : 'clamp(exp(-0.22 * A * A - 0.24 * A) * (1.0 - smoothstep(2.6, 4.2, A)) * 1.08, 0.0, 1.0)';
+      const maxA = solidSurface ? '3.2' : '4.2';
       mat.fragmentShader = mat.fragmentShader
-        .replace('if (A > 8.0) discard;', 'if (A > 4.2) discard;')
+        .replace('if (A > 8.0) discard;', `if (A > ${maxA}) discard;`)
         .replace(
           /float\s+opacity\s*=\s*exp\(-0\.5\s*\*\s*A\)\s*\*\s*vColor\.a;/,
           `float edgeFade = ${falloff};\n                float opacity = edgeFade * vColor.a;\n                if (opacity < ${alphaDiscard.toFixed(2)}) discard;`
