@@ -1,26 +1,43 @@
-# 🏛️ PyGrassReal Siam Floating Web
+# SafePath 3D — Open Agentic Home Safety & ADA Wheelchair Barrier Auditor
 
-**Open Agentic 3D Spatial Village powered by `.py3s` Single-Container Assets (`model/vnd.pygrassreal.py3s`)**
+> **Open Agentic Web Challenge Submission**  
+> Live Demo: **https://pygrassreal.github.io/safepath-3d/**  
+> Manifest: **https://pygrassreal.github.io/safepath-3d/.well-known/agent-manifest.json**
 
-Built for the **Open Agentic Web Challenge** (Cognizant AI Lab, Mozilla Otari, MIT Media Lab NANDA, AWS).
+SafePath 3D is a **privacy-first**, client-side multi-agent web app that helps families, caregivers, and occupational therapists audit elderly/wheelchair home safety using **20 lightweight `.py3s` containers** (`model/vnd.pygrassreal.py3s`) — each bundling 3D Gaussian Splatting visuals, a **1:1 watertight GLB physics collider**, and an IEEE CRC-32 checksum.
 
-## ✨ What It Solves
-Standard 3D Gaussian Splatting files (`.ply`) are bulky (tens of MBs) and purely visual—characters pass straight through them like ghosts. **PyGrassReal Siam Floating Web** demonstrates an open, browser-native multi-agent 3D ecosystem built on **20 static `.py3s` v2.0 containers** (12 KB–105 KB each) that unify:
-1. **3DGS Visual Splatting Layer** (Section 1)
-2. **1:1 Watertight `.glb` Solid Physics Collider** (Section 2)
-3. **UTF-8 Spatial Metadata + CRC-32 Integrity Checksum** (Section 3 & Header `0x60`)
+## Why SafePath 3D?
+- **Privacy by Default (Zero Cloud Uploads):** Every `.py3s` binary header check, CRC-32 verification, wheelchair clearance audit, and safety report export runs 100% locally in the browser.
+- **1:1 Solid Collisions (No "Ghost" Scans):** Unlike raw `.ply` point clouds (50–200 MB) that characters walk straight through, `.py3s` containers include embedded watertight GLB colliders so you can **drive a 0.76m ADA wheelchair** directly inside the room and test every barrier.
+- **Human Consent Gate:** Before any agent mutates the 3D room, a **Visitor Consent Gate** displays the **Before → After ADA Safety Score**, barrier count, CRC-32 verified assets, and payload savings (`KB` vs `.ply` `MB`).
+- **Real Physical Fixes (3D Print `.STL`):** Switch to **Print 3D** slicer mode to inspect watertight 0.20mm layer previews and export ready-to-print Z-up ASCII `.STL` assistive ramps (`16_modular_threshold_ramp`), grab bars, corner bumpers, door levers, and Deaf/HoH visual strobe beacons.
+- **Printable Safety Report:** Export a self-contained HTML report (`SafePath3D_Home_Safety_Report.html`) ready to print or save as PDF.
 
-## 🌐 Open Agentic Web Specification Conformance
-- **Discovery Manifest:** `./agent-manifest.json` and `./.well-known/agent-manifest.json`
-- **Declarative Multi-Agent Graph:** `agents/siam_artisan.hocon` compiled to `agents/siam_artisan.network.json` (`front_man: klong_concierge_agent`)
-- **Reusable WebMCP Adapter (MIT):** [`js/webmcp/py3s-webmcp-tools.js`](./js/webmcp/py3s-webmcp-tools.js) & [`js/webmcp/py3s-codec.js`](./js/webmcp/py3s-codec.js)
-- **Visitor Consent Gate:** Explicit human approval modal before mutating the 3D scene (`js/runtime/consent-gate.js`)
-- **BYOK (Bring Your Own Key):** Supports **Mozilla Otari** (`https://api.otari.ai/api/v1`, default `alibaba/qwen3.8-flash`), Gemini, OpenRouter, Ollama in browser `localStorage`, plus an instant **Zero-Key Demo Mode**.
+## Multi-Agent Network (`safepath_home_safety_auditor`)
+Declared in `agents/safepath.hocon` and `agents/safepath.network.json`:
+1. **`care_coordinator_agent` (`front_man`)** — Orchestrates room safety audits, pauses at Visitor Consent Gate, and triggers scene hydration.
+2. **`ada_barrier_auditor_agent`** — Verifies 128-byte `PY3S` headers & CRC-32 checksums, detects `< 0.90m` corridor gaps, unbridged door thresholds/stairs, and loose-rug trip hazards.
+3. **`assistive_print3d_agent`** — Computes `>= 0.96m` ADA-safe layouts, pairs modular ramps with thresholds, and exposes Print 3D `.STL` export.
 
-## 🎮 Interactive Collision & Print 3D Test
-Switch between **`🧱 Solid (.py3s)`**, **`🔬 Collider X-Ray`**, and **`🖨️ Print 3D`** (0.20mm watertight manifold slicer preview + `.STL` export), then click **`🎮 Play & Test Collision`** to walk (`WASD` + `Space`) with the Thai Artisan Explorer and test real 1:1 `.py3s` physics collision!
+### 6 Registered WebMCP Tools
+- `website_list_py3s_catalog`
+- `website_inspect_py3s_binary`
+- `website_audit_ada_barriers`
+- `website_solve_safe_layout`
+- `website_spawn_py3s_scene` *(Consent Gate required)*
+- `website_toggle_view_mode` (`solid` | `xray` | `print3d`)
 
-## 🧪 Validate Locally
+## Quick 3-Step Demo (Before → After)
+1. **Before (Hazard Room):** Starts on **Preset 1 (`35/100`, 3 red barriers)**. Switch to **Drive Wheelchair** (`WASD` / `Shift` / `Space`), drive straight forward, and feel the `0.62m` sofa–table gap, loose rug trip hazard, and unbridged door threshold block the `0.76m` wheelchair.
+2. **After (Agent Fix + Consent):** Click **Preset 2 (`♿ 2. แก้เป็นบ้านปลอดภัย`)**, inspect the **Visitor Consent Gate** (`35 → 100/100`), approve, then drive straight up the teal `16_modular_threshold_ramp` and cleanly through the `1.06m` doorway.
+3. **Export Deliverables:** Switch to **Print 3D** to preview `0.20mm` FDM layer lines and click **Export `.STL`**, or click **Export Report** in the top bar for `SafePath3D_Home_Safety_Report.html`.
+
+## License & BYOK
+- Open-source code released under the **MIT License**.
+- Works immediately in **Zero-Key Private** mode. Optional BYOK supports **Mozilla Otari** (`https://api.otari.ai/api/v1`, `alibaba/qwen3.8-flash`), Gemini, OpenRouter, or local Ollama — API keys stay strictly in browser `localStorage` (`safepath_byok_v1`).
+- Zero API keys or private backend endpoints are stored in this repository.
+
+## Validation
 ```bash
 node scripts/validate_manifest.mjs
 ```

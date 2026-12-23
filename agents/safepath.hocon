@@ -1,0 +1,52 @@
+# Open Agentic Web - Declarative Multi-Agent Network (Neuro SAN HOCON)
+# Project: SafePath 3D — Home Safety & ADA Wheelchair Barrier Auditor
+version = 1
+
+llm_config {
+  model_name = "alibaba/qwen3.8-flash"
+  byok_required = false
+  zero_key_fallback = true
+}
+
+networks {
+  safepath_home_safety_auditor {
+    front_man = "care_coordinator_agent"
+    description = "Privacy-first multi-agent home accessibility auditor inspecting 20 static .py3s binary containers via WebMCP, flagging ADA wheelchair barriers (<0.90m gaps, unbridged steps, trip hazards), and prescribing 3D-printable assistive fixes (.STL)."
+
+    agents = [
+      {
+        name = "care_coordinator_agent"
+        role = "front_man"
+        title = "Care Coordinator Director"
+        instructions = "Receive the resident or caregiver's Thai/English home safety request, delegate room hazard inspection to ada_barrier_auditor_agent, delegate printable ramp/safety gear planning to assistive_print3d_agent, and mutate the 3D home scene only after Visitor Consent Gate approval."
+        tools = [
+          "ada_barrier_auditor_agent",
+          "assistive_print3d_agent",
+          "website_spawn_py3s_scene",
+          "website_toggle_view_mode"
+        ]
+      },
+      {
+        name = "ada_barrier_auditor_agent"
+        role = "barrier_auditor"
+        title = "ADA Wheelchair Barrier Auditor"
+        instructions = "Read the 128-byte PY3S binary headers, verify IEEE CRC-32 checksums, inspect embedded 1:1 GLB collider bounds, and measure corridor clearances (<0.90m), unbridged step/stair barriers, and trip hazards."
+        tools = [
+          "website_list_py3s_catalog",
+          "website_inspect_py3s_binary",
+          "website_audit_ada_barriers"
+        ]
+      },
+      {
+        name = "assistive_print3d_agent"
+        role = "assistive_engineer"
+        title = "Assistive Layout & 3D-Print Engineer"
+        instructions = "Compute ADA-compliant (>=0.96m clearance) room layouts, attach modular threshold ramps and safety grab bars, and prepare watertight .py3s / .STL files ready for FDM 3D printing."
+        tools = [
+          "website_solve_safe_layout",
+          "website_toggle_view_mode"
+        ]
+      }
+    ]
+  }
+}

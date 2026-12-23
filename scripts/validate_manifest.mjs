@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * Conformance validator for PyGrassReal Siam Floating Web.
- * Verifies .nojekyll, root + .well-known agent-manifest.json, siam_artisan.network.json,
+ * Conformance validator for SafePath 3D (Open Agentic Web Challenge).
+ * Verifies .nojekyll, root + .well-known agent-manifest.json, safepath.network.json,
  * links.json, catalog_20.json, and every .py3s v2.0 binary header & CRC-32 checksum.
  */
 
@@ -51,8 +51,8 @@ const wkManifest = JSON.parse(fs.readFileSync(wellKnownManifestPath, 'utf8'));
 for (const [label, manifest] of [['root', rootManifest], ['.well-known', wkManifest]]) {
   assert(Array.isArray(manifest.networks) && manifest.networks.length >= 1, `${label} manifest missing networks[]`);
   const net = manifest.networks[0];
-  assert(net.name === 'siam_artisan_3d_village', `${label} manifest unexpected network name`);
-  assert(typeof net.front_man === 'string' && net.front_man.length > 0, `${label} manifest missing front_man`);
+  assert(net.name === 'safepath_home_safety_auditor', `${label} manifest unexpected network name: ${net.name}`);
+  assert(net.front_man === 'care_coordinator_agent', `${label} manifest unexpected front_man: ${net.front_man}`);
   const resolvedNetworkPath = path.resolve(
     label === 'root' ? rootDir : path.join(rootDir, '.well-known'),
     net.hocon
@@ -60,13 +60,15 @@ for (const [label, manifest] of [['root', rootManifest], ['.well-known', wkManif
   assert(fs.existsSync(resolvedNetworkPath), `${label} manifest hocon target missing: ${resolvedNetworkPath}`);
 }
 
-const networkJson = JSON.parse(fs.readFileSync(path.join(rootDir, 'agents', 'siam_artisan.network.json'), 'utf8'));
-assert(networkJson.front_man === 'klong_concierge_agent', 'Network front_man mismatch');
+const networkJson = JSON.parse(fs.readFileSync(path.join(rootDir, 'agents', 'safepath.network.json'), 'utf8'));
+assert(networkJson.networkName === 'safepath_home_safety_auditor', 'Network name mismatch');
+assert(networkJson.front_man === 'care_coordinator_agent', 'Network front_man mismatch');
 assert(Array.isArray(networkJson.agents) && networkJson.agents.length === 3, 'Expected 3 agents in network');
 assert(networkJson.agents.some((a) => a.name === networkJson.front_man), 'front_man not present in agents[]');
 for (const ag of networkJson.agents) {
   assert(ag.function && ag.function.parameters, `Agent ${ag.name} missing function.parameters schema`);
 }
+assert(Array.isArray(networkJson.webmcpTools) && networkJson.webmcpTools.length === 6, 'Expected 6 webmcpTools in network JSON');
 
 const linksJson = JSON.parse(fs.readFileSync(path.join(rootDir, 'agents', 'links.json'), 'utf8'));
 assert(linksJson.network === networkJson.networkName, 'links.json network name mismatch');
@@ -87,4 +89,4 @@ for (const asset of catalog.assets) {
   assert(storedCrc === actualCrc, `CRC-32 mismatch on ${asset.slug}`);
 }
 
-console.log('[PASS] All Open Agentic Web manifests, network JSON, links.json, and 20 .py3s containers verified!');
+console.log('[PASS] SafePath 3D Open Agentic Web manifests, network JSON (3 agents, 6 WebMCP tools), links.json, and 20 .py3s containers verified!');

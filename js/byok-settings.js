@@ -1,33 +1,34 @@
 /**
- * Open Agentic Web - Client-Side BYOK Configuration (localStorage only)
+ * SafePath 3D - Client-Side BYOK Configuration (localStorage only)
  * Zero API keys are ever shipped in the repository or sent to third-party host servers.
+ * All room geometry & accessibility audits run strictly client-side in your browser.
  */
 (function (global) {
   'use strict';
 
-  const STORAGE_KEY = 'py3s_siam_byok_v1';
+  const STORAGE_KEY = 'safepath_byok_v1';
 
   const PROVIDER_PRESETS = {
     local_demo: {
-      label: '⚡ Zero-Key Local Agent Engine (Free Demo)',
+      label: '⚡ Zero-Key Local Engine (100% Private)',
       endpoint: '',
-      model: 'local-deterministic-planner-v1',
+      model: 'local-ada-auditor-v1',
       requiresKey: false,
-      help: 'Works immediately with zero API key! Runs real .py3s binary inspection, WebMCP tools, and Consent Gate locally.',
+      help: 'Works offline with zero API key! Runs real .py3s CRC-32 checks, ADA barrier measurements, WebMCP tools, and Consent Gate locally in your browser.',
     },
     otari: {
       label: '🦊 Mozilla Otari Gateway',
       endpoint: 'https://api.otari.ai/api/v1',
       model: 'alibaba/qwen3.8-flash',
       requiresKey: true,
-      help: 'Recommended for Open Agentic Web Challenge. Paste your Otari API key (stored strictly in browser localStorage).',
+      help: 'Recommended for Open Agentic Web Challenge. Paste your Otari API key (stored strictly in browser localStorage; only text catalog slugs are ever sent).',
     },
     gemini: {
       label: '✨ Google Gemini (OpenAI-Compat)',
       endpoint: 'https://generativelanguage.googleapis.com/v1beta/openai',
       model: 'gemini-2.5-flash',
       requiresKey: true,
-      help: 'Use a free-tier Google AI Studio API key directly from your browser.',
+      help: 'Connect directly from your browser using a Google AI Studio key. Home coordinates stay on-device.',
     },
     openrouter: {
       label: '🌐 OpenRouter',
@@ -81,16 +82,17 @@
   function updateBadgeUI() {
     const cfg = getConfig();
     const badge = document.getElementById('byok-status-badge');
+    const pill = document.getElementById('btn-open-byok');
     if (!badge) return;
     if (cfg.provider === 'local_demo' || (PROVIDER_PRESETS[cfg.provider].requiresKey && !cfg.apiKey)) {
-      badge.textContent = '⚡ Zero-Key Demo';
-      badge.classList.remove('is-byok-live');
+      badge.textContent = '🔒 Zero-Key Private';
+      if (pill) pill.classList.remove('is-byok-live');
     } else if (cfg.provider === 'otari') {
       badge.textContent = `🦊 Otari: ${cfg.model}`;
-      badge.classList.add('is-byok-live');
+      if (pill) pill.classList.add('is-byok-live');
     } else {
       badge.textContent = `🔑 ${cfg.provider.toUpperCase()}: ${cfg.model}`;
-      badge.classList.add('is-byok-live');
+      if (pill) pill.classList.add('is-byok-live');
     }
   }
 

@@ -1,0 +1,155 @@
+{
+  "version": 1,
+  "networkName": "safepath_home_safety_auditor",
+  "front_man": "care_coordinator_agent",
+  "llm_config": {
+    "model_name": "alibaba/qwen3.8-flash",
+    "byok_supported": true,
+    "zero_key_fallback": true
+  },
+  "agents": [
+    {
+      "name": "care_coordinator_agent",
+      "role": "front_man",
+      "title": "Care Coordinator Director",
+      "icon": "🧭",
+      "function": {
+        "description": "Coordinate the privacy-first SafePath 3D home safety audit, delegate barrier checks and 3D-printable assistive fixes, and trigger Visitor Consent Gate before mutating the 3D scene.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "Resident or caregiver Thai/English home safety or wheelchair audit request."
+            }
+          },
+          "required": ["request"]
+        }
+      },
+      "instructions": "Coordinate the SafePath 3D room accessibility audit. Delegate binary inspection and ADA clearance audits to ada_barrier_auditor_agent, delegate safe layout and 3D-printable ramp fixes to assistive_print3d_agent, and trigger Visitor Consent Gate before updating the 3D scene.",
+      "downstreamAgents": ["ada_barrier_auditor_agent", "assistive_print3d_agent"],
+      "tools": ["website_spawn_py3s_scene", "website_toggle_view_mode"]
+    },
+    {
+      "name": "ada_barrier_auditor_agent",
+      "role": "barrier_auditor",
+      "title": "ADA Wheelchair Barrier Auditor",
+      "icon": "🚨",
+      "function": {
+        "description": "Inspect 128-byte PY3S binary headers, verify CRC-32 checksums, and detect wheelchair barriers (<0.90m corridor gaps, unbridged steps/stairs, loose rug trip hazards) using 1:1 GLB collider bounds.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "Room objects or .py3s slugs to audit for ADA wheelchair compliance."
+            }
+          },
+          "required": ["request"]
+        }
+      },
+      "instructions": "Query the 20-item home safety .py3s catalog, verify IEEE CRC-32 integrity, extract exact 1:1 GLB collider subBoxes, and report ADA barriers with severity and clearance measurements in meters.",
+      "downstreamAgents": [],
+      "tools": ["website_list_py3s_catalog", "website_inspect_py3s_binary", "website_audit_ada_barriers"]
+    },
+    {
+      "name": "assistive_print3d_agent",
+      "role": "assistive_engineer",
+      "title": "Assistive Layout & 3D-Print Engineer",
+      "icon": "🖨️",
+      "function": {
+        "description": "Compute safe wheelchair-accessible layouts (>=0.96m corridors) or realistic hazard-before audit rooms, pair raised thresholds with 3D-printable ramps, and switch to Print 3D slicer view (.STL export).",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "Target accessible room configuration or assistive 3D-print request."
+            }
+          },
+          "required": ["request"]
+        }
+      },
+      "instructions": "Use verified .py3s dimensions to place rooms with >=0.96m ADA clearance, bridge threshold/step barriers with 16_modular_threshold_ramp, and expose watertight printable gear in Print 3D mode.",
+      "downstreamAgents": [],
+      "tools": ["website_solve_safe_layout", "website_toggle_view_mode"]
+    }
+  ],
+  "webmcpTools": [
+    {
+      "name": "website_list_py3s_catalog",
+      "description": "Search the 20 pre-packed Home Safety & Assistive .py3s models by category or keyword tags.",
+      "requiresConsent": false,
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "category": { "type": "string", "enum": ["all", "room_barriers", "furniture", "bathroom_care", "assistive_3dprint"] },
+          "query": { "type": "string" }
+        }
+      }
+    },
+    {
+      "name": "website_inspect_py3s_binary",
+      "description": "Fetch and unpack a .py3s container in-browser to verify magic PY3S, CRC-32 checksum, splat count, hazard metadata, and 1:1 GLB collider dimensions.",
+      "requiresConsent": false,
+      "parameters": {
+        "type": "object",
+        "required": ["slug"],
+        "properties": {
+          "slug": { "type": "string" }
+        }
+      }
+    },
+    {
+      "name": "website_audit_ada_barriers",
+      "description": "Run client-side ADA wheelchair compliance audit over placements: checks pairwise corridor gaps (<0.90m), unbridged step/stair barriers, and trip hazards, returning a 0-100 Safety Score and barrier coordinates.",
+      "requiresConsent": false,
+      "parameters": {
+        "type": "object",
+        "required": ["placements"],
+        "properties": {
+          "placements": { "type": "array" },
+          "wheelchairWidthM": { "type": "number" }
+        }
+      }
+    },
+    {
+      "name": "website_solve_safe_layout",
+      "description": "Compute room placements for either a realistic Before-Audit hazard scenario (presetMode: 'hazard_before') or ADA-safe accessible layouts (>=0.96m clear path).",
+      "requiresConsent": false,
+      "parameters": {
+        "type": "object",
+        "required": ["slugs"],
+        "properties": {
+          "slugs": { "type": "array", "items": { "type": "string" } },
+          "theme": { "type": "string" },
+          "presetMode": { "type": "string", "enum": ["safe_after", "hazard_before", "bathroom_care", "elderly_bedroom", "custom"] }
+        }
+      }
+    },
+    {
+      "name": "website_spawn_py3s_scene",
+      "description": "Hydrate the verified .py3s 3DGS + 1:1 GLB colliders and ADA barrier markers into the Three.js scene after Visitor Consent Gate approval.",
+      "requiresConsent": true,
+      "parameters": {
+        "type": "object",
+        "required": ["placements"],
+        "properties": {
+          "placements": { "type": "array" }
+        }
+      }
+    },
+    {
+      "name": "website_toggle_view_mode",
+      "description": "Switch .py3s layer view between solid (.py3s), xray (1:1 collider wireframe), and print3d (0.20mm watertight 3D-print slicer preview for assistive gear).",
+      "requiresConsent": false,
+      "parameters": {
+        "type": "object",
+        "required": ["mode"],
+        "properties": {
+          "mode": { "type": "string", "enum": ["solid", "xray", "print3d"] }
+        }
+      }
+    }
+  ]
+}

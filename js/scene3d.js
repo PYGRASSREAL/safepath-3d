@@ -1,23 +1,27 @@
 /**
- * PyGrassReal Siam Floating Web - 3D Scene Engine (Three.js + .py3s Dual-Layer Renderer)
- * Renders Section 1 (3D Gaussian Splatting cloud) + Section 2 (1:1 GLB Solid Collider)
- * Supports Solid (.py3s), Collider X-Ray, Ghost (.ply) comparison, Drag & Drop .py3s, and Click Inspection.
+ * SafePath 3D - 3D Home Safety Room & Dual-Layer .py3s Renderer (Three.js)
+ * Features:
+ *   - 12m x 10m warm oak interior floor + 1.0m ADA metric grid + cutaway N/W walls
+ *   - Section 1 (3DGS Splat cloud) + Section 2 (1:1 GLB Solid Collider)
+ *   - 3 Layer Modes: Solid (.py3s) / Collider X-Ray / Print 3D (0.20mm FDM + .STL Export)
+ *   - Live pulsing red ADA barrier floor markers (updated automatically on audit)
+ *   - Full 360° Orbit Rotate + Scroll Zoom + Pan, Drag & Drop .py3s, Click Inspection
  */
 (function (global) {
   'use strict';
 
   const container = document.getElementById('threejs-viewport');
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x0b1622);
-  scene.fog = new THREE.FogExp2(0x0d1b2a, 0.018);
+  scene.background = new THREE.Color(0x0c1420);
+  scene.fog = new THREE.FogExp2(0x0e1726, 0.015);
 
   const camera = new THREE.PerspectiveCamera(
-    52,
+    50,
     Math.max(1, container.clientWidth) / Math.max(1, container.clientHeight),
     0.1,
-    180
+    140
   );
-  camera.position.set(0, 7.2, 12.5);
+  camera.position.set(0.4, 7.6, 11.4);
 
   const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -35,100 +39,179 @@
   controls.enablePan = true;
   controls.enableDamping = true;
   controls.dampingFactor = 0.08;
-  controls.maxPolarAngle = Math.PI * 0.48;
+  controls.maxPolarAngle = Math.PI * 0.485;
   controls.minDistance = 1.6;
-  controls.maxDistance = 36;
-  controls.target.set(0, 0.9, -0.5);
+  controls.maxDistance = 32;
+  controls.target.set(0, 0.7, -0.4);
 
-  // Lighting: Warm Siam Golden-Hour Sunset + Ambient Sky
-  const hemiLight = new THREE.HemisphereLight(0xfde68a, 0x0f2936, 0.88);
+  // Soft daylight architectural lighting
+  const hemiLight = new THREE.HemisphereLight(0xf8fafc, 0x334155, 0.92);
   scene.add(hemiLight);
 
-  const sunLight = new THREE.DirectionalLight(0xffedd5, 1.55);
-  sunLight.position.set(12, 18, 10);
+  const sunLight = new THREE.DirectionalLight(0xfff7ed, 1.38);
+  sunLight.position.set(10, 16, 11);
   sunLight.castShadow = true;
   sunLight.shadow.mapSize.set(2048, 2048);
   sunLight.shadow.camera.near = 1;
-  sunLight.shadow.camera.far = 50;
-  sunLight.shadow.camera.left = -14;
-  sunLight.shadow.camera.right = 14;
-  sunLight.shadow.camera.top = 14;
-  sunLight.shadow.camera.bottom = -14;
+  sunLight.shadow.camera.far = 42;
+  sunLight.shadow.camera.left = -10;
+  sunLight.shadow.camera.right = 10;
+  sunLight.shadow.camera.top = 10;
+  sunLight.shadow.camera.bottom = -10;
   sunLight.shadow.bias = -0.0005;
   scene.add(sunLight);
 
-  const rimLight = new THREE.DirectionalLight(0x38bdf8, 0.45);
-  rimLight.position.set(-10, 8, -12);
-  scene.add(rimLight);
+  const fillLight = new THREE.DirectionalLight(0x7dd3fc, 0.42);
+  fillLight.position.set(-9, 8, -8);
+  scene.add(fillLight);
 
-  // Canal Water + Wooden Pier Deck (16m x 12m)
-  const waterGeo = new THREE.PlaneGeometry(140, 140, 48, 48);
-  waterGeo.rotateX(-Math.PI / 2);
-  const waterMat = new THREE.MeshStandardMaterial({
-    color: 0x0b4f5c,
-    roughness: 0.22,
-    metalness: 0.45,
-    flatShading: true,
-  });
-  const waterMesh = new THREE.Mesh(waterGeo, waterMat);
-  waterMesh.position.y = -0.32;
-  waterMesh.receiveShadow = true;
-  scene.add(waterMesh);
+  // 12m x 10m Warm Oak Hardwood Floor + Subtle 1.0m ADA Metric Grid
+  const roomGroup = new THREE.Group();
+  const oakTex = (() => {
+    const c = document.createElement('canvas');
+    c.width = 256;
+    c.height = 256;
+    const g = c.getContext('2d');
+    const tones = ['#c89b6e', '#be8f60', '#b88859', '#cfa476', '#c29364'];
+    const rowH = 32;
+    for (let y = 0; y < 256; y += rowH) {
+      g.fillStyle = tones[(y / rowH) % tones.length];
+      g.fillRect(0, y, 256, rowH);
+      g.fillStyle = 'rgba(72, 46, 22, 0.24)';
+      g.fillRect(0, y, 256, 2);
+      const seamX = ((y / rowH) * 97) % 256;
+      g.fillRect(seamX, y, 2, rowH);
+    }
+    const tex = new THREE.CanvasTexture(c);
+    tex.wrapS = THREE.RepeatWrapping;
+    tex.wrapT = THREE.RepeatWrapping;
+    tex.repeat.set(4, 3);
+    return tex;
+  })();
 
-  const deckGroup = new THREE.Group();
-  const deckBase = new THREE.Mesh(
-    new THREE.BoxGeometry(16.4, 0.38, 12.4),
-    new THREE.MeshStandardMaterial({ color: 0x5c3a1e, roughness: 0.85 })
+  const floorSlab = new THREE.Mesh(
+    new THREE.BoxGeometry(12.2, 0.28, 10.2),
+    new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.9 })
   );
-  deckBase.position.y = -0.19;
-  deckBase.receiveShadow = true;
-  deckGroup.add(deckBase);
+  floorSlab.position.y = -0.15;
+  floorSlab.receiveShadow = true;
+  roomGroup.add(floorSlab);
 
-  // Teak plank grid lines & decorative mooring posts at corners
-  const plankGeo = new THREE.BoxGeometry(16.1, 0.03, 0.44);
-  const plankMatA = new THREE.MeshStandardMaterial({ color: 0x7c4f28, roughness: 0.78 });
-  const plankMatB = new THREE.MeshStandardMaterial({ color: 0x6b4321, roughness: 0.82 });
-  for (let i = -11; i <= 11; i++) {
-    const p = new THREE.Mesh(plankGeo, i % 2 === 0 ? plankMatA : plankMatB);
-    p.position.set(0, 0.005, i * 0.51);
-    p.receiveShadow = true;
-    deckGroup.add(p);
-  }
+  const floorSurface = new THREE.Mesh(
+    new THREE.PlaneGeometry(12.0, 10.0),
+    new THREE.MeshStandardMaterial({ map: oakTex, roughness: 0.68, metalness: 0.04 })
+  );
+  floorSurface.rotation.x = -Math.PI / 2;
+  floorSurface.position.y = 0.002;
+  floorSurface.receiveShadow = true;
+  roomGroup.add(floorSurface);
 
-  // Subtle gold pier trim
-  const trimMat = new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.4, metalness: 0.5 });
-  const borderN = new THREE.Mesh(new THREE.BoxGeometry(16.6, 0.14, 0.18), trimMat);
-  borderN.position.set(0, 0.04, -6.2);
+  // Subtle 1.0m metric grid for ADA aisle judgment
+  const grid = new THREE.GridHelper(12, 12, 0x0d9488, 0x1e293b);
+  grid.position.y = 0.008;
+  grid.scale.set(1.0, 1.0, 10 / 12);
+  grid.material.transparent = true;
+  grid.material.opacity = 0.28;
+  roomGroup.add(grid);
+
+  // Perimeter trim rails (clean architectural cutaway)
+  const trimMat = new THREE.MeshStandardMaterial({ color: 0x0f766e, roughness: 0.45, metalness: 0.2 });
+  const borderN = new THREE.Mesh(new THREE.BoxGeometry(12.24, 0.09, 0.14), trimMat);
+  borderN.position.set(0, 0.04, -5.05);
   const borderS = borderN.clone();
-  borderS.position.z = 6.2;
-  const borderW = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.14, 12.4), trimMat);
-  borderW.position.set(-8.2, 0.04, 0);
+  borderS.position.z = 5.05;
+  const borderW = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.09, 10.24), trimMat);
+  borderW.position.set(-6.05, 0.04, 0);
   const borderE = borderW.clone();
-  borderE.position.x = 8.2;
-  deckGroup.add(borderN, borderS, borderW, borderE);
+  borderE.position.x = 6.05;
+  roomGroup.add(borderN, borderS, borderW, borderE);
 
-  // Spawn pad indicator for Playable Character at (0, 0, 4.4)
+  // Cutaway North & West Walls (translucent from outside or low-profile interior backdrop so camera orbits freely!)
+  const wallMat = new THREE.MeshStandardMaterial({
+    color: 0xe7e5df,
+    roughness: 0.88,
+    side: THREE.DoubleSide,
+  });
+  const northWall = new THREE.Mesh(new THREE.BoxGeometry(12.2, 2.2, 0.16), wallMat);
+  northWall.position.set(0, 1.1, -5.08);
+  northWall.receiveShadow = true;
+  const westWall = new THREE.Mesh(new THREE.BoxGeometry(0.16, 2.2, 10.2), wallMat);
+  westWall.position.set(-6.08, 1.1, 0);
+  westWall.receiveShadow = true;
+  // Baseboard accents
+  const baseboardMat = new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.7 });
+  const bbN = new THREE.Mesh(new THREE.BoxGeometry(12.16, 0.16, 0.20), baseboardMat);
+  bbN.position.set(0, 0.08, -5.04);
+  const bbW = new THREE.Mesh(new THREE.BoxGeometry(0.20, 0.16, 10.16), baseboardMat);
+  bbW.position.set(-6.04, 0.08, 0);
+  roomGroup.add(northWall, westWall, bbN, bbW);
+
+  // Subtle wheelchair spawn pad indicator at (0, 0, 3.8)
   const spawnRing = new THREE.Mesh(
-    new THREE.RingGeometry(0.55, 0.72, 32),
-    new THREE.MeshBasicMaterial({ color: 0xfbbf24, side: THREE.DoubleSide, transparent: true, opacity: 0.75 })
+    new THREE.RingGeometry(0.46, 0.62, 32),
+    new THREE.MeshBasicMaterial({ color: 0x14b8a6, side: THREE.DoubleSide, transparent: true, opacity: 0.75 })
   );
   spawnRing.rotation.x = -Math.PI / 2;
-  spawnRing.position.set(0, 0.028, 4.4);
-  deckGroup.add(spawnRing);
+  spawnRing.position.set(0, 0.018, 3.8);
+  roomGroup.add(spawnRing);
 
-  // Floating lotus accents around canal perimeter
-  const padMat = new THREE.MeshStandardMaterial({ color: 0x15803d, roughness: 0.7 });
-  const flowerMat = new THREE.MeshStandardMaterial({ color: 0xf472b6, roughness: 0.4 });
-  const lotusCoords = [[-9.6, -3.5], [-10.2, 1.8], [9.7, -2.4], [10.4, 3.1], [-4.5, -7.8], [5.1, -7.6]];
-  for (const [lx, lz] of lotusCoords) {
-    const pad = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.45, 0.04, 12), padMat);
-    pad.position.set(lx, -0.28, lz);
-    const fl = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.24, 6), flowerMat);
-    fl.position.set(lx, -0.15, lz);
-    fl.rotation.x = Math.PI;
-    scene.add(pad, fl);
+  scene.add(roomGroup);
+
+  // Live pulsing red ADA Barrier markers group
+  const barrierMarkersGroup = new THREE.Group();
+  barrierMarkersGroup.name = 'adaBarrierMarkers';
+  scene.add(barrierMarkersGroup);
+  let barrierMarkerMeshes = [];
+
+  function rebuildBarrierMarkers(audit) {
+    while (barrierMarkersGroup.children.length > 0) {
+      const child = barrierMarkersGroup.children[0];
+      barrierMarkersGroup.remove(child);
+      if (child.geometry) child.geometry.dispose();
+      if (child.material) child.material.dispose();
+    }
+    barrierMarkerMeshes = [];
+
+    const barriers = audit?.barriers || [];
+    for (const b of barriers) {
+      const rad = Math.max(0.45, Math.min(1.1, b.radius || 0.72));
+      const disc = new THREE.Mesh(
+        new THREE.CircleGeometry(rad, 32),
+        new THREE.MeshBasicMaterial({
+          color: 0xef4444,
+          transparent: true,
+          opacity: 0.28,
+          side: THREE.DoubleSide,
+          depthWrite: false,
+        })
+      );
+      disc.rotation.x = -Math.PI / 2;
+      disc.position.set(b.x || 0, 0.026, b.z || 0);
+
+      const ring = new THREE.Mesh(
+        new THREE.RingGeometry(rad * 0.84, rad, 32),
+        new THREE.MeshBasicMaterial({
+          color: 0xf87171,
+          transparent: true,
+          opacity: 0.9,
+          side: THREE.DoubleSide,
+          depthWrite: false,
+        })
+      );
+      ring.rotation.x = -Math.PI / 2;
+      ring.position.set(b.x || 0, 0.032, b.z || 0);
+
+      // Vertical floating warning diamond beacon above hazard
+      const diamond = new THREE.Mesh(
+        new THREE.OctahedronGeometry(0.14, 0),
+        new THREE.MeshBasicMaterial({ color: 0xef4444, transparent: true, opacity: 0.92 })
+      );
+      diamond.position.set(b.x || 0, 0.95, b.z || 0);
+
+      barrierMarkersGroup.add(disc, ring, diamond);
+      barrierMarkerMeshes.push({ disc, ring, diamond, baseRad: rad });
+    }
   }
-  scene.add(deckGroup);
 
   // Soft Gaussian Splat Sprite Texture
   const splatSpriteTex = (() => {
@@ -138,13 +221,12 @@
     const g = c.getContext('2d');
     const grad = g.createRadialGradient(32, 32, 2, 32, 32, 30);
     grad.addColorStop(0, 'rgba(255,255,255,1)');
-    grad.addColorStop(0.42, 'rgba(255,255,255,0.75)');
-    grad.addColorStop(0.75, 'rgba(255,255,255,0.20)');
+    grad.addColorStop(0.45, 'rgba(255,255,255,0.72)');
+    grad.addColorStop(0.76, 'rgba(255,255,255,0.18)');
     grad.addColorStop(1, 'rgba(255,255,255,0)');
     g.fillStyle = grad;
     g.fillRect(0, 0, 64, 64);
-    const tex = new THREE.CanvasTexture(c);
-    return tex;
+    return new THREE.CanvasTexture(c);
   })();
 
   const sharedGltfLoader = new THREE.GLTFLoader();
@@ -152,16 +234,16 @@
   placedObjectsGroup.name = 'placedPy3sObjects';
   scene.add(placedObjectsGroup);
 
-  // Procedural FDM 0.20mm 3D Print Slicer Filament Material (horizontal layer striations)
+  // Procedural FDM 0.20mm 3D Print Slicer Filament Material (horizontal layer lines)
   const print3dLayerMaterial = (() => {
     const c = document.createElement('canvas');
     c.width = 64;
     c.height = 128;
     const g = c.getContext('2d');
-    g.fillStyle = '#e2efe9';
+    g.fillStyle = '#e2f4ee';
     g.fillRect(0, 0, 64, 128);
     for (let y = 0; y < 128; y += 8) {
-      g.fillStyle = y % 16 === 0 ? '#b7e4cf' : '#cde8dc';
+      g.fillStyle = y % 16 === 0 ? '#a7f3d0' : '#d1fae5';
       g.fillRect(0, y, 64, 2);
       g.fillStyle = '#f8fafc';
       g.fillRect(0, y + 3, 64, 2);
@@ -169,11 +251,10 @@
     const tex = new THREE.CanvasTexture(c);
     tex.wrapS = THREE.RepeatWrapping;
     tex.wrapT = THREE.RepeatWrapping;
-    tex.repeat.set(1, 1);
     return new THREE.MeshStandardMaterial({
       map: tex,
-      color: 0xe6f9f0,
-      roughness: 0.42,
+      color: 0xe6f9f2,
+      roughness: 0.4,
       metalness: 0.08,
       emissive: new THREE.Color(0x064e3b),
       emissiveIntensity: 0.14,
@@ -189,14 +270,13 @@
       const y = pos.getY(i);
       const z = pos.getZ(i);
       uvs[i * 2] = (x + z) * 0.6;
-      uvs[i * 2 + 1] = y * 3.8; // Crisp horizontal 3D-printed layer lines along Y
+      uvs[i * 2 + 1] = y * 4.2;
     }
     geometry.setAttribute('uv', new THREE.BufferAttribute(uvs, 2));
   }
 
   function estimatePrintMetrics(info) {
     const dims = info.dimensions || [1, 1, 1];
-    // Scale 1m scene prop to 1:20 tabletop miniature scale (cm) for realistic FDM print estimate
     const volCm3 = Math.max(8, (dims[0] * 5.0) * (dims[1] * 5.0) * (dims[2] * 5.0) * 0.24);
     const estGrams = Math.round(volCm3 * 1.24);
     const estMinutes = Math.max(12, Math.round(estGrams * 1.45));
@@ -205,7 +285,7 @@
 
   function exportEntityToStl(entity) {
     if (!entity || !entity.solidMesh) return;
-    const slug = entity.info?.slug || 'py3s_model';
+    const slug = entity.info?.slug || 'safepath_model';
     const lines = [`solid ${slug}`];
     const vA = new THREE.Vector3();
     const vB = new THREE.Vector3();
@@ -225,10 +305,10 @@
         const i0 = idx ? idx.getX(t * 3) : t * 3;
         const i1 = idx ? idx.getX(t * 3 + 1) : t * 3 + 1;
         const i2 = idx ? idx.getX(t * 3 + 2) : t * 3 + 2;
-        // Swap Y/Z for standard Z-up 3D Slicer orientation (Creality / Bambu / Prusa)
-        vA.fromBufferAttribute(pos, i0).multiplyScalar(50);
-        vB.fromBufferAttribute(pos, i1).multiplyScalar(50);
-        vC.fromBufferAttribute(pos, i2).multiplyScalar(50);
+        // Standard Z-up slicer orientation (Bambu / Prusa / Creality)
+        vA.fromBufferAttribute(pos, i0).multiplyScalar(100);
+        vB.fromBufferAttribute(pos, i1).multiplyScalar(100);
+        vC.fromBufferAttribute(pos, i2).multiplyScalar(100);
         const aZup = [vA.x, -vA.z, vA.y];
         const bZup = [vB.x, -vB.z, vB.y];
         const cZup = [vC.x, -vC.z, vC.y];
@@ -256,10 +336,12 @@
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
-  let placedEntities = []; // { id, placement, group, solidMesh, splatPoints, wireGroup, brimMesh, worldBoxes, unpackedInfo, highlightTimer }
+  let placedEntities = [];
   let physicsMode = 'solid'; // 'solid' | 'xray' | 'print3d'
   let appMode = 'design'; // 'design' | 'play'
   let selectedEntity = null;
+  let currentAudit = { safetyScore: 100, status: 'ADA SAFE', barrierCount: 0, barriers: [], advisories: [] };
+  let strobeLights = [];
 
   function parseGlbBuffer(arrayBuffer) {
     return new Promise((resolve, reject) => {
@@ -282,11 +364,11 @@
       geo.setAttribute('color', new THREE.BufferAttribute(parsed.colors, 3));
       const avgScale = parsed.scales.reduce((a, b) => a + b, 0) / parsed.count;
       const mat = new THREE.PointsMaterial({
-        size: Math.max(0.08, Math.min(0.22, avgScale * 2.4)),
+        size: Math.max(0.06, Math.min(0.18, avgScale * 2.1)),
         map: splatSpriteTex,
         vertexColors: true,
         transparent: true,
-        opacity: 0.94,
+        opacity: 0.90,
         alphaTest: 0.08,
         depthWrite: true,
       });
@@ -347,7 +429,7 @@
           child.material = orig;
           if (child.material) {
             child.material.transparent = isXray;
-            child.material.opacity = isXray ? 0.25 : 0.96;
+            child.material.opacity = isXray ? 0.24 : 0.96;
             child.material.emissive = new THREE.Color(0x000000);
             child.material.emissiveIntensity = 0;
             child.material.needsUpdate = true;
@@ -358,7 +440,7 @@
     if (entity.splatPoints) {
       entity.splatPoints.visible = !isPrint3d;
       if (entity.splatPoints.material) {
-        entity.splatPoints.material.opacity = isXray ? 0.38 : 0.94;
+        entity.splatPoints.material.opacity = isXray ? 0.34 : 0.90;
       }
     }
     if (entity.brimMesh) {
@@ -369,8 +451,11 @@
       entity.wireGroup.visible = showWire;
       entity.wireGroup.traverse((c) => {
         if (c.material) {
-          c.material.color.setHex(entity.highlightTimer > 0 ? 0xfbbf24 : (isPrint3d ? 0x10b981 : 0x22d3ee));
-          c.material.opacity = entity.highlightTimer > 0 ? 0.95 : 0.72;
+          const col = entity.highlightTimer > 0
+            ? (entity.info.walkableTop ? 0x34d399 : 0xf87171)
+            : (isPrint3d ? 0x10b981 : 0x22d3ee);
+          c.material.color.setHex(col);
+          c.material.opacity = entity.highlightTimer > 0 ? 0.96 : 0.72;
         }
       });
     }
@@ -380,18 +465,18 @@
     const el = document.getElementById('collision-telemetry');
     if (!el) return;
     let totalGrams = 0;
+    let printableCount = 0;
     for (const e of placedEntities) {
       totalGrams += estimatePrintMetrics(e.info).estGrams;
+      if (e.info.printableGear) printableCount++;
     }
     el.innerHTML =
       `🖨️ <strong>PRINT 3D SLICER PREVIEW (.py3s Watertight Manifold):</strong> ` +
-      `0.20mm Layer Height · 15% Gyroid Infill · Est. <b>${totalGrams}g PLA</b> across ${placedEntities.length} models (Click any object to Export <code>.STL</code>)`;
+      `0.20mm Layer Height · ${printableCount} Assistive Gear · Est. <b>${totalGrams}g PLA</b> (Click any object to Export <code>.STL</code>)`;
     el.className = 'collision-telemetry is-visible is-print3d';
     setTimeout(() => {
-      if (physicsMode === 'print3d') {
-        el.className = 'collision-telemetry';
-      }
-    }, 3400);
+      if (physicsMode === 'print3d') el.className = 'collision-telemetry';
+    }, 3600);
   }
 
   function setPhysicsMode(mode) {
@@ -400,20 +485,35 @@
     document.querySelectorAll('[data-physics-mode]').forEach((btn) => {
       btn.classList.toggle('active', btn.dataset.physicsMode === physicsMode);
     });
-    if (physicsMode === 'print3d') {
-      showPrintModeBanner();
-    }
+    if (physicsMode === 'print3d') showPrintModeBanner();
     if (selectedEntity) updateInspectorPanel(selectedEntity);
   }
 
   function setAppMode(mode) {
     appMode = mode;
     controls.enabled = true;
-    if (mode === 'play') {
-      if (global.SiamCharacter) global.SiamCharacter.setPlayMode(true, camera, controls);
-    } else {
-      if (global.SiamCharacter) global.SiamCharacter.setPlayMode(false, camera, controls);
+    if (global.SafePathCharacter) {
+      global.SafePathCharacter.setPlayMode(mode === 'play', camera, controls);
     }
+  }
+
+  function runLiveAudit(explicitAudit = null) {
+    const placements = placedEntities.map((e) => ({
+      slug: e.info.slug,
+      name: e.info.name,
+      nameTh: e.info.nameTh,
+      category: e.info.category,
+      printableGear: Boolean(e.info.printableGear),
+      hazardType: e.info.hazardType || null,
+      dimensions: e.info.dimensions,
+      x: e.group.position.x,
+      z: e.group.position.z,
+      yaw: e.group.rotation.y,
+    }));
+    currentAudit = explicitAudit || global.Py3sWebMCP.auditAdaBarriers({ placements });
+    rebuildBarrierMarkers(currentAudit);
+    updateHudSceneStats();
+    return currentAudit;
   }
 
   function clearScene() {
@@ -421,8 +521,10 @@
       placedObjectsGroup.remove(placedObjectsGroup.children[0]);
     }
     placedEntities = [];
+    strobeLights = [];
     selectedEntity = null;
     updateInspectorPanel(null);
+    runLiveAudit();
   }
 
   async function spawnSingleEntity(placement, preloadedInfo = null) {
@@ -434,9 +536,7 @@
 
     // 1) Section 1: 3DGS Splat Layer
     const splatPoints = createSplatPoints(unpacked.spzData, unpacked.metadata);
-    if (splatPoints) {
-      group.add(splatPoints);
-    }
+    if (splatPoints) group.add(splatPoints);
 
     // 2) Section 2: 1:1 Solid GLB Collider Layer
     let solidMesh = null;
@@ -450,9 +550,7 @@
         if (child.isMesh) {
           child.castShadow = true;
           child.receiveShadow = true;
-          if (child.geometry) {
-            ensurePlanarLayerUVs(child.geometry);
-          }
+          if (child.geometry) ensurePlanarLayerUVs(child.geometry);
           if (child.material) {
             child.material = child.material.clone();
             child.userData.origMaterial = child.material;
@@ -462,10 +560,10 @@
       group.add(solidMesh);
     }
 
-    // 2.5) 3D Print Build-Plate Slicer Brim Outline (visible in Print 3D mode)
+    // 2.5) 3D Print Build-Plate Slicer Brim Outline
     const baseBounds = info.bounds || { min: [-0.5, 0, -0.5], max: [0.5, 1, 0.5] };
-    const bw = Math.max(0.4, (baseBounds.max[0] - baseBounds.min[0]) + 0.22);
-    const bd = Math.max(0.4, (baseBounds.max[2] - baseBounds.min[2]) + 0.22);
+    const bw = Math.max(0.35, (baseBounds.max[0] - baseBounds.min[0]) + 0.22);
+    const bd = Math.max(0.35, (baseBounds.max[2] - baseBounds.min[2]) + 0.22);
     const brimMesh = new THREE.LineLoop(
       new THREE.BufferGeometry().setFromPoints([
         new THREE.Vector3(-bw * 0.5, 0.02, -bd * 0.5),
@@ -473,21 +571,21 @@
         new THREE.Vector3(bw * 0.5, 0.02, bd * 0.5),
         new THREE.Vector3(-bw * 0.5, 0.02, bd * 0.5),
       ]),
-      new THREE.LineBasicMaterial({ color: 0x10b981, transparent: true, opacity: 0.9 })
+      new THREE.LineBasicMaterial({ color: 0x10b981, transparent: true, opacity: 0.92 })
     );
     brimMesh.visible = false;
     group.add(brimMesh);
 
-    // 3) 1:1 Cyan Collider Wireframe Overlay
+    // 3) 1:1 Collider Wireframe Overlay
     const wireGroup = new THREE.Group();
     const subBoxes = info.subBoxes && info.subBoxes.length
       ? info.subBoxes
       : [{ min: baseBounds.min, max: baseBounds.max, walkable: false }];
 
     for (const sb of subBoxes) {
-      const sx = Math.max(0.05, sb.max[0] - sb.min[0]);
-      const sy = Math.max(0.05, sb.max[1] - sb.min[1]);
-      const sz = Math.max(0.05, sb.max[2] - sb.min[2]);
+      const sx = Math.max(0.04, sb.max[0] - sb.min[0]);
+      const sy = Math.max(0.04, sb.max[1] - sb.min[1]);
+      const sz = Math.max(0.04, sb.max[2] - sb.min[2]);
       const boxGeo = new THREE.BoxGeometry(sx, sy, sz);
       const edges = new THREE.EdgesGeometry(boxGeo);
       const line = new THREE.LineSegments(
@@ -504,11 +602,12 @@
     wireGroup.visible = false;
     group.add(wireGroup);
 
-    // Optional warm lantern point light
+    // Optional Deaf/HoH visual alert beacon strobe light
     if (info.emitsLight) {
-      const light = new THREE.PointLight(0xfde047, 1.4, 7.5, 1.8);
-      light.position.set(0, 1.8, 0);
+      const light = new THREE.PointLight(0x38bdf8, 1.5, 6.0, 1.8);
+      light.position.set(0, 1.68, 0);
       group.add(light);
+      strobeLights.push(light);
     }
 
     const worldBoxes = computeWorldBoxes(
@@ -540,43 +639,73 @@
     return entity;
   }
 
-  async function spawnPlacements(placements, { clearExisting = true } = {}) {
-    if (clearExisting) clearScene();
+  async function spawnPlacements(placements, { clearExisting = true, audit = null } = {}) {
+    if (clearExisting) {
+      while (placedObjectsGroup.children.length > 0) {
+        placedObjectsGroup.remove(placedObjectsGroup.children[0]);
+      }
+      placedEntities = [];
+      strobeLights = [];
+      selectedEntity = null;
+      updateInspectorPanel(null);
+    }
     for (const p of placements) {
       await spawnSingleEntity(p);
     }
-    updateHudSceneStats();
-    return { count: placements.length, totalInScene: placedEntities.length };
+    const finalAudit = runLiveAudit(audit);
+    return { count: placements.length, totalInScene: placedEntities.length, audit: finalAudit };
   }
 
   async function spawnCatalogItemInteractive(item) {
-    const angle = placedEntities.length * 0.9;
-    const radius = placedEntities.length === 0 ? 0 : 2.6 + (placedEntities.length % 4) * 1.1;
-    const x = Number((Math.cos(angle) * radius).toFixed(2));
-    const z = Number((Math.sin(angle) * radius * 0.75 - 1.2).toFixed(2));
+    let x = 0;
+    let z = 0;
+    if (item.slug === '16_modular_threshold_ramp') {
+      const thr = placedEntities.find((e) => e.info.slug === '01_raised_door_threshold');
+      if (thr) {
+        x = thr.group.position.x;
+        z = thr.group.position.z + 0.77;
+      }
+    } else {
+      const angle = placedEntities.length * 0.95;
+      const radius = 1.8 + (placedEntities.length % 3) * 1.1;
+      x = Math.max(-5.0, Math.min(5.0, Math.cos(angle) * radius));
+      z = Math.max(-4.0, Math.min(3.0, Math.sin(angle) * radius * 0.75 - 0.5));
+    }
+
     const entity = await spawnSingleEntity({
       slug: item.slug,
       name: item.name,
       nameTh: item.nameTh,
       icon: item.icon,
-      x,
+      x: Number(x.toFixed(2)),
       y: 0,
-      z,
+      z: Number(z.toFixed(2)),
       yaw: 0,
     });
     selectedEntity = entity;
     applyEntityVisualMode(entity);
     updateInspectorPanel(entity);
-    updateHudSceneStats();
-    return entity;
+    const audit = runLiveAudit();
+    return { entity, audit };
   }
 
   function updateHudSceneStats() {
+    const scoreBadge = document.getElementById('hud-safety-score');
     const el = document.getElementById('hud-scene-stats');
-    if (!el) return;
     const totalKB = placedEntities.reduce((s, e) => s + (e.info.totalBytes || 0), 0) / 1024;
     const totalSplats = placedEntities.reduce((s, e) => s + (e.info.splatCount || 0), 0);
-    el.textContent = `📦 ${placedEntities.length} .py3s Objects · ${totalKB.toFixed(1)} KB · ${totalSplats.toLocaleString()} Splats`;
+
+    if (scoreBadge) {
+      const sc = currentAudit?.safetyScore ?? 100;
+      const bc = currentAudit?.barrierCount ?? 0;
+      scoreBadge.textContent = sc >= 90
+        ? `✅ ADA Score: ${sc}/100 · SAFE`
+        : (sc >= 60 ? `⚠️ ADA Score: ${sc}/100 · ${bc} Issue(s)` : `🚨 ADA Score: ${sc}/100 · ${bc} Barrier(s)`);
+      scoreBadge.className = `safety-score-badge ${sc >= 90 ? 'is-safe' : (sc >= 60 ? 'is-warn' : 'is-hazard')}`;
+    }
+    if (el) {
+      el.textContent = `📦 ${placedEntities.length} .py3s · ${totalKB.toFixed(1)} KB · ${totalSplats.toLocaleString()} Splats`;
+    }
   }
 
   function updateInspectorPanel(entity) {
@@ -588,13 +717,15 @@
     }
     const { info } = entity;
     const { estGrams, estMinutes } = estimatePrintMetrics(info);
+    const roleTag = info.printableGear
+      ? ' · <b style="color:#34d399;">♿ 3D-Printable Assistive Gear</b>'
+      : (info.hazardType ? ` · <b style="color:#f87171;">🚧 ${info.hazardType}</b>` : '');
     document.getElementById('insp-title').textContent = `${info.icon || '📦'} ${info.nameTh || info.name}`;
     document.getElementById('insp-meta').innerHTML =
-      `<code>${info.slug}.py3s</code> · Magic: <b>${info.magic} v${info.version}</b> · ` +
+      `<code>${info.slug}.py3s</code> · Magic: <b>${info.magic} v${info.version}</b>${roleTag} · ` +
       `Size: <b>${(info.totalBytes / 1024).toFixed(1)} KB</b> · ` +
-      `Splats: <b>${info.splatCount.toLocaleString()}</b> · ` +
-      `1:1 GLB Collider: <b>${(info.colliderGlbBytes / 1024).toFixed(1)} KB</b> · ` +
-      `🖨️ Slicer: <b>~${estGrams}g PLA · ${estMinutes}m (0.20mm)</b> · ` +
+      `Dims: <b>${info.dimensions.map((d) => Number(d).toFixed(2)).join('×')}m</b> · ` +
+      `🖨️ Slicer: <b>~${estGrams}g PLA · ${estMinutes}m</b> · ` +
       `CRC-32: <b>${info.crc32Hex} ✅</b>`;
     const dlBtn = document.getElementById('btn-insp-download');
     dlBtn.onclick = () => {
@@ -604,13 +735,22 @@
       a.click();
     };
     const stlBtn = document.getElementById('btn-insp-stl');
-    if (stlBtn) {
-      stlBtn.onclick = () => exportEntityToStl(entity);
-    }
+    if (stlBtn) stlBtn.onclick = () => exportEntityToStl(entity);
     panel.classList.add('is-open');
   }
 
-  // Click picking (only triggers when pointer moves < 5px so drag-orbiting never opens inspector)
+  function exportAuditReport() {
+    const html = global.Py3sWebMCP.generateAuditReportHtml(currentAudit, placedEntities);
+    const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'SafePath3D_Home_Safety_Report.html';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  // Click picking (guarded by < 5px drag distance so OrbitControls rotation never pops inspector)
   const raycaster = new THREE.Raycaster();
   const pointer = new THREE.Vector2();
   let downX = 0;
@@ -642,7 +782,7 @@
     }
   });
 
-  // Drag & Drop external .py3s file directly onto canvas
+  // Drag & Drop external .py3s file directly onto the 3D room
   renderer.domElement.addEventListener('dragover', (e) => e.preventDefault());
   renderer.domElement.addEventListener('drop', async (e) => {
     e.preventDefault();
@@ -656,7 +796,7 @@
         slug,
         name: unpacked.metadata?.asset?.name || slug,
         nameTh: unpacked.metadata?.asset?.nameTh || slug,
-        category: unpacked.metadata?.asset?.category || 'props',
+        category: unpacked.metadata?.asset?.category || 'assistive_3dprint',
         icon: '📥',
         py3sUrl: URL.createObjectURL(file),
         magic: unpacked.header.magic,
@@ -671,6 +811,8 @@
         bounds: unpacked.metadata?.asset?.bounds || { min: [-0.5, 0, -0.5], max: [0.5, 1, 0.5] },
         subBoxes: unpacked.metadata?.collision?.subBoxes || [],
         walkableTop: Boolean(unpacked.metadata?.collision?.walkableTop),
+        printableGear: Boolean(unpacked.metadata?.asset?.printableGear),
+        hazardType: unpacked.metadata?.asset?.hazardType || null,
         emitsLight: false,
         unpacked,
       };
@@ -678,7 +820,7 @@
       selectedEntity = entity;
       applyEntityVisualMode(entity);
       updateInspectorPanel(entity);
-      updateHudSceneStats();
+      runLiveAudit();
     } catch (err) {
       alert(`Failed to unpack dropped .py3s: ${err.message}`);
     }
@@ -686,11 +828,10 @@
 
   function highlightCollision(entity) {
     if (!entity) return;
-    entity.highlightTimer = 0.32;
+    entity.highlightTimer = 0.34;
     applyEntityVisualMode(entity);
   }
 
-  // Resize Observer
   window.addEventListener('resize', () => {
     const w = Math.max(1, container.clientWidth);
     const h = Math.max(1, container.clientHeight);
@@ -699,28 +840,35 @@
     renderer.setSize(w, h);
   });
 
-  // Main Animation Loop (60 FPS)
   let prevTime = performance.now();
   function animate(now) {
     requestAnimationFrame(animate);
     const dt = Math.min(0.05, (now - prevTime) / 1000);
     prevTime = now;
 
-    // Gentle canal water ripple
-    waterMesh.position.y = -0.32 + Math.sin(now * 0.0018) * 0.018;
-    spawnRing.rotation.z += dt * 0.5;
+    // Gentle pulse on ADA barrier hazard markers & visual Deaf alert beacons
+    const pulse = 0.5 + 0.5 * Math.sin(now * 0.005);
+    for (const m of barrierMarkerMeshes) {
+      m.ring.scale.setScalar(0.96 + pulse * 0.14);
+      m.ring.material.opacity = 0.55 + pulse * 0.4;
+      m.disc.material.opacity = 0.18 + pulse * 0.14;
+      m.diamond.position.y = 0.88 + pulse * 0.18;
+      m.diamond.rotation.y += dt * 2.2;
+    }
+    for (const sl of strobeLights) {
+      sl.intensity = 0.4 + Math.pow(0.5 + 0.5 * Math.sin(now * 0.0065), 3) * 2.2;
+    }
+    spawnRing.rotation.z += dt * 0.45;
 
     for (const entity of placedEntities) {
       if (entity.highlightTimer > 0) {
         entity.highlightTimer = Math.max(0, entity.highlightTimer - dt);
-        if (entity.highlightTimer === 0) {
-          applyEntityVisualMode(entity);
-        }
+        if (entity.highlightTimer === 0) applyEntityVisualMode(entity);
       }
     }
 
-    if (global.SiamCharacter) {
-      global.SiamCharacter.update(dt, placedEntities, physicsMode, camera, controls);
+    if (global.SafePathCharacter) {
+      global.SafePathCharacter.update(dt, placedEntities, physicsMode, camera, controls);
     }
 
     controls.update();
@@ -728,7 +876,7 @@
   }
   requestAnimationFrame(animate);
 
-  global.SiamScene3D = {
+  global.SafePathScene3D = {
     scene,
     camera,
     controls,
@@ -737,6 +885,9 @@
     clearScene,
     setPhysicsMode,
     setAppMode,
+    exportAuditReport,
+    runLiveAudit,
+    getCurrentAudit: () => currentAudit,
     getPhysicsMode: () => physicsMode,
     getAppMode: () => appMode,
     getPlacedEntities: () => placedEntities,

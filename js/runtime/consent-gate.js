@@ -1,6 +1,7 @@
 /**
- * Open Agentic Web - Visitor Consent Gate
- * Pauses state-changing or cross-origin .py3s tool calls until the visitor explicitly approves.
+ * SafePath 3D - Visitor Consent Gate
+ * Displays Before -> After ADA Safety Score, local-only privacy badge,
+ * and CRC-32 verified .py3s containers before mutating the 3D home scene.
  */
 (function (global) {
   'use strict';
@@ -28,21 +29,33 @@
       }
 
       const items = Array.isArray(payload.items) ? payload.items : [];
-      agentEl.textContent = payload.agentName || 'klong_concierge_agent';
+      const hasBefore = typeof payload.beforeScore === 'number';
+      const afterScore = typeof payload.afterScore === 'number' ? payload.afterScore : 100;
+      const scoreBadge = hasBefore
+        ? `<span>♿ Safety Score: <strong>${payload.beforeScore}</strong> → <strong style="color:${afterScore >= 90 ? '#34d399' : '#fb923c'}">${afterScore}/100</strong></span>`
+        : `<span>♿ Safety Score: <strong style="color:${afterScore >= 90 ? '#34d399' : '#fb923c'}">${afterScore}/100</strong></span>`;
+
+      agentEl.textContent = payload.agentName || 'care_coordinator_agent';
       originEl.textContent = payload.targetOrigin || window.location.origin;
       statsEl.innerHTML =
-        `<span>📦 <strong>${items.length}</strong> verified <code>.py3s</code> containers</span>` +
-        `<span>⚡ Payload: <strong>${payload.totalPy3sKB || '0'} KB</strong> (vs ~${payload.estimatedPlyMB || '0'} MB raw <code>.ply</code>)</span>` +
-        `<span>🧱 Collision overlaps: <strong>0</strong></span>`;
+        scoreBadge +
+        `<span>📦 <strong>${items.length}</strong> verified <code>.py3s</code></span>` +
+        `<span>⚡ <strong>${payload.totalPy3sKB || '0'} KB</strong> (vs ~${payload.estimatedPlyMB || '0'} MB <code>.ply</code>)</span>` +
+        `<span>🚧 Barriers: <strong>${payload.barrierCount ?? 0}</strong></span>` +
+        `<span>🔒 <strong>Local-Only Privacy</strong></span>`;
 
       listEl.innerHTML = items
-        .map(
-          (it) =>
+        .map((it) => {
+          const tag = it.printableGear
+            ? '<em style="color:#34d399;font-style:normal;">[3D Print]</em>'
+            : (it.hazardType ? '<em style="color:#fb923c;font-style:normal;">[Audit]</em>' : '');
+          return (
             `<div class="consent-item-row">` +
-            `<span>${it.icon || '📦'} <strong>${it.nameTh || it.name}</strong> <small>(${it.slug}.py3s)</small></span>` +
+            `<span>${it.icon || '📦'} <strong>${it.nameTh || it.name}</strong> ${tag} <small>(${it.slug}.py3s)</small></span>` +
             `<span class="consent-crc">CRC32 ${it.crc32Hex || 'OK'} · ${(it.fileSizeBytes / 1024).toFixed(1)} KB</span>` +
             `</div>`
-        )
+          );
+        })
         .join('');
 
       rememberCb.checked = false;

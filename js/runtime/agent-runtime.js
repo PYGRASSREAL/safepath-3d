@@ -1,8 +1,9 @@
 /**
- * Open Agentic Web - Client-Side Browser Agent Runtime
- * Loads agent-manifest.json & agents/siam_artisan.network.json,
- * coordinates the 3 declarative agents (klong_concierge_agent -> artisan_curator_agent -> py3s_physics_agent),
- * and executes WebMCP tools with live Execution Trace logging.
+ * SafePath 3D - Client-Side Browser Agent Runtime
+ * Loads agent-manifest.json & agents/safepath.network.json,
+ * coordinates the 3 declarative agents:
+ *   care_coordinator_agent -> ada_barrier_auditor_agent -> assistive_print3d_agent
+ * and runs WebMCP tools with live Execution Trace logging.
  */
 (function (global) {
   'use strict';
@@ -14,7 +15,7 @@
     try {
       const [mResp, nResp] = await Promise.all([
         fetch('./agent-manifest.json'),
-        fetch('./agents/siam_artisan.network.json'),
+        fetch('./agents/safepath.network.json'),
       ]);
       if (mResp.ok) manifestData = await mResp.json();
       if (nResp.ok) networkData = await nResp.json();
@@ -33,101 +34,115 @@
   }
 
   /**
-   * Local deterministic curator matching Thai & English intents across all 20 .py3s models.
+   * Local deterministic planner matching Thai & English accessibility intents.
    */
-  function planSlugsLocally(promptText, allAssets) {
+  function planLocally(promptText, allAssets) {
     const q = String(promptText || '').toLowerCase();
 
-    if (/สะพาน|bridge|กระโดด|jump|bench|ตั่ง|ทดสอบชน/.test(q)) {
+    if (/ก่อน|อันตราย|before|hazard|barrier|3 จุด|ห้องเดิม/.test(q)) {
       return {
-        themeName: 'Canal Bridge & Jump Collision Course',
+        themeName: 'Before-Audit Hazard Room (3 ADA Barriers)',
+        presetMode: 'hazard_before',
         slugs: [
-          '02_wooden_canal_bridge',
-          '08_carved_thai_bench',
-          '10_bamboo_daybed_tang',
-          '17_benjarong_water_jar',
-          '16_woven_thai_lantern',
-          '11_lotus_terracotta_basin',
+          '04_doorframe_archway',
+          '01_raised_door_threshold',
+          '07_living_sofa_3seat',
+          '08_sharp_coffee_table',
+          '05_loose_rug_edge_hazard',
+          '06_hospital_care_bed',
+          '10_tall_wardrobe_cabinet',
         ],
       };
     }
 
-    if (/เต็มรูปแบบ|ทั้งหมด|14|night|ค่ำ|ตลาดเต็ม|full market/.test(q)) {
+    if (/ห้องน้ำ|อาบน้ำ|ส้วม|สุขภัณฑ์|bath|toilet|shower|sink/.test(q)) {
       return {
-        themeName: 'Full Siam Night Floating Market (14 .py3s Assets)',
+        themeName: 'Accessible Elderly Bathroom Suite',
+        presetMode: 'bathroom_care',
         slugs: [
-          '01_thai_sala_pavilion',
-          '03_market_arch_gate',
-          '04_bamboo_vendor_stall',
-          '02_wooden_canal_bridge',
-          '06_teak_low_table',
-          '07_reed_mat_cushion_set',
-          '08_carved_thai_bench',
-          '09_craft_display_shelf',
-          '11_lotus_terracotta_basin',
-          '12_banana_clump',
-          '15_ornamental_bamboo_planter',
-          '16_woven_thai_lantern',
-          '17_benjarong_water_jar',
-          '20_rattan_basket_cluster',
+          '11_accessible_toilet_unit',
+          '12_roll_under_sink_vanity',
+          '13_shower_transfer_bench',
+          '17_wall_grab_bar_mount',
+          '15_walker_storage_rack',
+          '04_doorframe_archway',
+          '01_raised_door_threshold',
+          '16_modular_threshold_ramp',
+          '20_deaf_visual_strobe_beacon',
         ],
       };
     }
 
-    if (/สวน|บัว|lotus|zen|minimal|มินิมอล|ธรรมชาติ|ต้นไม้|garden/.test(q)) {
+    if (/ห้องนอน|ติดเตียง|bed|bedroom|ยา|walker|ไม้เท้า/.test(q)) {
       return {
-        themeName: 'Waterside Lotus & Zen Garden',
+        themeName: 'Elderly Care Bedroom + Ramp & Lever',
+        presetMode: 'elderly_bedroom',
         slugs: [
-          '10_bamboo_daybed_tang',
-          '11_lotus_terracotta_basin',
-          '12_banana_clump',
-          '13_frangipani_pot',
-          '14_moss_river_rock_cluster',
-          '15_ornamental_bamboo_planter',
-          '16_woven_thai_lantern',
+          '06_hospital_care_bed',
+          '14_bedside_medicine_stand',
+          '10_tall_wardrobe_cabinet',
+          '15_walker_storage_rack',
+          '04_doorframe_archway',
+          '01_raised_door_threshold',
+          '16_modular_threshold_ramp',
+          '19_ergonomic_door_lever',
+          '20_deaf_visual_strobe_beacon',
         ],
       };
     }
 
-    if (/ศาลา|ตลาด|ลาน|market|pavilion|sala|craft|หัตถกรรม/.test(q)) {
+    if (/แก้|ปลอดภัย|after|safe|fix|ramp|ทางลาด|100|print|stl|แก้ไข/.test(q)) {
       return {
-        themeName: 'Siam Artisan Floating Market Plaza (8 .py3s Assets)',
+        themeName: 'ADA-Safe Home + 3D-Printable Ramp (100/100)',
+        presetMode: 'safe_after',
         slugs: [
-          '01_thai_sala_pavilion',
-          '04_bamboo_vendor_stall',
-          '06_teak_low_table',
-          '08_carved_thai_bench',
-          '09_craft_display_shelf',
-          '11_lotus_terracotta_basin',
-          '16_woven_thai_lantern',
-          '17_benjarong_water_jar',
+          '04_doorframe_archway',
+          '01_raised_door_threshold',
+          '16_modular_threshold_ramp',
+          '07_living_sofa_3seat',
+          '08_sharp_coffee_table',
+          '18_corner_bumper_guard_set',
+          '17_wall_grab_bar_mount',
+          '20_deaf_visual_strobe_beacon',
+          '06_hospital_care_bed',
+          '10_tall_wardrobe_cabinet',
         ],
       };
     }
 
     // Keyword matching across the 20-item catalog
-    const matched = allAssets.filter((item) =>
-      item.tags.some((t) => q.includes(t.toLowerCase())) ||
-      q.includes(item.shortName.toLowerCase()) ||
-      q.includes(item.nameTh.toLowerCase())
+    const matched = allAssets.filter(
+      (item) =>
+        item.tags.some((t) => q.includes(t.toLowerCase())) ||
+        q.includes(item.shortName.toLowerCase()) ||
+        q.includes(item.nameTh.toLowerCase())
     );
     if (matched.length >= 2) {
+      const slugs = matched.slice(0, 9).map((m) => m.slug);
+      if (slugs.includes('01_raised_door_threshold') && !slugs.includes('16_modular_threshold_ramp')) {
+        slugs.push('16_modular_threshold_ramp');
+      }
       return {
-        themeName: 'Custom Curated Siam Scene',
-        slugs: matched.slice(0, 10).map((m) => m.slug),
+        themeName: 'Custom SafePath Room Configuration',
+        presetMode: 'custom',
+        slugs,
       };
     }
 
-    // Default curated 6-piece scene
     return {
-      themeName: 'Siam Waterside Artisan Courtyard',
+      themeName: 'ADA-Safe Home + 3D-Printable Ramp (100/100)',
+      presetMode: 'safe_after',
       slugs: [
-        '01_thai_sala_pavilion',
-        '02_wooden_canal_bridge',
-        '06_teak_low_table',
-        '11_lotus_terracotta_basin',
-        '16_woven_thai_lantern',
-        '20_rattan_basket_cluster',
+        '04_doorframe_archway',
+        '01_raised_door_threshold',
+        '16_modular_threshold_ramp',
+        '07_living_sofa_3seat',
+        '08_sharp_coffee_table',
+        '18_corner_bumper_guard_set',
+        '17_wall_grab_bar_mount',
+        '20_deaf_visual_strobe_beacon',
+        '06_hospital_care_bed',
+        '10_tall_wardrobe_cabinet',
       ],
     };
   }
@@ -135,9 +150,7 @@
   async function tryByokSelection(promptText, catalogItems, cfg) {
     const endpoint = `${cfg.endpoint.replace(/\/+$/, '')}/chat/completions`;
     const headers = { 'Content-Type': 'application/json' };
-    if (cfg.apiKey) {
-      headers.Authorization = `Bearer ${cfg.apiKey}`;
-    }
+    if (cfg.apiKey) headers.Authorization = `Bearer ${cfg.apiKey}`;
 
     const catalogLines = catalogItems
       .map((i) => `- ${i.slug} (${i.category}): ${i.name} / ${i.nameTh} [${i.dimensions.join('x')}m]`)
@@ -145,14 +158,14 @@
 
     const body = {
       model: cfg.model,
-      temperature: 0.2,
+      temperature: 0.15,
       messages: [
         {
           role: 'system',
           content:
-            'You are artisan_curator_agent in PyGrassReal Siam Floating Web. ' +
-            'Select 5 to 12 slugs from the 20 static .py3s models below that best match the user request. ' +
-            'Respond ONLY with strict JSON: {"themeName":"...","slugs":["..."]}.\n\nCatalog:\n' +
+            'You are ada_barrier_auditor_agent in SafePath 3D. ' +
+            'Select 5 to 11 slugs from the 20 static .py3s models below to answer the accessibility request. ' +
+            'Respond ONLY with strict JSON: {"themeName":"...","presetMode":"custom|hazard_before|safe_after|bathroom_care|elderly_bedroom","slugs":["..."]}.\n\nCatalog:\n' +
             catalogLines,
         },
         { role: 'user', content: promptText },
@@ -164,9 +177,7 @@
       headers,
       body: JSON.stringify(body),
     });
-    if (!resp.ok) {
-      throw new Error(`Provider HTTP ${resp.status}`);
-    }
+    if (!resp.ok) throw new Error(`Provider HTTP ${resp.status}`);
     const data = await resp.json();
     const rawContent = data?.choices?.[0]?.message?.content || '';
     const jsonMatch = rawContent.match(/\{[\s\S]*\}/);
@@ -175,9 +186,11 @@
     const validSet = new Set(catalogItems.map((i) => i.slug));
     const filteredSlugs = (parsed.slugs || []).filter((s) => validSet.has(s));
     if (!filteredSlugs.length) throw new Error('No valid slugs returned by LLM');
+    const validModes = new Set(['custom', 'hazard_before', 'safe_after', 'bathroom_care', 'elderly_bedroom']);
     return {
-      themeName: parsed.themeName || 'BYOK Agent Curated Scene',
-      slugs: filteredSlugs.slice(0, 14),
+      themeName: parsed.themeName || 'BYOK SafePath Room Plan',
+      presetMode: validModes.has(parsed.presetMode) ? parsed.presetMode : 'custom',
+      slugs: filteredSlugs.slice(0, 12),
     };
   }
 
@@ -186,18 +199,21 @@
     const tools = global.Py3sWebMCP.tools;
     const byok = global.ByokSettings ? global.ByokSettings.getConfig() : { provider: 'local_demo' };
 
+    const currentAudit = global.SafePathScene3D?.getCurrentAudit?.();
+    const beforeScore = typeof currentAudit?.safetyScore === 'number' ? currentAudit.safetyScore : null;
+
     emit({
-      agent: 'klong_concierge_agent (front_man)',
+      agent: 'care_coordinator_agent (front_man)',
       icon: '🧭',
       status: 'running',
-      detail: `Received request: "${promptText}" — dispatching to artisan_curator_agent`,
+      detail: `Received request: "${promptText}" — delegating binary & ADA clearance inspection to ada_barrier_auditor_agent.`,
     });
 
     const catalogRes = await tools.website_list_py3s_catalog({ category: 'all' });
     const catalogObj = await global.Py3sWebMCP.loadCatalog();
 
     let selection = null;
-    let llmModeLabel = 'Zero-Key Local Planner';
+    let llmModeLabel = 'Zero-Key Local Engine';
 
     const shouldCallRemote =
       byok.provider === 'ollama' ||
@@ -205,99 +221,113 @@
 
     if (shouldCallRemote) {
       emit({
-        agent: 'artisan_curator_agent',
-        icon: '🪷',
+        agent: 'ada_barrier_auditor_agent',
+        icon: '🚨',
         status: 'running',
-        detail: `Calling BYOK router (${byok.provider} · ${byok.model}) over ${catalogRes.totalCatalog} .py3s items...`,
+        detail: `Calling BYOK router (${byok.provider} · ${byok.model}) over ${catalogRes.totalCatalog} .py3s catalog items (no room geometry leaves device)...`,
       });
       try {
         selection = await tryByokSelection(promptText, catalogObj.assets, byok);
         llmModeLabel = `${byok.provider} (${byok.model})`;
       } catch (err) {
         emit({
-          agent: 'artisan_curator_agent',
+          agent: 'ada_barrier_auditor_agent',
           icon: '⚠️',
           status: 'warn',
-          detail: `BYOK endpoint fallback (${err.message}) — using local deterministic curator.`,
+          detail: `BYOK fallback (${err.message}) — continuing privately with local ADA engine.`,
         });
       }
     }
 
     if (!selection) {
-      selection = planSlugsLocally(promptText, catalogObj.assets);
+      selection = planLocally(promptText, catalogObj.assets);
     }
 
     emit({
-      agent: 'artisan_curator_agent',
-      icon: '🪷',
-      status: 'done',
-      detail: `[${llmModeLabel}] Selected ${selection.slugs.length} assets for "${selection.themeName}": ${selection.slugs.join(', ')}`,
-    });
-
-    emit({
-      agent: 'py3s_physics_agent',
-      icon: '🧱',
+      agent: 'ada_barrier_auditor_agent',
+      icon: '🔍',
       status: 'running',
-      detail: `Inspecting 128-byte PY3S headers & CRC-32 checksums for ${selection.slugs.length} files via WebMCP...`,
+      detail: `[${llmModeLabel}] Inspecting 128-byte PY3S headers & CRC-32 checksums for ${selection.slugs.length} assets...`,
     });
 
     const inspectedList = [];
     for (const slug of selection.slugs) {
-      const info = await tools.website_inspect_py3s_binary({ slug });
-      inspectedList.push(info);
+      inspectedList.push(await tools.website_inspect_py3s_binary({ slug }));
     }
 
     emit({
-      agent: 'py3s_physics_agent',
-      icon: '🧱',
+      agent: 'ada_barrier_auditor_agent',
+      icon: '✅',
       status: 'done',
       detail:
         `Verified ${inspectedList.length}/${inspectedList.length} PY3S CRC-32 checksums (` +
         `${inspectedList.map((i) => i.crc32Hex).slice(0, 3).join(', ')}...)`,
     });
 
-    const layout = await tools.website_solve_non_overlapping_layout({
+    const layout = await tools.website_solve_safe_layout({
       slugs: selection.slugs,
       theme: selection.themeName,
+      presetMode: selection.presetMode,
     });
 
+    const audit = layout.audit;
+    const scoreLine = beforeScore !== null
+      ? `${beforeScore} → ${audit.safetyScore}/100`
+      : `${audit.safetyScore}/100`;
+
     emit({
-      agent: 'py3s_physics_agent',
-      icon: '📐',
-      status: 'done',
+      agent: 'assistive_print3d_agent',
+      icon: '🖨️',
+      status: audit.barrierCount === 0 ? 'done' : 'warn',
       detail:
-        `Solved zero-overlap layout (${layout.overlapChecks} AABB checks, 0 Collisions ✅). ` +
-        `Total .py3s payload: ${layout.totalPy3sKB} KB (saved ${layout.bandwidthSavedPct}% vs ~${layout.estimatedRawPlyMB} MB .ply)`,
+        `ADA Audit: <strong>${scoreLine} (${audit.status})</strong> · ` +
+        `${audit.barrierCount} barriers · ${audit.printableCount} 3D-printable gear item(s). ` +
+        `Payload: ${layout.totalPy3sKB} KB (saved ${layout.bandwidthSavedPct}% vs ~${layout.estimatedRawPlyMB} MB .ply).`,
     });
 
+    if (audit.barriers.length > 0) {
+      emit({
+        agent: 'ada_barrier_auditor_agent',
+        icon: '🚧',
+        status: 'warn',
+        detail: audit.barriers
+          .map((b) => `• <strong>${b.label}</strong>: ${b.detail}`)
+          .join('<br>'),
+      });
+    }
+
     emit({
-      agent: 'klong_concierge_agent (front_man)',
+      agent: 'care_coordinator_agent (front_man)',
       icon: '🛡️',
       status: 'running',
-      detail: 'Invoking website_spawn_py3s_scene -> waiting for Visitor Consent Gate...',
+      detail: 'Invoking website_spawn_py3s_scene -> pausing at Visitor Consent Gate...',
     });
 
     const spawnRes = await tools.website_spawn_py3s_scene({
       placements: layout.placements,
-      agentName: 'klong_concierge_agent -> py3s_physics_agent',
+      agentName: 'care_coordinator_agent -> assistive_print3d_agent',
       clearExisting: true,
+      beforeScore,
+      afterAudit: audit,
     });
 
     if (!spawnRes.spawned) {
       emit({
-        agent: 'klong_concierge_agent (front_man)',
+        agent: 'care_coordinator_agent (front_man)',
         icon: '🛑',
         status: 'warn',
-        detail: 'Scene hydration cancelled at Visitor Consent Gate.',
+        detail: 'Room update cancelled at Visitor Consent Gate. Existing layout preserved.',
       });
       return { ok: false, layout, spawnRes };
     }
 
     emit({
-      agent: 'klong_concierge_agent (front_man)',
-      icon: '✅',
+      agent: 'care_coordinator_agent (front_man)',
+      icon: '♿',
       status: 'done',
-      detail: `Hydrated ${spawnRes.count} .py3s 3DGS + 1:1 GLB Colliders into Three.js! Switch to "🎮 Play & Test Collision" to walk & collide.`,
+      detail:
+        `Hydrated ${spawnRes.count} .py3s objects (${audit.safetyScore}/100 ${audit.status}). ` +
+        `Switch to <strong>👩‍🦽 Drive Wheelchair</strong> to test 1:1 barrier collision or <strong>🖨️ Print 3D</strong> to export <code>.STL</code>!`,
     });
 
     return { ok: true, layout, spawnRes };

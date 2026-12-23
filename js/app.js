@@ -1,7 +1,7 @@
 /**
- * PyGrassReal Siam Floating Web - Application Controller
- * Wires Mode Switching, 20-Item Catalog Dock, Multi-Agent Prompt Studio,
- * Manifest/Graph Inspection Modals, and Initial Curated Scene Hydration.
+ * SafePath 3D - Application Controller
+ * Wires Mode Switching, 20-Item Home Safety Catalog Dock, Multi-Agent Audit Studio,
+ * Printable Safety Report Export, Modals, and Initial Before-Audit Room Hydration.
  */
 (function (global) {
   'use strict';
@@ -33,26 +33,32 @@
       : catalogItems.filter((i) => i.category === activeCategory);
 
     grid.innerHTML = filtered
-      .map(
-        (item) =>
-          `<button type="button" class="catalog-card" data-slug="${item.slug}" title="Click to add ${item.name} (${(item.fileSizeBytes / 1024).toFixed(1)} KB .py3s)">` +
+      .map((item) => {
+        const metaTag = item.printableGear
+          ? '3D Print'
+          : (item.walkableTop ? 'Walkable' : (item.hazardType ? 'Barrier' : 'Solid'));
+        return (
+          `<button type="button" class="catalog-card" data-slug="${item.slug}" title="Add ${item.name} (${(item.fileSizeBytes / 1024).toFixed(1)} KB .py3s)">` +
           `<img src="${item.thumbnailUrl}" alt="${item.name}" loading="lazy" />` +
           `<div class="catalog-card-title">${item.icon} ${item.nameTh}</div>` +
-          `<div class="catalog-card-meta">${(item.fileSizeBytes / 1024).toFixed(1)} KB · ${item.walkableTop ? 'Walkable' : 'Solid'}</div>` +
+          `<div class="catalog-card-meta">${(item.fileSizeBytes / 1024).toFixed(1)} KB · ${metaTag}</div>` +
           `</button>`
-      )
+        );
+      })
       .join('');
 
     grid.querySelectorAll('.catalog-card').forEach((btn) => {
       btn.addEventListener('click', async () => {
         const item = catalogItems.find((i) => i.slug === btn.dataset.slug);
         if (!item) return;
-        await global.SiamScene3D.spawnCatalogItemInteractive(item);
+        const { audit } = await global.SafePathScene3D.spawnCatalogItemInteractive(item);
         appendTraceCard({
           agent: 'Direct .py3s Loader',
           icon: item.icon,
-          status: 'done',
-          detail: `Loaded <code>${item.slug}.py3s</code> (${(item.fileSizeBytes / 1024).toFixed(1)} KB, CRC32 ${item.containerCrc32Hex}) with 1:1 GLB Collider.`,
+          status: audit.barrierCount === 0 ? 'done' : 'warn',
+          detail:
+            `Added <code>${item.slug}.py3s</code> (${(item.fileSizeBytes / 1024).toFixed(1)} KB, CRC32 ${item.containerCrc32Hex}). ` +
+            `Live ADA Score: <strong>${audit.safetyScore}/100</strong> (${audit.barrierCount} barrier(s)).`,
         });
       });
     });
@@ -66,7 +72,7 @@
     if (sendBtn) sendBtn.disabled = true;
 
     appendTraceCard({
-      agent: 'Visitor',
+      agent: 'Resident / Caregiver',
       icon: '🧑',
       status: 'user',
       detail: clean,
@@ -104,13 +110,11 @@
 
     const btnManifest = document.getElementById('btn-open-manifest');
     if (btnManifest) {
-      btnManifest.addEventListener('click', async () => {
+      btnManifest.addEventListener('click', () => {
         const pre = document.getElementById('manifest-json-viewer');
         const netPre = document.getElementById('network-json-viewer');
-        const m = global.AgentRuntime.getManifest();
-        const n = global.AgentRuntime.getNetwork();
-        if (pre) pre.textContent = JSON.stringify(m, null, 2);
-        if (netPre) netPre.textContent = JSON.stringify(n, null, 2);
+        if (pre) pre.textContent = JSON.stringify(global.AgentRuntime.getManifest(), null, 2);
+        if (netPre) netPre.textContent = JSON.stringify(global.AgentRuntime.getNetwork(), null, 2);
         document.getElementById('manifest-modal')?.classList.add('is-open');
       });
     }
@@ -124,7 +128,20 @@
 
     const btnCloseInsp = document.getElementById('btn-insp-close');
     if (btnCloseInsp) {
-      btnCloseInsp.addEventListener('click', () => global.SiamScene3D.closeInspector());
+      btnCloseInsp.addEventListener('click', () => global.SafePathScene3D.closeInspector());
+    }
+
+    const btnExportReport = document.getElementById('btn-export-report');
+    if (btnExportReport) {
+      btnExportReport.addEventListener('click', () => {
+        global.SafePathScene3D.exportAuditReport();
+        appendTraceCard({
+          agent: 'Report Exporter',
+          icon: '📋',
+          status: 'done',
+          detail: 'Exported self-contained printable <code>SafePath3D_Home_Safety_Report.html</code> locally (zero data uploaded).',
+        });
+      });
     }
   }
 
@@ -148,7 +165,7 @@
       });
     });
 
-    // Dock collapse helper & toggle
+    // Dock collapse toggle
     const dockToggle = document.getElementById('btn-toggle-dock');
     const dockEl = document.getElementById('catalog-dock');
     const viewportWrap = document.querySelector('.viewport-wrap');
@@ -157,9 +174,7 @@
       dockEl.classList.toggle('is-collapsed', collapsed);
       if (viewportWrap) viewportWrap.classList.toggle('is-dock-collapsed', collapsed);
       if (dockToggle) {
-        dockToggle.textContent = collapsed
-          ? '🎒 Show 20 .py3s Catalog ▲'
-          : '🎒 Hide Catalog ▼';
+        dockToggle.textContent = collapsed ? '🎒 Show 20 .py3s Catalog ▲' : '🎒 Hide Catalog ▼';
       }
     };
     if (dockToggle) {
@@ -168,21 +183,21 @@
       });
     }
 
-    // Mode Switching (Agent Design vs Play & Collision Test)
+    // Mode Switching (Room Audit vs Drive Wheelchair)
     document.querySelectorAll('[data-app-mode]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const mode = btn.dataset.appMode;
         document.querySelectorAll('[data-app-mode]').forEach((b) =>
           b.classList.toggle('active', b.dataset.appMode === mode)
         );
-        global.SiamScene3D.setAppMode(mode);
+        global.SafePathScene3D.setAppMode(mode);
       });
     });
 
-    // Physics Comparison Switch (Solid .py3s / Collider X-Ray / Ghost .ply)
+    // Layer View Switch (Solid .py3s / Collider X-Ray / Print 3D)
     document.querySelectorAll('[data-physics-mode]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        global.SiamScene3D.setPhysicsMode(btn.dataset.physicsMode);
+        global.SafePathScene3D.setPhysicsMode(btn.dataset.physicsMode);
       });
     });
 
@@ -202,42 +217,38 @@
     const btnClearScene = document.getElementById('btn-clear-scene');
     if (btnClearScene) {
       btnClearScene.addEventListener('click', () => {
-        global.SiamScene3D.clearScene();
+        global.SafePathScene3D.clearScene();
         appendTraceCard({
           agent: 'Scene Manager',
           icon: '🧹',
           status: 'info',
-          detail: 'Cleared pier scene. Choose a preset or enter a prompt to rebuild.',
+          detail: 'Cleared room layout. Choose a preset or click any <code>.py3s</code> item below to build.',
         });
       });
     }
 
-    // Load initial curated 6-piece floating market scene on startup
-    const initialLayout = await global.Py3sWebMCP.tools.website_solve_non_overlapping_layout({
-      theme: 'Siam Waterside Courtyard (Startup)',
-      slugs: [
-        '01_thai_sala_pavilion',
-        '02_wooden_canal_bridge',
-        '06_teak_low_table',
-        '11_lotus_terracotta_basin',
-        '16_woven_thai_lantern',
-        '17_benjarong_water_jar',
-      ],
+    // Boot directly into Preset 1 (Before-Audit Hazard Room with 3 measurable barriers!)
+    const initialLayout = await global.Py3sWebMCP.tools.website_solve_safe_layout({
+      theme: 'Before-Audit Hazard Room (Startup)',
+      presetMode: 'hazard_before',
     });
     await global.Py3sWebMCP.tools.website_spawn_py3s_scene({
       placements: initialLayout.placements,
       bypassConsent: true,
       clearExisting: true,
+      afterAudit: initialLayout.audit,
     });
 
+    const a = initialLayout.audit;
     appendTraceCard({
       agent: 'Open Agentic Web Runtime',
-      icon: '🌐',
-      status: 'done',
+      icon: '🔒',
+      status: 'warn',
       detail:
-        `Loaded <code>agent-manifest.json</code> & <code>siam_artisan.network.json</code> (` +
-        `<code>front_man: klong_concierge_agent</code>). Hydrated ${initialLayout.placedCount} starter .py3s models ` +
-        `(${initialLayout.totalPy3sKB} KB, 0 Collisions ✅). Click any preset or switch to <strong>🎮 Play & Test Collision</strong>!`,
+        `Loaded <code>safepath.network.json</code> (<code>front_man: care_coordinator_agent</code>). ` +
+        `Audited starter room privately in-browser: <strong>ADA Score ${a.safetyScore}/100 (${a.barrierCount} Barriers)</strong>.<br>` +
+        `• Click <strong>👩‍🦽 Drive Wheelchair</strong> to hit the red barriers with 1:1 <code>.py3s</code> colliders.<br>` +
+        `• Click <strong>♿ 2. แก้เป็นบ้านปลอดภัย</strong> to add the 3D-printable ramp and reach <strong>100/100</strong>!`,
     });
   }
 

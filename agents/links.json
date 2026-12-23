@@ -1,5 +1,5 @@
 {
-  "network": "siam_artisan_3d_village",
+  "network": "safepath_home_safety_auditor",
   "catalogEndpoint": "./agents/catalog_20.json",
   "webmcpBindings": {
     "module": "./js/webmcp/py3s-webmcp-tools.js",
@@ -10,7 +10,7 @@
   },
   "peers": [
     {
-      "id": "local-siam-catalog",
+      "id": "local-safepath-catalog",
       "manifestUrl": "./agent-manifest.json",
       "wellKnownUrl": "./.well-known/agent-manifest.json",
       "trustLevel": "same-origin-verified"

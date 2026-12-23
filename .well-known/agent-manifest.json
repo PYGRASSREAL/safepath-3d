@@ -1,19 +1,21 @@
 {
   "$schema": "https://raw.githubusercontent.com/cognizant-ai-labs/agentic-web/main/schemas/agent-manifest.schema.json",
-  "name": "PyGrassReal Siam Floating Web",
+  "name": "SafePath 3D",
   "version": "1.0.0",
   "networks": [
     {
-      "name": "siam_artisan_3d_village",
-      "front_man": "klong_concierge_agent",
-      "hocon": "../agents/siam_artisan.network.json",
-      "description": "Interactive 3D Siam Floating Market scene builder powered by .py3s single-container assets with real-time 1:1 solid physics collision in the browser.",
+      "name": "safepath_home_safety_auditor",
+      "front_man": "care_coordinator_agent",
+      "hocon": "../agents/safepath.network.json",
+      "description": "Privacy-first Open Agentic Home Safety & ADA Wheelchair Barrier Auditor powered by .py3s 1:1 solid colliders, in-browser barrier checks, and 3D-printable assistive ramps (.STL).",
       "tags": [
+        "accessibility",
+        "elderly-care",
+        "wheelchair",
+        "ada",
         "3d",
-        "spatial-web",
         "py3s",
-        "physics-collision",
-        "siam-artisan",
+        "print3d",
         "webmcp"
       ]
     }
