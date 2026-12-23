@@ -355,8 +355,8 @@
     depthTest: true,
     side: THREE.DoubleSide,
     polygonOffset: true,
-    polygonOffsetFactor: 1,
-    polygonOffsetUnits: 1,
+    polygonOffsetFactor: 2.0,
+    polygonOffsetUnits: 2.0,
   });
 
   const print3dLayerMaterial = (() => {
@@ -572,7 +572,7 @@
     if (nextViewer.splatMesh) {
       nextViewer.splatMesh.renderOrder = 20;
       if (nextViewer.splatMesh.material) {
-        global.Py3sSpz.applyCrispSplatShader(nextViewer.splatMesh.material, { solidSurface: false, alphaDiscard: 0.46 });
+        global.Py3sSpz.applyCrispSplatShader(nextViewer.splatMesh.material, { solidSurface: false, alphaDiscard: 0.22, depthWrite: false });
       }
     }
     if (typeof nextViewer.viewer.updateSplatMesh === 'function') nextViewer.viewer.updateSplatMesh();
@@ -653,15 +653,22 @@
       });
     }
     if (entity.edgeOverlayGroup) {
-      const showEdges = isXray || entity.highlightTimer > 0 || entity === selectedEntity;
-      entity.edgeOverlayGroup.visible = showEdges;
+      entity.edgeOverlayGroup.visible = true;
       entity.edgeOverlayGroup.traverse((c) => {
         if (c.isLineSegments && c.material) {
-          const col = entity.highlightTimer > 0
-            ? (entity.info.walkableTop ? 0x34d399 : 0xf87171)
-            : (isPrint3d ? 0x10b981 : 0x00f0ff);
-          c.material.color.setHex(col);
-          c.material.opacity = entity.highlightTimer > 0 ? 0.98 : 0.90;
+          if (entity.highlightTimer > 0) {
+            c.material.color.setHex(entity.info.walkableTop ? 0x34d399 : 0xf87171);
+            c.material.opacity = 0.98;
+          } else if (isXray || entity === selectedEntity) {
+            c.material.color.setHex(0x00f0ff);
+            c.material.opacity = 0.90;
+          } else if (isPrint3d) {
+            c.material.color.setHex(0x10b981);
+            c.material.opacity = 0.55;
+          } else {
+            c.material.color.setHex(0x1e293b);
+            c.material.opacity = 0.34;
+          }
         }
       });
     }
@@ -782,10 +789,10 @@
         const depthMesh = new THREE.Mesh(child.geometry, xrayDepthMat);
         depthMesh.renderOrder = 25;
         edgeOverlayGroup.add(depthMesh);
-        const edgeGeo = new THREE.EdgesGeometry(child.geometry, 22);
+        const edgeGeo = new THREE.EdgesGeometry(child.geometry, 28);
         const wire = new THREE.LineSegments(
           edgeGeo,
-          new THREE.LineBasicMaterial({ color: 0x00f0ff, transparent: true, opacity: 0.90, depthTest: true, depthWrite: false })
+          new THREE.LineBasicMaterial({ color: 0x1e293b, transparent: true, opacity: 0.34, depthTest: true, depthWrite: false })
         );
         wire.renderOrder = 26;
         edgeOverlayGroup.add(wire);
