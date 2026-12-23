@@ -24,7 +24,7 @@
   camera.position.set(0.4, 7.2, 11.2);
 
   const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.setSize(Math.max(1, container.clientWidth), Math.max(1, container.clientHeight));
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -227,7 +227,6 @@
   );
   floorSlab.position.y = -0.15;
   floorSlab.receiveShadow = true;
-  roomGroup.add(floorSlab);
 
   const floorSurface = new THREE.Mesh(
     new THREE.PlaneGeometry(12.0, 10.0),
@@ -236,13 +235,12 @@
   floorSurface.rotation.x = -Math.PI / 2;
   floorSurface.position.y = 0.002;
   floorSurface.receiveShadow = true;
-  roomGroup.add(floorSurface);
 
   const grid = new THREE.GridHelper(12, 12, 0x0d9488, 0x334155);
   grid.position.y = 0.008;
   grid.scale.set(1.0, 1.0, 10 / 12);
   grid.material.transparent = true;
-  grid.material.opacity = 0.28;
+  grid.material.opacity = 0.24;
   roomGroup.add(grid);
 
   const trimMat = new THREE.MeshStandardMaterial({ color: 0x0f766e, roughness: 0.45, metalness: 0.2 });
@@ -254,7 +252,6 @@
   borderW.position.set(-6.05, 0.04, 0);
   const borderE = borderW.clone();
   borderE.position.x = 6.05;
-  roomGroup.add(borderN, borderS, borderW, borderE);
 
   const wallMat = new THREE.MeshStandardMaterial({ color: 0xe7e5df, roughness: 0.88, side: THREE.DoubleSide });
   const northWall = new THREE.Mesh(new THREE.BoxGeometry(12.2, 2.2, 0.16), wallMat);
@@ -268,7 +265,6 @@
   bbN.position.set(0, 0.08, -5.04);
   const bbW = new THREE.Mesh(new THREE.BoxGeometry(0.20, 0.16, 10.16), baseboardMat);
   bbW.position.set(-6.04, 0.08, 0);
-  roomGroup.add(northWall, westWall, bbN, bbW);
 
   const spawnRing = new THREE.Mesh(
     new THREE.RingGeometry(0.46, 0.62, 32),
@@ -278,7 +274,33 @@
   spawnRing.position.set(0, 0.018, 3.8);
   roomGroup.add(spawnRing);
 
+  const fallbackShellGroup = new THREE.Group();
+  fallbackShellGroup.add(floorSlab, floorSurface, borderN, borderS, borderW, borderE, northWall, westWall, bbN, bbW);
+  roomGroup.add(fallbackShellGroup);
   scene.add(roomGroup);
+
+  let roomShellSplatBuffer = null;
+  let roomShellPromise = null;
+  function ensureRoomShellLoaded() {
+    if (!roomShellPromise && global.Py3sSpz && global.Py3sCodec && G3D) {
+      roomShellPromise = fetch('./assets/room_shell.py3s')
+        .then((r) => (r.ok ? r.arrayBuffer() : null))
+        .then(async (buf) => {
+          if (!buf) return null;
+          const unpacked = global.Py3sCodec.unpack(buf);
+          const decoded = await global.Py3sSpz.decodeContainerToG3dBuffer(G3D, unpacked);
+          roomShellSplatBuffer = decoded.splatBuffer;
+          return roomShellSplatBuffer;
+        })
+        .catch(() => null);
+    }
+    return roomShellPromise || Promise.resolve(null);
+  }
+
+  function syncFallbackShellVisibility() {
+    const use3dgsShell = Boolean(roomShellSplatBuffer && activeSplatViewer && physicsMode !== 'print3d');
+    fallbackShellGroup.visible = !use3dgsShell;
+  }
 
   // Live pulsing red ADA Barrier markers
   const barrierMarkersGroup = new THREE.Group();
@@ -500,14 +522,19 @@
   async function rebuildDropInViewer() {
     if (!G3D || !global.Py3sSpz) return;
     const mySeq = ++splatMountSeq;
-    const valid = placedEntities.filter((e) => e.splatBuffer).slice(0, 32);
+    const shellBuf = await ensureRoomShellLoaded();
+    if (mySeq !== splatMountSeq) return;
 
-    if (valid.length === 0) {
+    const maxObjects = shellBuf ? 31 : 32;
+    const valid = placedEntities.filter((e) => e.splatBuffer).slice(0, maxObjects);
+
+    if (valid.length === 0 && !shellBuf) {
       if (activeSplatViewer) {
         splatHolder.remove(activeSplatViewer);
         try { if (typeof activeSplatViewer.dispose === 'function') activeSplatViewer.dispose(); } catch (_) {}
         activeSplatViewer = null;
       }
+      syncFallbackShellVisibility();
       return;
     }
 
@@ -521,15 +548,24 @@
       sphericalHarmonicsDegree: 0,
       antialiased: false,
       optimizeSplatData: false,
-      maxScreenSpaceSplatSize: 140,
+      maxScreenSpaceSplatSize: 220,
       focalAdjustment: 1.0,
     });
     nextViewer.renderOrder = 20;
-    nextViewer.viewer.devicePixelRatio = Math.min(window.devicePixelRatio || 1, 1.25);
+    nextViewer.viewer.devicePixelRatio = Math.min(window.devicePixelRatio || 1, 2);
     nextViewer.viewer.updateForDropInMode(renderer, camera);
 
     const buffers = [];
     const options = [];
+    if (shellBuf) {
+      buffers.push(shellBuf);
+      options.push({
+        splatAlphaRemovalThreshold: 34,
+        position: [0, -0.008, 0],
+        rotation: [0, 0, 0, 1],
+        scale: [1, 1, 1],
+      });
+    }
     const tmpQuat = new THREE.Quaternion();
     const tmpEuler = new THREE.Euler();
     for (const e of valid) {
@@ -561,7 +597,7 @@
     if (nextViewer.splatMesh) {
       nextViewer.splatMesh.renderOrder = 20;
       if (nextViewer.splatMesh.material) {
-        global.Py3sSpz.applyCrispSplatShader(nextViewer.splatMesh.material, { solidSurface: true, alphaDiscard: 0.45 });
+        global.Py3sSpz.applyCrispSplatShader(nextViewer.splatMesh.material, { solidSurface: false, alphaDiscard: 0.36 });
       }
     }
     if (typeof nextViewer.viewer.updateSplatMesh === 'function') nextViewer.viewer.updateSplatMesh();
@@ -574,6 +610,7 @@
     }
     activeSplatViewer = nextViewer;
     splatHolder.visible = physicsMode !== 'print3d';
+    syncFallbackShellVisibility();
     lastSortCamPos.set(Infinity, Infinity, Infinity);
     triggerFrontSortNow();
   }
@@ -683,6 +720,7 @@
   function setPhysicsMode(mode) {
     physicsMode = mode === 'ghost' ? 'print3d' : mode;
     splatHolder.visible = physicsMode !== 'print3d';
+    syncFallbackShellVisibility();
     placedEntities.forEach(applyEntityVisualMode);
     document.querySelectorAll('[data-physics-mode]').forEach((btn) => {
       btn.classList.toggle('active', btn.dataset.physicsMode === physicsMode);
