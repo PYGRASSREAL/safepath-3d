@@ -46,9 +46,11 @@
 
       listEl.innerHTML = items
         .map((it) => {
-          const tag = it.printableGear
-            ? '<em style="color:#34d399;font-style:normal;">[3D Print]</em>'
-            : (it.hazardType ? '<em style="color:#fb923c;font-style:normal;">[Audit]</em>' : '');
+          const tag = it.hasPrint3mf
+            ? '<em style="color:#34d399;font-style:normal;">[3MF+3D Print]</em>'
+            : (it.printableGear
+              ? '<em style="color:#34d399;font-style:normal;">[3D Print]</em>'
+              : (it.hazardType ? '<em style="color:#fb923c;font-style:normal;">[Audit]</em>' : ''));
           return (
             `<div class="consent-item-row">` +
             `<span>${it.icon || '📦'} <strong>${it.nameTh || it.name}</strong> ${tag} <small>(${it.slug}.py3s)</small></span>` +

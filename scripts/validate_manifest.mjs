@@ -79,14 +79,28 @@ assert(catalog.totalAssets === 20 && catalog.assets.length === 20, 'catalog_20.j
 for (const asset of catalog.assets) {
   const filePath = path.join(rootDir, asset.py3sUrl.replace(/^\.\//, ''));
   assert(fs.existsSync(filePath), `Missing .py3s file: ${filePath}`);
+  const thumbPath = path.join(rootDir, asset.thumbnailUrl.replace(/^\.\//, ''));
+  assert(fs.existsSync(thumbPath) && thumbPath.endsWith('.png'), `Missing .png thumbnail: ${thumbPath}`);
+
   const buf = new Uint8Array(fs.readFileSync(filePath));
   assert(buf.length >= 128, `Buffer < 128 bytes: ${asset.slug}`);
   const magic = String.fromCharCode(buf[0], buf[1], buf[2], buf[3]);
   assert(magic === 'PY3S', `Invalid PY3S magic on ${asset.slug}`);
   const dv = new DataView(buf.buffer, buf.byteOffset, buf.byteLength);
+  const flags = dv.getUint32(12, true);
+  const spzOff = Number(dv.getBigUint64(16, true));
+  const spzSize = Number(dv.getBigUint64(24, true));
+  assert(spzSize >= 2 && buf[spzOff] === 0x1f && buf[spzOff + 1] === 0x8b, `Expected SPZ v2 gzip magic in ${asset.slug}`);
+
+  if (asset.category === 'assistive_3dprint') {
+    assert((flags & 0x8) !== 0, `Expected FLAG_PRINT_3MF on assistive_3dprint asset ${asset.slug}`);
+    const printSize = Number(dv.getBigUint64(88, true));
+    assert(printSize > 0, `Expected embedded .3mf section > 0 on ${asset.slug}`);
+  }
+
   const storedCrc = dv.getUint32(0x60, true);
   const actualCrc = computeContainerCrc32(buf);
   assert(storedCrc === actualCrc, `CRC-32 mismatch on ${asset.slug}`);
 }
 
-console.log('[PASS] SafePath 3D Open Agentic Web manifests, network JSON (3 agents, 6 WebMCP tools), links.json, and 20 .py3s containers verified!');
+console.log('[PASS] SafePath 3D Open Agentic Web manifests, network JSON (3 agents, 6 WebMCP tools), PNG thumbnails, 20 SPZ v2 .py3s containers, embedded .3mf (0x50), and CRC-32 verified!');

@@ -1,7 +1,9 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "2.0.0",
   "format": "model/vnd.pygrassreal.py3s",
+  "splatEncoding": "spz-v2",
   "totalAssets": 20,
+  "totalBytes": 1823102,
   "categories": [
     "room_barriers",
     "furniture",
@@ -19,6 +21,7 @@
       "category": "room_barriers",
       "hazardType": "step_barrier",
       "printableGear": false,
+      "embedded3mf": false,
       "tags": [
         "threshold",
         "step",
@@ -28,15 +31,17 @@
         "ต่างระดับ"
       ],
       "py3sUrl": "./assets/models_py3s/01_raised_door_threshold.py3s",
-      "thumbnailUrl": "./assets/thumbnails/01_raised_door_threshold.svg",
-      "fileSizeBytes": 12281,
-      "splatBytes": 6656,
-      "colliderGlbBytes": 3828,
-      "estimatedRawPlyBytes": 63068,
-      "splatCount": 208,
+      "thumbnailUrl": "./assets/thumbnails/01_raised_door_threshold.png",
+      "fileSizeBytes": 45570,
+      "splatBytes": 32963,
+      "colliderGlbBytes": 1444,
+      "print3mfBytes": 0,
+      "estimatedRawPlyBytes": 2144324,
+      "splatCount": 8629,
+      "colliderTris": 56,
       "dimensions": [
         1.3,
-        0.088,
+        0.09,
         0.36
       ],
       "bounds": {
@@ -47,13 +52,14 @@
         ],
         "max": [
           0.65,
-          0.088,
+          0.09,
           0.18
         ]
       },
       "walkableTop": false,
       "emitsLight": false,
-      "containerCrc32Hex": "0xCE444C65"
+      "splatEncoding": "spz-v2",
+      "containerCrc32Hex": "0xCED8654E"
     },
     {
       "id": "02",
@@ -65,6 +71,7 @@
       "category": "room_barriers",
       "hazardType": "stair_barrier",
       "printableGear": false,
+      "embedded3mf": false,
       "tags": [
         "stairs",
         "step",
@@ -74,15 +81,17 @@
         "ทางเข้า"
       ],
       "py3sUrl": "./assets/models_py3s/02_entry_two_step_stairs.py3s",
-      "thumbnailUrl": "./assets/thumbnails/02_entry_two_step_stairs.svg",
-      "fileSizeBytes": 24861,
-      "splatBytes": 18240,
-      "colliderGlbBytes": 4768,
-      "estimatedRawPlyBytes": 155664,
-      "splatCount": 570,
+      "thumbnailUrl": "./assets/thumbnails/02_entry_two_step_stairs.png",
+      "fileSizeBytes": 60660,
+      "splatBytes": 46152,
+      "colliderGlbBytes": 1348,
+      "print3mfBytes": 0,
+      "estimatedRawPlyBytes": 2756844,
+      "splatCount": 11100,
+      "colliderTris": 48,
       "dimensions": [
         1.8,
-        0.369,
+        0.371,
         0.92
       ],
       "bounds": {
@@ -93,13 +102,14 @@
         ],
         "max": [
           0.9,
-          0.3695,
+          0.371,
           0.46
         ]
       },
       "walkableTop": false,
       "emitsLight": false,
-      "containerCrc32Hex": "0xAF4DE401"
+      "splatEncoding": "spz-v2",
+      "containerCrc32Hex": "0x36BD058E"
     },
     {
       "id": "03",
@@ -111,6 +121,7 @@
       "category": "room_barriers",
       "hazardType": "narrow_corridor",
       "printableGear": false,
+      "embedded3mf": false,
       "tags": [
         "wall",
         "partition",
@@ -120,12 +131,14 @@
         "ทางเดินแคบ"
       ],
       "py3sUrl": "./assets/models_py3s/03_narrow_hallway_partition.py3s",
-      "thumbnailUrl": "./assets/thumbnails/03_narrow_hallway_partition.svg",
-      "fileSizeBytes": 34945,
-      "splatBytes": 29312,
-      "colliderGlbBytes": 3828,
-      "estimatedRawPlyBytes": 238652,
-      "splatCount": 916,
+      "thumbnailUrl": "./assets/thumbnails/03_narrow_hallway_partition.png",
+      "fileSizeBytes": 34558,
+      "splatBytes": 20240,
+      "colliderGlbBytes": 1188,
+      "print3mfBytes": 0,
+      "estimatedRawPlyBytes": 830396,
+      "splatCount": 3334,
+      "colliderTris": 36,
       "dimensions": [
         2.22,
         2.2,
@@ -145,7 +158,8 @@
       },
       "walkableTop": false,
       "emitsLight": false,
-      "containerCrc32Hex": "0x46C7FDDE"
+      "splatEncoding": "spz-v2",
+      "containerCrc32Hex": "0x4B4E951E"
     },
     {
       "id": "04",
@@ -157,6 +171,7 @@
       "category": "room_barriers",
       "hazardType": null,
       "printableGear": false,
+      "embedded3mf": false,
       "tags": [
         "doorframe",
         "archway",
@@ -166,32 +181,35 @@
         "ซุ้มประตู"
       ],
       "py3sUrl": "./assets/models_py3s/04_doorframe_archway.py3s",
-      "thumbnailUrl": "./assets/thumbnails/04_doorframe_archway.svg",
-      "fileSizeBytes": 31649,
-      "splatBytes": 23072,
-      "colliderGlbBytes": 6648,
-      "estimatedRawPlyBytes": 198752,
-      "splatCount": 721,
+      "thumbnailUrl": "./assets/thumbnails/04_doorframe_archway.png",
+      "fileSizeBytes": 48996,
+      "splatBytes": 34248,
+      "colliderGlbBytes": 1488,
+      "print3mfBytes": 0,
+      "estimatedRawPlyBytes": 1945312,
+      "splatCount": 7826,
+      "colliderTris": 60,
       "dimensions": [
-        1.37,
+        1.38,
         2.18,
-        0.255
+        0.265
       ],
       "bounds": {
         "min": [
-          -0.685,
+          -0.69,
           0.0,
-          -0.1275
+          -0.1325
         ],
         "max": [
-          0.685,
+          0.69,
           2.18,
-          0.1275
+          0.1325
         ]
       },
       "walkableTop": false,
       "emitsLight": false,
-      "containerCrc32Hex": "0x04AC337E"
+      "splatEncoding": "spz-v2",
+      "containerCrc32Hex": "0x4A0BF821"
     },
     {
       "id": "05",
@@ -203,6 +221,7 @@
       "category": "room_barriers",
       "hazardType": "trip_hazard",
       "printableGear": false,
+      "embedded3mf": false,
       "tags": [
         "rug",
         "trip",
@@ -212,32 +231,35 @@
         "สะดุด"
       ],
       "py3sUrl": "./assets/models_py3s/05_loose_rug_edge_hazard.py3s",
-      "thumbnailUrl": "./assets/thumbnails/05_loose_rug_edge_hazard.svg",
-      "fileSizeBytes": 21231,
-      "splatBytes": 14592,
-      "colliderGlbBytes": 4772,
-      "estimatedRawPlyBytes": 127404,
-      "splatCount": 456,
+      "thumbnailUrl": "./assets/thumbnails/05_loose_rug_edge_hazard.png",
+      "fileSizeBytes": 59783,
+      "splatBytes": 43868,
+      "colliderGlbBytes": 2164,
+      "print3mfBytes": 0,
+      "estimatedRawPlyBytes": 2409612,
+      "splatCount": 9690,
+      "colliderTris": 116,
       "dimensions": [
         1.55,
-        0.056,
-        1.04
+        0.064,
+        1.002
       ],
       "bounds": {
         "min": [
           -0.775,
           0.0,
-          -0.52
+          -0.5008
         ],
         "max": [
           0.775,
-          0.056,
-          0.52
+          0.064,
+          0.5008
         ]
       },
       "walkableTop": false,
       "emitsLight": false,
-      "containerCrc32Hex": "0xA4315E9A"
+      "splatEncoding": "spz-v2",
+      "containerCrc32Hex": "0x59DBFC78"
     },
     {
       "id": "06",
@@ -249,6 +271,7 @@
       "category": "furniture",
       "hazardType": null,
       "printableGear": false,
+      "embedded3mf": false,
       "tags": [
         "bed",
         "hospital",
@@ -258,15 +281,17 @@
         "ผู้สูงอายุ"
       ],
       "py3sUrl": "./assets/models_py3s/06_hospital_care_bed.py3s",
-      "thumbnailUrl": "./assets/thumbnails/06_hospital_care_bed.svg",
-      "fileSizeBytes": 67835,
-      "splatBytes": 52160,
-      "colliderGlbBytes": 13420,
-      "estimatedRawPlyBytes": 444500,
-      "splatCount": 1630,
+      "thumbnailUrl": "./assets/thumbnails/06_hospital_care_bed.png",
+      "fileSizeBytes": 98487,
+      "splatBytes": 76241,
+      "colliderGlbBytes": 6172,
+      "print3mfBytes": 0,
+      "estimatedRawPlyBytes": 3048580,
+      "splatCount": 12218,
+      "colliderTris": 432,
       "dimensions": [
         2.05,
-        0.85,
+        0.86,
         1.15
       ],
       "bounds": {
@@ -277,13 +302,14 @@
         ],
         "max": [
           1.025,
-          0.85,
+          0.86,
           0.575
         ]
       },
       "walkableTop": false,
       "emitsLight": false,
-      "containerCrc32Hex": "0x9B6A7702"
+      "splatEncoding": "spz-v2",
+      "containerCrc32Hex": "0x56BA1600"
     },
     {
       "id": "07",
@@ -295,6 +321,7 @@
       "category": "furniture",
       "hazardType": null,
       "printableGear": false,
+      "embedded3mf": false,
       "tags": [
         "sofa",
         "living",
@@ -304,12 +331,14 @@
         "นั่งเล่น"
       ],
       "py3sUrl": "./assets/models_py3s/07_living_sofa_3seat.py3s",
-      "thumbnailUrl": "./assets/thumbnails/07_living_sofa_3seat.svg",
-      "fileSizeBytes": 69882,
-      "splatBytes": 53504,
-      "colliderGlbBytes": 14132,
-      "estimatedRawPlyBytes": 457052,
-      "splatCount": 1672,
+      "thumbnailUrl": "./assets/thumbnails/07_living_sofa_3seat.png",
+      "fileSizeBytes": 59599,
+      "splatBytes": 43096,
+      "colliderGlbBytes": 3160,
+      "print3mfBytes": 0,
+      "estimatedRawPlyBytes": 1733824,
+      "splatCount": 6953,
+      "colliderTris": 188,
       "dimensions": [
         2.0,
         0.86,
@@ -329,7 +358,8 @@
       },
       "walkableTop": false,
       "emitsLight": false,
-      "containerCrc32Hex": "0x35937BBE"
+      "splatEncoding": "spz-v2",
+      "containerCrc32Hex": "0x738E4ADF"
     },
     {
       "id": "08",
@@ -341,6 +371,7 @@
       "category": "furniture",
       "hazardType": "sharp_corner",
       "printableGear": false,
+      "embedded3mf": false,
       "tags": [
         "table",
         "coffee",
@@ -350,32 +381,35 @@
         "มุมแหลม"
       ],
       "py3sUrl": "./assets/models_py3s/08_sharp_coffee_table.py3s",
-      "thumbnailUrl": "./assets/thumbnails/08_sharp_coffee_table.svg",
-      "fileSizeBytes": 26249,
-      "splatBytes": 14752,
-      "colliderGlbBytes": 9456,
-      "estimatedRawPlyBytes": 142696,
-      "splatCount": 461,
+      "thumbnailUrl": "./assets/thumbnails/08_sharp_coffee_table.png",
+      "fileSizeBytes": 35150,
+      "splatBytes": 21503,
+      "colliderGlbBytes": 2212,
+      "print3mfBytes": 0,
+      "estimatedRawPlyBytes": 945564,
+      "splatCount": 3786,
+      "colliderTris": 108,
       "dimensions": [
-        1.19,
+        1.195,
         0.49,
-        0.73
+        0.735
       ],
       "bounds": {
         "min": [
-          -0.595,
+          -0.5975,
           0.0,
-          -0.365
+          -0.3675
         ],
         "max": [
-          0.595,
+          0.5975,
           0.49,
-          0.365
+          0.3675
         ]
       },
       "walkableTop": false,
       "emitsLight": false,
-      "containerCrc32Hex": "0xEC636867"
+      "splatEncoding": "spz-v2",
+      "containerCrc32Hex": "0xE54544E8"
     },
     {
       "id": "09",
@@ -387,6 +421,7 @@
       "category": "furniture",
       "hazardType": null,
       "printableGear": false,
+      "embedded3mf": false,
       "tags": [
         "dining",
         "table",
@@ -395,32 +430,35 @@
         "โต๊ะอาหาร"
       ],
       "py3sUrl": "./assets/models_py3s/09_dining_table_set.py3s",
-      "thumbnailUrl": "./assets/thumbnails/09_dining_table_set.svg",
-      "fileSizeBytes": 33748,
-      "splatBytes": 20384,
-      "colliderGlbBytes": 11328,
-      "estimatedRawPlyBytes": 191960,
-      "splatCount": 637,
+      "thumbnailUrl": "./assets/thumbnails/09_dining_table_set.png",
+      "fileSizeBytes": 47764,
+      "splatBytes": 32668,
+      "colliderGlbBytes": 2448,
+      "print3mfBytes": 0,
+      "estimatedRawPlyBytes": 1513448,
+      "splatCount": 6073,
+      "colliderTris": 128,
       "dimensions": [
         1.48,
         0.76,
-        0.875
+        0.89
       ],
       "bounds": {
         "min": [
           -0.74,
           0.0,
-          -0.4375
+          -0.445
         ],
         "max": [
           0.74,
           0.76,
-          0.4375
+          0.445
         ]
       },
       "walkableTop": false,
       "emitsLight": false,
-      "containerCrc32Hex": "0xD1B4913F"
+      "splatEncoding": "spz-v2",
+      "containerCrc32Hex": "0x0155472E"
     },
     {
       "id": "10",
@@ -432,6 +470,7 @@
       "category": "furniture",
       "hazardType": null,
       "printableGear": false,
+      "embedded3mf": false,
       "tags": [
         "wardrobe",
         "cabinet",
@@ -440,32 +479,35 @@
         "ตู้เสื้อผ้า"
       ],
       "py3sUrl": "./assets/models_py3s/10_tall_wardrobe_cabinet.py3s",
-      "thumbnailUrl": "./assets/thumbnails/10_tall_wardrobe_cabinet.svg",
-      "fileSizeBytes": 39182,
-      "splatBytes": 31712,
-      "colliderGlbBytes": 5708,
-      "estimatedRawPlyBytes": 262892,
-      "splatCount": 991,
+      "thumbnailUrl": "./assets/thumbnails/10_tall_wardrobe_cabinet.png",
+      "fileSizeBytes": 72720,
+      "splatBytes": 54380,
+      "colliderGlbBytes": 2628,
+      "print3mfBytes": 0,
+      "estimatedRawPlyBytes": 2859636,
+      "splatCount": 11499,
+      "colliderTris": 152,
       "dimensions": [
         1.22,
         2.0,
-        0.65
+        0.648
       ],
       "bounds": {
         "min": [
           -0.61,
           0.0,
-          -0.325
+          -0.324
         ],
         "max": [
           0.61,
           2.0,
-          0.325
+          0.324
         ]
       },
       "walkableTop": false,
       "emitsLight": false,
-      "containerCrc32Hex": "0xEFB7D45E"
+      "splatEncoding": "spz-v2",
+      "containerCrc32Hex": "0x5133D8BD"
     },
     {
       "id": "11",
@@ -477,6 +519,7 @@
       "category": "bathroom_care",
       "hazardType": null,
       "printableGear": false,
+      "embedded3mf": false,
       "tags": [
         "toilet",
         "bathroom",
@@ -486,15 +529,17 @@
         "สุขภัณฑ์"
       ],
       "py3sUrl": "./assets/models_py3s/11_accessible_toilet_unit.py3s",
-      "thumbnailUrl": "./assets/thumbnails/11_accessible_toilet_unit.svg",
-      "fileSizeBytes": 18571,
-      "splatBytes": 10656,
-      "colliderGlbBytes": 5996,
-      "estimatedRawPlyBytes": 100572,
-      "splatCount": 333,
+      "thumbnailUrl": "./assets/thumbnails/11_accessible_toilet_unit.png",
+      "fileSizeBytes": 125603,
+      "splatBytes": 60287,
+      "colliderGlbBytes": 52264,
+      "print3mfBytes": 0,
+      "estimatedRawPlyBytes": 2004392,
+      "splatCount": 7450,
+      "colliderTris": 4288,
       "dimensions": [
         0.48,
-        0.83,
+        0.84,
         0.68
       ],
       "bounds": {
@@ -505,13 +550,14 @@
         ],
         "max": [
           0.24,
-          0.83,
+          0.84,
           0.34
         ]
       },
       "walkableTop": false,
       "emitsLight": false,
-      "containerCrc32Hex": "0x3DE0F8AB"
+      "splatEncoding": "spz-v2",
+      "containerCrc32Hex": "0xDA5BEB45"
     },
     {
       "id": "12",
@@ -523,6 +569,7 @@
       "category": "bathroom_care",
       "hazardType": null,
       "printableGear": false,
+      "embedded3mf": false,
       "tags": [
         "sink",
         "vanity",
@@ -531,15 +578,17 @@
         "อ่างล้างหน้า"
       ],
       "py3sUrl": "./assets/models_py3s/12_roll_under_sink_vanity.py3s",
-      "thumbnailUrl": "./assets/thumbnails/12_roll_under_sink_vanity.svg",
-      "fileSizeBytes": 21748,
-      "splatBytes": 13600,
-      "colliderGlbBytes": 6284,
-      "estimatedRawPlyBytes": 124252,
-      "splatCount": 425,
+      "thumbnailUrl": "./assets/thumbnails/12_roll_under_sink_vanity.png",
+      "fileSizeBytes": 68572,
+      "splatBytes": 27517,
+      "colliderGlbBytes": 28084,
+      "print3mfBytes": 0,
+      "estimatedRawPlyBytes": 974820,
+      "splatCount": 3591,
+      "colliderTris": 2096,
       "dimensions": [
         0.94,
-        0.89,
+        0.919,
         0.56
       ],
       "bounds": {
@@ -550,13 +599,14 @@
         ],
         "max": [
           0.47,
-          0.89,
+          0.9195,
           0.28
         ]
       },
       "walkableTop": false,
       "emitsLight": false,
-      "containerCrc32Hex": "0x25FBCE69"
+      "splatEncoding": "spz-v2",
+      "containerCrc32Hex": "0xC437F8AC"
     },
     {
       "id": "13",
@@ -568,6 +618,7 @@
       "category": "bathroom_care",
       "hazardType": null,
       "printableGear": false,
+      "embedded3mf": true,
       "tags": [
         "shower",
         "bench",
@@ -577,12 +628,14 @@
         "เก้าอี้"
       ],
       "py3sUrl": "./assets/models_py3s/13_shower_transfer_bench.py3s",
-      "thumbnailUrl": "./assets/thumbnails/13_shower_transfer_bench.svg",
-      "fileSizeBytes": 21987,
-      "splatBytes": 11200,
-      "colliderGlbBytes": 8732,
-      "estimatedRawPlyBytes": 112996,
-      "splatCount": 350,
+      "thumbnailUrl": "./assets/thumbnails/13_shower_transfer_bench.png",
+      "fileSizeBytes": 55810,
+      "splatBytes": 34256,
+      "colliderGlbBytes": 4696,
+      "print3mfBytes": 3723,
+      "estimatedRawPlyBytes": 1297240,
+      "splatCount": 5174,
+      "colliderTris": 320,
       "dimensions": [
         0.86,
         0.69,
@@ -602,7 +655,8 @@
       },
       "walkableTop": true,
       "emitsLight": false,
-      "containerCrc32Hex": "0x298AE982"
+      "splatEncoding": "spz-v2",
+      "containerCrc32Hex": "0x4001DD4F"
     },
     {
       "id": "14",
@@ -614,6 +668,7 @@
       "category": "bathroom_care",
       "hazardType": null,
       "printableGear": false,
+      "embedded3mf": false,
       "tags": [
         "medicine",
         "stand",
@@ -623,32 +678,35 @@
         "ข้างเตียง"
       ],
       "py3sUrl": "./assets/models_py3s/14_bedside_medicine_stand.py3s",
-      "thumbnailUrl": "./assets/thumbnails/14_bedside_medicine_stand.svg",
-      "fileSizeBytes": 19220,
-      "splatBytes": 10720,
-      "colliderGlbBytes": 6648,
-      "estimatedRawPlyBytes": 103024,
-      "splatCount": 335,
+      "thumbnailUrl": "./assets/thumbnails/14_bedside_medicine_stand.png",
+      "fileSizeBytes": 41139,
+      "splatBytes": 26112,
+      "colliderGlbBytes": 2188,
+      "print3mfBytes": 0,
+      "estimatedRawPlyBytes": 1133228,
+      "splatCount": 4543,
+      "colliderTris": 112,
       "dimensions": [
         0.56,
-        0.652,
-        0.475
+        0.663,
+        0.478
       ],
       "bounds": {
         "min": [
           -0.28,
           0.0,
-          -0.2375
+          -0.2388
         ],
         "max": [
           0.28,
-          0.6525,
-          0.2375
+          0.6625,
+          0.2388
         ]
       },
       "walkableTop": false,
       "emitsLight": false,
-      "containerCrc32Hex": "0x72A403C3"
+      "splatEncoding": "spz-v2",
+      "containerCrc32Hex": "0x17D98255"
     },
     {
       "id": "15",
@@ -660,6 +718,7 @@
       "category": "bathroom_care",
       "hazardType": null,
       "printableGear": false,
+      "embedded3mf": false,
       "tags": [
         "walker",
         "cane",
@@ -669,15 +728,17 @@
         "วอล์คเกอร์"
       ],
       "py3sUrl": "./assets/models_py3s/15_walker_storage_rack.py3s",
-      "thumbnailUrl": "./assets/thumbnails/15_walker_storage_rack.svg",
-      "fileSizeBytes": 24270,
-      "splatBytes": 11232,
-      "colliderGlbBytes": 10892,
-      "estimatedRawPlyBytes": 119724,
-      "splatCount": 351,
+      "thumbnailUrl": "./assets/thumbnails/15_walker_storage_rack.png",
+      "fileSizeBytes": 99391,
+      "splatBytes": 44274,
+      "colliderGlbBytes": 41200,
+      "print3mfBytes": 0,
+      "estimatedRawPlyBytes": 1528272,
+      "splatCount": 5664,
+      "colliderTris": 3356,
       "dimensions": [
         0.66,
-        0.94,
+        0.952,
         0.44
       ],
       "bounds": {
@@ -688,13 +749,14 @@
         ],
         "max": [
           0.33,
-          0.94,
+          0.952,
           0.22
         ]
       },
       "walkableTop": false,
       "emitsLight": false,
-      "containerCrc32Hex": "0x1B7A6A2A"
+      "splatEncoding": "spz-v2",
+      "containerCrc32Hex": "0x43D289C1"
     },
     {
       "id": "16",
@@ -706,42 +768,47 @@
       "category": "assistive_3dprint",
       "hazardType": null,
       "printableGear": true,
+      "embedded3mf": true,
       "tags": [
         "ramp",
         "print3d",
         "stl",
+        "3mf",
         "threshold",
         "accessible",
         "ทางลาด",
         "วีลแชร์"
       ],
       "py3sUrl": "./assets/models_py3s/16_modular_threshold_ramp.py3s",
-      "thumbnailUrl": "./assets/thumbnails/16_modular_threshold_ramp.svg",
-      "fileSizeBytes": 42508,
-      "splatBytes": 26240,
-      "colliderGlbBytes": 14136,
-      "estimatedRawPlyBytes": 245768,
-      "splatCount": 820,
+      "thumbnailUrl": "./assets/thumbnails/16_modular_threshold_ramp.png",
+      "fileSizeBytes": 159740,
+      "splatBytes": 136438,
+      "colliderGlbBytes": 3052,
+      "print3mfBytes": 2738,
+      "estimatedRawPlyBytes": 9162588,
+      "splatCount": 36909,
+      "colliderTris": 168,
       "dimensions": [
         1.3,
         0.168,
-        1.17
+        1.165
       ],
       "bounds": {
         "min": [
           -0.65,
           0.0,
-          -0.585
+          -0.5826
         ],
         "max": [
           0.65,
           0.168,
-          0.585
+          0.5826
         ]
       },
       "walkableTop": true,
       "emitsLight": false,
-      "containerCrc32Hex": "0x1053BE6F"
+      "splatEncoding": "spz-v2",
+      "containerCrc32Hex": "0x93D069F1"
     },
     {
       "id": "17",
@@ -753,21 +820,25 @@
       "category": "assistive_3dprint",
       "hazardType": null,
       "printableGear": true,
+      "embedded3mf": true,
       "tags": [
         "grab",
         "bar",
         "support",
         "bathroom",
         "print3d",
+        "3mf",
         "ราวจับ"
       ],
       "py3sUrl": "./assets/models_py3s/17_wall_grab_bar_mount.py3s",
-      "thumbnailUrl": "./assets/thumbnails/17_wall_grab_bar_mount.svg",
-      "fileSizeBytes": 19688,
-      "splatBytes": 11488,
-      "colliderGlbBytes": 6284,
-      "estimatedRawPlyBytes": 107884,
-      "splatCount": 359,
+      "thumbnailUrl": "./assets/thumbnails/17_wall_grab_bar_mount.png",
+      "fileSizeBytes": 86895,
+      "splatBytes": 35246,
+      "colliderGlbBytes": 21324,
+      "print3mfBytes": 17146,
+      "estimatedRawPlyBytes": 1399700,
+      "splatCount": 5386,
+      "colliderTris": 1708,
       "dimensions": [
         0.92,
         0.84,
@@ -787,7 +858,8 @@
       },
       "walkableTop": false,
       "emitsLight": false,
-      "containerCrc32Hex": "0xCE5EC297"
+      "splatEncoding": "spz-v2",
+      "containerCrc32Hex": "0xADE16E4D"
     },
     {
       "id": "18",
@@ -799,24 +871,28 @@
       "category": "assistive_3dprint",
       "hazardType": null,
       "printableGear": true,
+      "embedded3mf": true,
       "tags": [
         "bumper",
         "guard",
         "corner",
         "tpu",
         "print3d",
+        "3mf",
         "กันกระแทก"
       ],
       "py3sUrl": "./assets/models_py3s/18_corner_bumper_guard_set.py3s",
-      "thumbnailUrl": "./assets/thumbnails/18_corner_bumper_guard_set.svg",
-      "fileSizeBytes": 23232,
-      "splatBytes": 11712,
-      "colliderGlbBytes": 9452,
-      "estimatedRawPlyBytes": 119124,
-      "splatCount": 366,
+      "thumbnailUrl": "./assets/thumbnails/18_corner_bumper_guard_set.png",
+      "fileSizeBytes": 311380,
+      "splatBytes": 139753,
+      "colliderGlbBytes": 98268,
+      "print3mfBytes": 61871,
+      "estimatedRawPlyBytes": 4765500,
+      "splatCount": 18027,
+      "colliderTris": 8224,
       "dimensions": [
         0.56,
-        0.22,
+        0.185,
         0.56
       ],
       "bounds": {
@@ -827,13 +903,14 @@
         ],
         "max": [
           0.28,
-          0.22,
+          0.185,
           0.28
         ]
       },
       "walkableTop": false,
       "emitsLight": false,
-      "containerCrc32Hex": "0x73FC2FE2"
+      "splatEncoding": "spz-v2",
+      "containerCrc32Hex": "0x10393E9C"
     },
     {
       "id": "19",
@@ -845,21 +922,25 @@
       "category": "assistive_3dprint",
       "hazardType": null,
       "printableGear": true,
+      "embedded3mf": true,
       "tags": [
         "lever",
         "door",
         "ergonomic",
         "handle",
         "print3d",
+        "3mf",
         "มือจับ"
       ],
       "py3sUrl": "./assets/models_py3s/19_ergonomic_door_lever.py3s",
-      "thumbnailUrl": "./assets/thumbnails/19_ergonomic_door_lever.svg",
-      "fileSizeBytes": 13386,
-      "splatBytes": 6336,
-      "colliderGlbBytes": 5056,
-      "estimatedRawPlyBytes": 64272,
-      "splatCount": 198,
+      "thumbnailUrl": "./assets/thumbnails/19_ergonomic_door_lever.png",
+      "fileSizeBytes": 77428,
+      "splatBytes": 25193,
+      "colliderGlbBytes": 22284,
+      "print3mfBytes": 18601,
+      "estimatedRawPlyBytes": 918732,
+      "splatCount": 3435,
+      "colliderTris": 1792,
       "dimensions": [
         0.52,
         0.44,
@@ -879,7 +960,8 @@
       },
       "walkableTop": false,
       "emitsLight": false,
-      "containerCrc32Hex": "0x8CD631DD"
+      "splatEncoding": "spz-v2",
+      "containerCrc32Hex": "0x4BA0A053"
     },
     {
       "id": "20",
@@ -891,6 +973,7 @@
       "category": "assistive_3dprint",
       "hazardType": null,
       "printableGear": true,
+      "embedded3mf": true,
       "tags": [
         "deaf",
         "strobe",
@@ -898,18 +981,21 @@
         "alert",
         "visual",
         "print3d",
+        "3mf",
         "ไฟแจ้งเตือน"
       ],
       "py3sUrl": "./assets/models_py3s/20_deaf_visual_strobe_beacon.py3s",
-      "thumbnailUrl": "./assets/thumbnails/20_deaf_visual_strobe_beacon.svg",
-      "fileSizeBytes": 16513,
-      "splatBytes": 7968,
-      "colliderGlbBytes": 6572,
-      "estimatedRawPlyBytes": 81468,
-      "splatCount": 249,
+      "thumbnailUrl": "./assets/thumbnails/20_deaf_visual_strobe_beacon.png",
+      "fileSizeBytes": 233857,
+      "splatBytes": 63523,
+      "colliderGlbBytes": 93244,
+      "print3mfBytes": 64207,
+      "estimatedRawPlyBytes": 2185116,
+      "splatCount": 7683,
+      "colliderTris": 7704,
       "dimensions": [
         0.52,
-        1.78,
+        1.779,
         0.52
       ],
       "bounds": {
@@ -920,13 +1006,14 @@
         ],
         "max": [
           0.26,
-          1.78,
+          1.7792,
           0.26
         ]
       },
       "walkableTop": false,
       "emitsLight": true,
-      "containerCrc32Hex": "0x2274CA63"
+      "splatEncoding": "spz-v2",
+      "containerCrc32Hex": "0x4EC5A9C4"
     }
   ]
 }

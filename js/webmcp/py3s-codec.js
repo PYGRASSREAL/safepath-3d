@@ -164,6 +164,10 @@
       ? bytes.slice(thumbnail.offset, thumbnail.offset + thumbnail.size)
       : null;
 
+    const print3mfData = (header.sections.print3mf.size > 0)
+      ? bytes.slice(print3mf.offset, print3mf.offset + print3mf.size)
+      : null;
+
     return {
       header,
       crcVerified,
@@ -172,6 +176,9 @@
       colliderData,
       metadata,
       thumbnailData,
+      print3mfData,
+      hasPrint3mf: Boolean(print3mfData && print3mfData.byteLength > 0),
+      print3mfBytes: print3mfData ? print3mfData.byteLength : 0,
     };
   }
 

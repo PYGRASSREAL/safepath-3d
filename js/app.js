@@ -143,6 +143,13 @@
         });
       });
     }
+
+    const btnSkyToggle = document.getElementById('btn-sky-toggle');
+    if (btnSkyToggle) {
+      btnSkyToggle.addEventListener('click', () => {
+        global.SafePathScene3D.cycleSkyPreset();
+      });
+    }
   }
 
   async function bootstrap() {
@@ -245,10 +252,10 @@
       icon: '🔒',
       status: 'warn',
       detail:
-        `Loaded <code>safepath.network.json</code> (<code>front_man: care_coordinator_agent</code>). ` +
+        `Loaded <code>safepath.network.json</code> &amp; SplatPipe <strong>SPZ v2</strong> 3DGS engine. ` +
         `Audited starter room privately in-browser: <strong>ADA Score ${a.safetyScore}/100 (${a.barrierCount} Barriers)</strong>.<br>` +
         `• Click <strong>👩‍🦽 Drive Wheelchair</strong> to hit the red barriers with 1:1 <code>.py3s</code> colliders.<br>` +
-        `• Click <strong>♿ 2. แก้เป็นบ้านปลอดภัย</strong> to add the 3D-printable ramp and reach <strong>100/100</strong>!`,
+        `• Click <strong>♿ 2. แก้เป็นบ้านปลอดภัย</strong> to add the 3D-printable ramp (<code>.3MF</code> + <code>.STL</code>) and reach <strong>100/100</strong>!`,
     });
   }
 

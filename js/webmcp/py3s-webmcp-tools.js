@@ -63,6 +63,9 @@
       totalBytes: unpacked.header.totalBytes,
       spzBytes: unpacked.spzData.byteLength,
       colliderGlbBytes: unpacked.colliderData.byteLength,
+      hasPrint3mf: Boolean(unpacked.hasPrint3mf),
+      print3mfBytes: unpacked.print3mfBytes || 0,
+      splatEncoding: meta.splatEncoding || entry.splatEncoding || 'spz-v2',
       estimatedRawPlyBytes: entry.estimatedRawPlyBytes,
       splatCount: meta.asset?.pointCount || entry.splatCount,
       dimensions: meta.asset?.dimensions || entry.dimensions,
@@ -271,6 +274,9 @@
       yaw: Number(yaw.toFixed(2)),
       dimensions: info.dimensions,
       fileSizeBytes: info.totalBytes,
+      hasPrint3mf: Boolean(info.hasPrint3mf),
+      print3mfBytes: info.print3mfBytes || 0,
+      splatEncoding: info.splatEncoding || 'spz-v2',
       estimatedRawPlyBytes: info.estimatedRawPlyBytes,
       crc32Hex: info.crc32Hex,
     };
@@ -445,7 +451,7 @@
         `<td>${dims.map((d) => Number(d).toFixed(2)).join(' × ')} m</td>` +
         `<td>${((e.info?.totalBytes || 0) / 1024).toFixed(1)} KB</td>` +
         `<td><code>${escapeHtml(e.info?.crc32Hex)}</code></td>` +
-        `<td>${e.info?.printableGear ? `🖨️ ~${grams}g PLA (.STL ready)` : (e.info?.walkableTop ? 'Walkable surface' : 'Solid 1:1 collider')}</td>` +
+        `<td>${e.info?.hasPrint3mf ? `📦 .3MF (${(e.info.print3mfBytes / 1024).toFixed(1)} KB) · ~${grams}g PLA` : (e.info?.printableGear ? `🖨️ ~${grams}g PLA (.STL ready)` : (e.info?.walkableTop ? 'Walkable surface' : 'Solid 1:1 collider'))}</td>` +
         `</tr>`;
     }).join('');
 
@@ -534,6 +540,8 @@
           crc32Hex: i.containerCrc32Hex,
           walkableTop: i.walkableTop,
           printableGear: Boolean(i.printableGear),
+          embedded3mf: Boolean(i.embedded3mf),
+          splatEncoding: i.splatEncoding || 'spz-v2',
           hazardType: i.hazardType || null,
         })),
       };
@@ -550,6 +558,9 @@
         totalBytes: info.totalBytes,
         spzBytes: info.spzBytes,
         colliderGlbBytes: info.colliderGlbBytes,
+        hasPrint3mf: info.hasPrint3mf,
+        print3mfBytes: info.print3mfBytes,
+        splatEncoding: info.splatEncoding,
         splatCount: info.splatCount,
         dimensions: info.dimensions,
         walkableTop: info.walkableTop,
