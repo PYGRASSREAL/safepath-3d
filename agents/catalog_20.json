@@ -3,7 +3,7 @@
   "format": "model/vnd.pygrassreal.py3s",
   "splatEncoding": "spz-v2",
   "totalAssets": 20,
-  "totalBytes": 852379,
+  "totalBytes": 865829,
   "categories": [
     "room_barriers",
     "furniture",
@@ -59,7 +59,7 @@
       "walkableTop": false,
       "emitsLight": false,
       "splatEncoding": "spz-v2",
-      "containerCrc32Hex": "0x744FE7BF"
+      "containerCrc32Hex": "0x2B60EA40"
     },
     {
       "id": "02",
@@ -109,7 +109,7 @@
       "walkableTop": false,
       "emitsLight": false,
       "splatEncoding": "spz-v2",
-      "containerCrc32Hex": "0x6B469990"
+      "containerCrc32Hex": "0xC082466D"
     },
     {
       "id": "03",
@@ -159,7 +159,7 @@
       "walkableTop": false,
       "emitsLight": false,
       "splatEncoding": "spz-v2",
-      "containerCrc32Hex": "0x68FADC1D"
+      "containerCrc32Hex": "0x7C558B80"
     },
     {
       "id": "04",
@@ -209,7 +209,7 @@
       "walkableTop": false,
       "emitsLight": false,
       "splatEncoding": "spz-v2",
-      "containerCrc32Hex": "0x649B8B8A"
+      "containerCrc32Hex": "0x5ECC174F"
     },
     {
       "id": "05",
@@ -259,7 +259,7 @@
       "walkableTop": false,
       "emitsLight": false,
       "splatEncoding": "spz-v2",
-      "containerCrc32Hex": "0x8DA55A30"
+      "containerCrc32Hex": "0x21DECB36"
     },
     {
       "id": "06",
@@ -309,7 +309,7 @@
       "walkableTop": false,
       "emitsLight": false,
       "splatEncoding": "spz-v2",
-      "containerCrc32Hex": "0x9E3DB122"
+      "containerCrc32Hex": "0x01F6D7D5"
     },
     {
       "id": "07",
@@ -359,7 +359,7 @@
       "walkableTop": false,
       "emitsLight": false,
       "splatEncoding": "spz-v2",
-      "containerCrc32Hex": "0xFC658EDB"
+      "containerCrc32Hex": "0x708F0124"
     },
     {
       "id": "08",
@@ -409,7 +409,7 @@
       "walkableTop": false,
       "emitsLight": false,
       "splatEncoding": "spz-v2",
-      "containerCrc32Hex": "0xCF14DFD7"
+      "containerCrc32Hex": "0x999A2ABE"
     },
     {
       "id": "09",
@@ -458,7 +458,7 @@
       "walkableTop": false,
       "emitsLight": false,
       "splatEncoding": "spz-v2",
-      "containerCrc32Hex": "0x870CD3AF"
+      "containerCrc32Hex": "0x72A5EECE"
     },
     {
       "id": "10",
@@ -480,34 +480,34 @@
       ],
       "py3sUrl": "./assets/models_py3s/10_tall_wardrobe_cabinet.py3s",
       "thumbnailUrl": "./assets/thumbnails/10_tall_wardrobe_cabinet.png",
-      "fileSizeBytes": 74874,
-      "splatBytes": 59628,
-      "colliderGlbBytes": 2396,
+      "fileSizeBytes": 85249,
+      "splatBytes": 68633,
+      "colliderGlbBytes": 2564,
       "print3mfBytes": 0,
-      "estimatedRawPlyBytes": 2888948,
-      "splatCount": 11620,
-      "colliderTris": 120,
+      "estimatedRawPlyBytes": 3453404,
+      "splatCount": 13894,
+      "colliderTris": 132,
       "dimensions": [
         1.22,
         1.994,
-        0.657
+        0.659
       ],
       "bounds": {
         "min": [
           -0.61,
           0.0,
-          -0.3285
+          -0.3295
         ],
         "max": [
           0.61,
           1.994,
-          0.3285
+          0.3295
         ]
       },
       "walkableTop": false,
       "emitsLight": false,
       "splatEncoding": "spz-v2",
-      "containerCrc32Hex": "0xD952895B"
+      "containerCrc32Hex": "0x84AF6C94"
     },
     {
       "id": "11",
@@ -557,7 +557,7 @@
       "walkableTop": false,
       "emitsLight": false,
       "splatEncoding": "spz-v2",
-      "containerCrc32Hex": "0xC120E8CF"
+      "containerCrc32Hex": "0xA6606B3E"
     },
     {
       "id": "12",
@@ -606,7 +606,7 @@
       "walkableTop": false,
       "emitsLight": false,
       "splatEncoding": "spz-v2",
-      "containerCrc32Hex": "0x7DB5BB50"
+      "containerCrc32Hex": "0xA2C1EF78"
     },
     {
       "id": "13",
@@ -656,7 +656,7 @@
       "walkableTop": true,
       "emitsLight": false,
       "splatEncoding": "spz-v2",
-      "containerCrc32Hex": "0xB3FD0DFA"
+      "containerCrc32Hex": "0x3668D755"
     },
     {
       "id": "14",
@@ -679,13 +679,13 @@
       ],
       "py3sUrl": "./assets/models_py3s/14_bedside_medicine_stand.py3s",
       "thumbnailUrl": "./assets/thumbnails/14_bedside_medicine_stand.png",
-      "fileSizeBytes": 46874,
-      "splatBytes": 30219,
-      "colliderGlbBytes": 3072,
+      "fileSizeBytes": 49949,
+      "splatBytes": 32867,
+      "colliderGlbBytes": 3240,
       "print3mfBytes": 0,
-      "estimatedRawPlyBytes": 1414136,
-      "splatCount": 5665,
-      "colliderTris": 168,
+      "estimatedRawPlyBytes": 1547816,
+      "splatCount": 6202,
+      "colliderTris": 180,
       "dimensions": [
         0.56,
         0.673,
@@ -706,7 +706,7 @@
       "walkableTop": false,
       "emitsLight": false,
       "splatEncoding": "spz-v2",
-      "containerCrc32Hex": "0xD1971628"
+      "containerCrc32Hex": "0xFB122FAE"
     },
     {
       "id": "15",
@@ -756,7 +756,7 @@
       "walkableTop": false,
       "emitsLight": false,
       "splatEncoding": "spz-v2",
-      "containerCrc32Hex": "0xCC916406"
+      "containerCrc32Hex": "0x3E7C89AB"
     },
     {
       "id": "16",
@@ -808,7 +808,7 @@
       "walkableTop": true,
       "emitsLight": false,
       "splatEncoding": "spz-v2",
-      "containerCrc32Hex": "0x53B5AEC6"
+      "containerCrc32Hex": "0xEF890A32"
     },
     {
       "id": "17",
@@ -859,7 +859,7 @@
       "walkableTop": false,
       "emitsLight": false,
       "splatEncoding": "spz-v2",
-      "containerCrc32Hex": "0x7452E18F"
+      "containerCrc32Hex": "0x87573F3D"
     },
     {
       "id": "18",
@@ -910,7 +910,7 @@
       "walkableTop": false,
       "emitsLight": false,
       "splatEncoding": "spz-v2",
-      "containerCrc32Hex": "0x37A07CA9"
+      "containerCrc32Hex": "0x041D57F8"
     },
     {
       "id": "19",
@@ -961,7 +961,7 @@
       "walkableTop": false,
       "emitsLight": false,
       "splatEncoding": "spz-v2",
-      "containerCrc32Hex": "0x3302D8F2"
+      "containerCrc32Hex": "0x54A291BA"
     },
     {
       "id": "20",
@@ -1013,7 +1013,7 @@
       "walkableTop": false,
       "emitsLight": true,
       "splatEncoding": "spz-v2",
-      "containerCrc32Hex": "0x1E70730D"
+      "containerCrc32Hex": "0x3248AADA"
     }
   ]
 }

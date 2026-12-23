@@ -350,6 +350,7 @@
   });
 
   const xrayDepthMat = new THREE.MeshBasicMaterial({
+    transparent: true,
     colorWrite: false,
     depthWrite: true,
     depthTest: true,
@@ -532,7 +533,7 @@
       sphericalHarmonicsDegree: 0,
       antialiased: false,
       optimizeSplatData: false,
-      maxScreenSpaceSplatSize: 160,
+      maxScreenSpaceSplatSize: 384,
       focalAdjustment: 1.0,
     });
     nextViewer.renderOrder = 20;
@@ -572,7 +573,7 @@
     if (nextViewer.splatMesh) {
       nextViewer.splatMesh.renderOrder = 20;
       if (nextViewer.splatMesh.material) {
-        global.Py3sSpz.applyCrispSplatShader(nextViewer.splatMesh.material, { solidSurface: false, alphaDiscard: 0.22, depthWrite: false });
+        global.Py3sSpz.applyCrispSplatShader(nextViewer.splatMesh.material, { solidSurface: false, alphaDiscard: 0.20, depthWrite: false });
       }
     }
     if (typeof nextViewer.viewer.updateSplatMesh === 'function') nextViewer.viewer.updateSplatMesh();
@@ -666,8 +667,8 @@
             c.material.color.setHex(0x10b981);
             c.material.opacity = 0.55;
           } else {
-            c.material.color.setHex(0x1e293b);
-            c.material.opacity = 0.34;
+            c.material.color.setHex(0x0f172a);
+            c.material.opacity = 0.50;
           }
         }
       });
@@ -792,7 +793,7 @@
         const edgeGeo = new THREE.EdgesGeometry(child.geometry, 28);
         const wire = new THREE.LineSegments(
           edgeGeo,
-          new THREE.LineBasicMaterial({ color: 0x1e293b, transparent: true, opacity: 0.34, depthTest: true, depthWrite: false })
+          new THREE.LineBasicMaterial({ color: 0x0f172a, transparent: true, opacity: 0.50, depthTest: true, depthWrite: false })
         );
         wire.renderOrder = 26;
         edgeOverlayGroup.add(wire);

@@ -8,7 +8,7 @@
 
   const SH_C0 = 0.28209479177387814;
   const IS_LITTLE_ENDIAN = new Uint8Array(new Uint32Array([1]).buffer)[0] === 1;
-  const DEFAULT_SPLAT_ALPHA_DISCARD = 0.22;
+  const DEFAULT_SPLAT_ALPHA_DISCARD = 0.20;
   const PLA_PETG_YIELD_MPA = 52.0; // Conservative FDM printed PETG/PLA-HT structural yield
 
   let spzModulePromise = null;
@@ -60,7 +60,7 @@
     u8[bo + 40] = r; u8[bo + 41] = g; u8[bo + 42] = b; u8[bo + 43] = a;
   }
 
-  function spzCloudToG3dBuffer(G3D, cloud, scaleMultiplier = 1.06, minAlpha = 34) {
+  function spzCloudToG3dBuffer(G3D, cloud, scaleMultiplier = 1.08, minAlpha = 34) {
     const n = (cloud && cloud.numPoints) ? cloud.numPoints : 0;
     const pos = cloud && cloud.positions;
     const sca = cloud && cloud.scales;
@@ -295,7 +295,7 @@
     if (encoding === 'spz-v2' || isGzipBytes(spzBytes)) {
       const spz = await getSpzModule();
       const cloud = spz.loadSpzFromBuffer(spzBytes, { to: spz.CoordinateSystem.RUB });
-      const splatBuffer = spzCloudToG3dBuffer(G3D, cloud, 1.06, 34);
+      const splatBuffer = spzCloudToG3dBuffer(G3D, cloud, 1.08, 34);
       const structProfile = computeCloudStructuralProfile(cloud);
       return { splatBuffer, cloud, structProfile, encoding: 'spz-v2', numPoints: cloud.numPoints || 0 };
     }
@@ -318,8 +318,8 @@
     if (typeof mat.vertexShader === 'string') {
       mat.vertexShader = mat.vertexShader
         .replace('const float sqrt8 = sqrt(8.0);', `const float sqrt8 = ${radius};`)
-        .replace(/cov2Dm\[0\]\[0\]\s*\+=\s*(?:0\.3|\$\{kernel2DSize\});/g, 'cov2Dm[0][0] += 0.12;')
-        .replace(/cov2Dm\[1\]\[1\]\s*\+=\s*(?:0\.3|\$\{kernel2DSize\});/g, 'cov2Dm[1][1] += 0.12;');
+        .replace(/cov2Dm\[0\]\[0\]\s*\+=\s*(?:0\.3|\$\{kernel2DSize\});/g, 'cov2Dm[0][0] += 0.14;')
+        .replace(/cov2Dm\[1\]\[1\]\s*\+=\s*(?:0\.3|\$\{kernel2DSize\});/g, 'cov2Dm[1][1] += 0.14;');
     }
     if (typeof mat.fragmentShader === 'string') {
       const falloff = solidSurface
