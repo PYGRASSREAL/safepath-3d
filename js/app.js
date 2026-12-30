@@ -235,14 +235,12 @@
   function setupAgentPanelResizer() {
     const workspace = document.querySelector('.workspace');
     const resizer = document.getElementById('agent-panel-resizer');
-    const expandBtn = document.getElementById('btn-expand-chat');
     const collapseBtn = document.getElementById('btn-collapse-chat');
     const reopenBtn = document.getElementById('btn-reopen-chat');
     if (!workspace || !resizer) return;
 
     const STORAGE_KEY = 'safepath_chat_width_v1';
     const DEFAULT_W = 360;
-    const WIDE_W = 520;
     const MIN_W = 280;
     const getMaxW = () => Math.max(MIN_W, Math.min(640, Math.floor((window.innerWidth || 1280) * 0.62)));
     const clampW = (px) => Math.max(MIN_W, Math.min(getMaxW(), Math.round(px)));
@@ -253,16 +251,9 @@
       if (Number.isFinite(saved) && saved >= MIN_W) currentW = clampW(saved);
     } catch (_) {}
 
-    const syncExpandLabel = () => {
-      if (!expandBtn) return;
-      const isWide = currentW >= 460;
-      expandBtn.textContent = isWide ? '⤡ Compact' : '⤢ Wide';
-    };
-
     const applyWidth = (px, persist = true) => {
       currentW = clampW(px);
       document.documentElement.style.setProperty('--agent-panel-w', `${currentW}px`);
-      syncExpandLabel();
       if (persist) {
         try { localStorage.setItem(STORAGE_KEY, String(currentW)); } catch (_) {}
       }
@@ -315,12 +306,6 @@
       applyWidth(DEFAULT_W, true);
     });
 
-    if (expandBtn) {
-      expandBtn.addEventListener('click', () => {
-        setCollapsed(false);
-        applyWidth(currentW >= 460 ? DEFAULT_W : WIDE_W, true);
-      });
-    }
     if (collapseBtn) collapseBtn.addEventListener('click', () => setCollapsed(true));
     if (reopenBtn) reopenBtn.addEventListener('click', () => setCollapsed(false));
 
@@ -426,14 +411,12 @@
 
     const a = initialLayout.audit;
     appendTraceCard({
-      agent: 'Open Agentic Web Runtime',
-      icon: '🔒',
+      agent: 'SafePath AI',
+      icon: '🤖',
       status: 'warn',
       detail:
-        `Loaded <code>safepath.network.json</code> &amp; SplatPipe <strong>SPZ v2</strong> 3DGS engine. ` +
-        `Audited starter room privately in-browser: <strong>ADA Score ${a.safetyScore}/100 (${a.barrierCount} Barriers)</strong>.<br>` +
-        `• Click <strong>👩‍🦽 Drive Wheelchair</strong> to hit the red barriers with 1:1 <code>.py3s</code> colliders.<br>` +
-        `• Click <strong>♿ 2. แก้เป็นบ้านปลอดภัย</strong> to add the 3D-printable ramp (embedded <code>.3MF</code>) and reach <strong>100/100</strong>!`,
+        `พบจุดเสี่ยงวีลแชร์ <strong>${a.barrierCount} จุด (ADA ${a.safetyScore}/100)</strong> — ` +
+        `กด <strong>✨ แก้ปลอดภัย 100%</strong> ด้านล่าง หรือลากจัดของเองแล้วพิมพ์ <code>ซ่อมห้องนี้</code> ได้เลยครับ`,
     });
   }
 

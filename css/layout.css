@@ -261,6 +261,8 @@ body.is-resizing-panel canvas {
   align-items: center;
   justify-content: space-between;
   gap: 6px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
 }
 
 .panel-head-actions {
@@ -270,14 +272,28 @@ body.is-resizing-panel canvas {
   flex-shrink: 0;
 }
 
-.panel-icon-btn {
-  padding: 4px 7px;
-  font-size: 10.5px;
-  white-space: nowrap;
+.panel-ghost-btn {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  border-radius: 7px;
+  width: 28px;
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  cursor: pointer;
+  transition: 0.14s ease;
+}
+
+.panel-ghost-btn:hover {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.08);
 }
 
 .panel-title {
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 700;
   color: var(--teal-light);
   white-space: nowrap;
@@ -285,39 +301,40 @@ body.is-resizing-panel canvas {
   text-overflow: ellipsis;
 }
 
-.preset-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+.quick-chips {
+  display: flex;
+  flex-wrap: wrap;
   gap: 5px;
+  padding-top: 4px;
 }
 
-.preset-btn {
-  border: 1px solid rgba(45, 212, 191, 0.28);
-  background: rgba(20, 184, 166, 0.08);
-  color: #ccfbf1;
-  font-size: 10px;
+.quick-chip {
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  background: rgba(15, 23, 42, 0.78);
+  color: #cbd5e1;
+  font-size: 10.5px;
   font-weight: 600;
-  padding: 6px 7px;
-  border-radius: 8px;
+  padding: 4px 9px;
+  border-radius: 999px;
   cursor: pointer;
-  text-align: left;
-  line-height: 1.28;
+  white-space: nowrap;
+  transition: 0.14s ease;
 }
 
-.preset-btn:hover {
-  background: rgba(20, 184, 166, 0.2);
+.quick-chip:hover {
+  border-color: var(--teal);
+  color: var(--text);
+  background: rgba(20, 184, 166, 0.16);
 }
 
-.preset-btn.is-preset-hazard {
-  border-color: rgba(248, 113, 113, 0.45);
-  background: rgba(127, 29, 29, 0.28);
-  color: #fecaca;
+.quick-chip.is-chip-safe {
+  border-color: rgba(52, 211, 153, 0.48);
+  background: rgba(6, 78, 59, 0.36);
+  color: #a7f3d0;
 }
 
-.preset-btn.is-preset-safe {
-  border-color: rgba(52, 211, 153, 0.45);
-  background: rgba(6, 78, 59, 0.34);
-  color: #d1fae5;
+.quick-chip.is-chip-safe:hover {
+  background: rgba(16, 185, 129, 0.28);
 }
 
 .trace-stream {
