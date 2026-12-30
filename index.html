@@ -7,8 +7,8 @@
   <link rel="icon" type="image/png" href="./assets/pygrassreal-logo.png" />
   <link rel="agent-manifest" href="./.well-known/agent-manifest.json" />
   <link rel="help" type="text/plain" href="./llms.txt" title="SafePath 3D LLMs.txt Guide" />
-  <link rel="stylesheet" href="./css/layout.css?v=2.5.1" />
-  <link rel="stylesheet" href="./css/viewport-hud.css?v=2.5.1" />
+  <link rel="stylesheet" href="./css/layout.css?v=2.5.2" />
+  <link rel="stylesheet" href="./css/viewport-hud.css?v=2.5.2" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -76,12 +76,11 @@
       <div id="threejs-viewport"></div>
 
       <div class="hud-top-left">
-        <div class="hud-row">
-          <div class="safety-score-badge is-hazard" id="hud-safety-score">🚨 ADA Score: --/100</div>
+        <div class="hud-capsule">
+          <div class="safety-score-badge is-hazard" id="hud-safety-score">🚨 ADA --/100</div>
+          <div class="hud-stats" id="hud-scene-stats" title="SPZ v2 3DGS payload">Loading...</div>
           <button type="button" class="sky-pill-btn" id="btn-sky-toggle" title="Cycle Sky Dome (Daylight / Sunset / Studio / Night)">☀️ Sky</button>
         </div>
-        <div class="hud-stats" id="hud-scene-stats">📦 Loading SafePath 3D...</div>
-        <div class="drop-hint">💡 Drag any <code>.py3s</code> card onto the room (or drag placed 3DGS objects · press <code>R</code> to rotate 45°).</div>
       </div>
 
       <div class="collision-telemetry" id="collision-telemetry"></div>
@@ -134,7 +133,10 @@
             <button type="button" class="cat-tab" data-cat-tab="bathroom_care">🚿 Bath Care (5)</button>
             <button type="button" class="cat-tab" data-cat-tab="assistive_3dprint">♿ 3D Print (5)</button>
           </div>
-          <button type="button" class="cat-tab" id="btn-toggle-dock">🎒 Hide Catalog ▼</button>
+          <div class="catalog-bar-right">
+            <span class="catalog-drag-tip">✋ ลากวาง 3DGS · <code>R</code> หมุน 45°</span>
+            <button type="button" class="cat-tab" id="btn-toggle-dock">🎒 Hide Catalog ▼</button>
+          </div>
         </div>
         <div class="catalog-grid" id="catalog-dock-grid"></div>
       </div>
@@ -291,22 +293,22 @@
     </div>
   </div>
 
-  <!-- App Modules (Modular Architecture v2.5.1) -->
-  <script src="./js/py3s/py3s-codec.js?v=2.5.1"></script>
-  <script src="./js/py3s/stress-load.js?v=2.5.1"></script>
-  <script src="./js/viewer/analytic-splat-shader.js?v=2.5.1"></script>
-  <script src="./js/py3s/spz-decoder.js?v=2.5.1"></script>
-  <script src="./js/audit/ada-auditor.js?v=2.5.1"></script>
-  <script src="./js/audit/report-exporter.js?v=2.5.1"></script>
-  <script src="./js/webmcp/py3s-webmcp-tools.js?v=2.5.1"></script>
-  <script src="./js/runtime/consent-gate.js?v=2.5.1"></script>
-  <script src="./js/runtime/byok-settings.js?v=2.5.1"></script>
-  <script src="./js/runtime/agent-runtime.js?v=2.5.1"></script>
-  <script src="./js/viewer/sky-room.js?v=2.5.1"></script>
-  <script src="./js/viewer/splat-stage.js?v=2.5.1"></script>
-  <script src="./js/viewer/drag-controller.js?v=2.5.1"></script>
-  <script src="./js/scene3d.js?v=2.5.1"></script>
-  <script src="./js/viewer/character.js?v=2.5.1"></script>
-  <script src="./js/app.js?v=2.5.1"></script>
+  <!-- App Modules (Modular Architecture v2.5.2) -->
+  <script src="./js/py3s/py3s-codec.js?v=2.5.2"></script>
+  <script src="./js/py3s/stress-load.js?v=2.5.2"></script>
+  <script src="./js/viewer/analytic-splat-shader.js?v=2.5.2"></script>
+  <script src="./js/py3s/spz-decoder.js?v=2.5.2"></script>
+  <script src="./js/audit/ada-auditor.js?v=2.5.2"></script>
+  <script src="./js/audit/report-exporter.js?v=2.5.2"></script>
+  <script src="./js/webmcp/py3s-webmcp-tools.js?v=2.5.2"></script>
+  <script src="./js/runtime/consent-gate.js?v=2.5.2"></script>
+  <script src="./js/runtime/byok-settings.js?v=2.5.2"></script>
+  <script src="./js/runtime/agent-runtime.js?v=2.5.2"></script>
+  <script src="./js/viewer/sky-room.js?v=2.5.2"></script>
+  <script src="./js/viewer/splat-stage.js?v=2.5.2"></script>
+  <script src="./js/viewer/drag-controller.js?v=2.5.2"></script>
+  <script src="./js/scene3d.js?v=2.5.2"></script>
+  <script src="./js/viewer/character.js?v=2.5.2"></script>
+  <script src="./js/app.js?v=2.5.2"></script>
 </body>
 </html>

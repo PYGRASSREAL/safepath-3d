@@ -244,12 +244,13 @@
       const sc = currentAudit?.safetyScore ?? 100;
       const bc = currentAudit?.barrierCount ?? 0;
       scoreBadge.textContent = sc >= 90
-        ? `✅ ADA Score: ${sc}/100 · SAFE`
-        : (sc >= 60 ? `⚠️ ADA Score: ${sc}/100 · ${bc} Issue(s)` : `🚨 ADA Score: ${sc}/100 · ${bc} Barrier(s)`);
+        ? `✅ ADA ${sc}/100 · SAFE`
+        : (sc >= 60 ? `⚠️ ADA ${sc}/100 · ${bc} Issue${bc === 1 ? '' : 's'}` : `🚨 ADA ${sc}/100 · ${bc} Barrier${bc === 1 ? '' : 's'}`);
       scoreBadge.className = `safety-score-badge ${sc >= 90 ? 'is-safe' : (sc >= 60 ? 'is-warn' : 'is-hazard')}`;
     }
     if (el) {
-      el.textContent = `📦 ${placedEntities.length} .py3s (SPZ v2) · ${totalKB.toFixed(1)} KB · ${totalSplats.toLocaleString()} Splats`;
+      el.textContent = `${placedEntities.length} .py3s · ${totalKB.toFixed(1)} KB`;
+      el.title = `SPZ v2 Analytic 3DGS · ${placedEntities.length} containers · ${totalKB.toFixed(1)} KB · ${totalSplats.toLocaleString()} splats`;
     }
   }
 
