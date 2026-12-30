@@ -1,0 +1,33 @@
+# SafePath 3D
+
+> Privacy-first Open Agentic Home Safety & ADA Wheelchair Barrier Auditor powered by 20 static `.py3s` v2.0 single-container 3DGS + 1:1 GLB collider + embedded `.3MF` assets.
+
+Live Demo: https://pygrassreal.github.io/safepath-3d/
+License: MIT
+
+## Discovery & Agent Specs
+- Agent Manifest (Well-Known): `/.well-known/agent-manifest.json`
+- Agent Manifest (Root): `/agent-manifest.json`
+- Multi-Agent Network (JSON): `/agents/safepath.network.json`
+- Multi-Agent Network (HOCON): `/agents/safepath.hocon`
+- 20-Item Asset Catalog: `/agents/catalog_20.json`
+- Coding Agent Architecture Guide: `/AGENTS.md`
+
+## Declarative Multi-Agent Network (`safepath_home_safety_auditor`)
+1. `care_coordinator_agent` (`front_man`): Coordinates Thai/English home safety audits, pauses at Visitor Consent Gate before mutating the 3D scene.
+2. `ada_barrier_auditor_agent`: Verifies 128-byte `PY3S` headers, CRC-32 checksums, live room clearances (`< 0.90m`), unbridged steps, and trip hazards.
+3. `assistive_print3d_agent`: Computes `>= 0.96m` ADA-safe layouts, snaps `16_modular_threshold_ramp` flush to raised thresholds, and exposes embedded `.3MF` print archives.
+
+## Registered WebMCP Tools (`navigator.modelContext.registerTool`, 7 tools)
+1. `website_list_py3s_catalog({ category, query })` — Search the 20 static `.py3s` containers.
+2. `website_inspect_py3s_binary({ slug })` — Unpack header, verify IEEE CRC-32 (`0x60..0x67`), return GLB collider bounds & `.3MF` size.
+3. `website_get_room_state({})` — Read live `(x, z, yaw)` positions, view mode, and current ADA Safety Score of objects manually placed/dragged by the user.
+4. `website_audit_ada_barriers({ placements, wheelchairWidthM })` — Detect `< 0.90m` narrow gaps, unbridged thresholds/stairs, and curled rug trip hazards (`0–100` score).
+5. `website_solve_safe_layout({ slugs, theme, presetMode })` — Compute `hazard_before`, `safe_after`, `bathroom_care`, `elderly_bedroom`, or `custom` ADA layouts.
+6. `website_spawn_py3s_scene({ placements, clearExisting })` — Hydrate verified `.py3s` 3DGS + 1:1 colliders after Visitor Consent Gate approval.
+7. `website_toggle_view_mode({ mode })` — Switch between `solid`, `xray`, and `print3d`.
+
+## `.py3s` v2.0 Binary Container (`model/vnd.pygrassreal.py3s`)
+- 128-byte header starting with ASCII magic `PY3S`, little-endian uint64 section table, and IEEE 802.3 CRC-32 at `0x60..0x67`.
+- Sections: (1) `SPZ v2` (`NGSP` gzip) analytic 3DGS cloud, (2) welded 1:1 watertight GLB physics collider, (3) UTF-8 JSON metadata with `analyticSurfaces` (`obbs`, `cyls`), (4) PNG thumbnail, (5) optional embedded `.3MF` (`0x50`, `FLAG_PRINT_3MF = 0x8`) on assistive 3D-printable gear (`13`, `16..20`).
+- Zero home layouts or photos leave the browser; optional BYOK keys remain strictly in `localStorage` (`safepath_byok_v1`).

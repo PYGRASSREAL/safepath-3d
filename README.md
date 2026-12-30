@@ -20,13 +20,16 @@ Declared in `agents/safepath.hocon` and `agents/safepath.network.json`:
 2. **`ada_barrier_auditor_agent`** — Verifies 128-byte `PY3S` headers & CRC-32 checksums, detects `< 0.90m` corridor gaps, unbridged door thresholds/stairs, and loose-rug trip hazards.
 3. **`assistive_print3d_agent`** — Computes `>= 0.96m` ADA-safe layouts, pairs modular ramps with thresholds, and exposes Print 3D embedded `.3MF` export.
 
-### 6 Registered WebMCP Tools
+### 7 Registered WebMCP Tools (Full JSON Schema `inputSchema`)
 - `website_list_py3s_catalog`
 - `website_inspect_py3s_binary`
+- `website_get_room_state` *(reads live manually dragged room positions & ADA score)*
 - `website_audit_ada_barriers`
 - `website_solve_safe_layout`
 - `website_spawn_py3s_scene` *(Consent Gate required)*
 - `website_toggle_view_mode` (`solid` | `xray` | `print3d`)
+
+Agent discovery files: `/.well-known/agent-manifest.json`, `/llms.txt`, and `/AGENTS.md`.
 
 ## Quick 3-Step Demo (Before → After)
 1. **Before (Hazard Room):** Starts on **Preset 1 (`35/100`, 3 red barriers)**. Switch to **Drive Wheelchair** (`WASD` / `Shift` / `Space`), drive straight forward, and feel the `0.62m` sofa–table gap, loose rug trip hazard, and unbridged door threshold block the `0.76m` wheelchair.

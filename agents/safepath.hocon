@@ -34,6 +34,7 @@ networks {
         tools = [
           "website_list_py3s_catalog",
           "website_inspect_py3s_binary",
+          "website_get_room_state",
           "website_audit_ada_barriers"
         ]
       },
@@ -43,6 +44,7 @@ networks {
         title = "Assistive Layout & 3D-Print Engineer"
         instructions = "Compute ADA-compliant (>=0.96m clearance) room layouts, attach modular threshold ramps and safety grab bars, and prepare watertight .py3s containers with embedded .3MF ready for FDM 3D printing."
         tools = [
+          "website_get_room_state",
           "website_solve_safe_layout",
           "website_toggle_view_mode"
         ]

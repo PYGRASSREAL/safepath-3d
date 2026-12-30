@@ -50,7 +50,7 @@
       },
       "instructions": "Query the 20-item home safety .py3s catalog, verify IEEE CRC-32 integrity, extract exact 1:1 GLB collider subBoxes, and report ADA barriers with severity and clearance measurements in meters.",
       "downstreamAgents": [],
-      "tools": ["website_list_py3s_catalog", "website_inspect_py3s_binary", "website_audit_ada_barriers"]
+      "tools": ["website_list_py3s_catalog", "website_inspect_py3s_binary", "website_get_room_state", "website_audit_ada_barriers"]
     },
     {
       "name": "assistive_print3d_agent",
@@ -72,7 +72,7 @@
       },
       "instructions": "Use verified .py3s dimensions to place rooms with >=0.96m ADA clearance, bridge threshold/step barriers with 16_modular_threshold_ramp, and expose watertight printable gear in Print 3D mode.",
       "downstreamAgents": [],
-      "tools": ["website_solve_safe_layout", "website_toggle_view_mode"]
+      "tools": ["website_get_room_state", "website_solve_safe_layout", "website_toggle_view_mode"]
     }
   ],
   "webmcpTools": [
@@ -98,6 +98,15 @@
         "properties": {
           "slug": { "type": "string" }
         }
+      }
+    },
+    {
+      "name": "website_get_room_state",
+      "description": "Read the live 3D room state currently placed on screen (exact x, z, yaw coordinates of user-dragged .py3s objects, view mode, and current ADA Safety Score).",
+      "requiresConsent": false,
+      "parameters": {
+        "type": "object",
+        "properties": {}
       }
     },
     {

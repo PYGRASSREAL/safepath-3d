@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /**
  * Conformance validator for SafePath 3D (Open Agentic Web Challenge).
- * Verifies .nojekyll, root + .well-known agent-manifest.json, safepath.network.json,
- * links.json, catalog_20.json, and every .py3s v2.0 binary header & CRC-32 checksum.
+ * Verifies .nojekyll, root + .well-known agent-manifest.json, safepath.network.json (3 agents, 7 WebMCP tools),
+ * llms.txt, AGENTS.md, local CSS/JS tags in index.html, links.json, catalog_20.json, and all 20 .py3s CRC-32 checksums.
  */
 
 import fs from 'node:fs';
@@ -39,6 +39,18 @@ function assert(cond, msg) {
 }
 
 assert(fs.existsSync(path.join(rootDir, '.nojekyll')), 'Missing .nojekyll for GitHub Pages dotfiles');
+for (const doc of ['llms.txt', 'AGENTS.md']) {
+  const p = path.join(rootDir, doc);
+  assert(fs.existsSync(p) && fs.readFileSync(p, 'utf8').trim().length > 80, `Missing or empty ${doc}`);
+}
+
+const indexHtml = fs.readFileSync(path.join(rootDir, 'index.html'), 'utf8');
+const localRefs = [...indexHtml.matchAll(/(?:href|src)="(\.\/(?:css|js)\/[^"?]+)(?:\?[^"]*)?"/g)].map((m) => m[1]);
+assert(localRefs.length >= 16, `Expected >=16 local CSS/JS refs in index.html, got ${localRefs.length}`);
+for (const ref of localRefs) {
+  const target = path.join(rootDir, ref.replace(/^\.\//, ''));
+  assert(fs.existsSync(target), `index.html references missing file: ${ref}`);
+}
 
 const rootManifestPath = path.join(rootDir, 'agent-manifest.json');
 const wellKnownManifestPath = path.join(rootDir, '.well-known', 'agent-manifest.json');
@@ -68,7 +80,8 @@ assert(networkJson.agents.some((a) => a.name === networkJson.front_man), 'front_
 for (const ag of networkJson.agents) {
   assert(ag.function && ag.function.parameters, `Agent ${ag.name} missing function.parameters schema`);
 }
-assert(Array.isArray(networkJson.webmcpTools) && networkJson.webmcpTools.length === 6, 'Expected 6 webmcpTools in network JSON');
+assert(Array.isArray(networkJson.webmcpTools) && networkJson.webmcpTools.length === 7, 'Expected 7 webmcpTools in network JSON');
+assert(networkJson.webmcpTools.some((t) => t.name === 'website_get_room_state'), 'Missing website_get_room_state in network JSON');
 
 const linksJson = JSON.parse(fs.readFileSync(path.join(rootDir, 'agents', 'links.json'), 'utf8'));
 assert(linksJson.network === networkJson.networkName, 'links.json network name mismatch');
@@ -103,4 +116,4 @@ for (const asset of catalog.assets) {
   assert(storedCrc === actualCrc, `CRC-32 mismatch on ${asset.slug}`);
 }
 
-console.log('[PASS] SafePath 3D Open Agentic Web manifests, network JSON (3 agents, 6 WebMCP tools), PNG thumbnails, 20 SPZ v2 .py3s containers, embedded .3mf (0x50), and CRC-32 verified!');
+console.log('[PASS] SafePath 3D v2.5.0: llms.txt, AGENTS.md, all index.html assets, 3 agents, 7 WebMCP tools, 20 SPZ v2 .py3s, embedded .3mf (0x50), and CRC-32 verified!');
