@@ -187,6 +187,15 @@
     fillLight.intensity = p.fillInt;
     const btn = document.getElementById('btn-sky-toggle');
     if (btn) btn.textContent = p.label;
+    if (global.Py3sSpz && typeof global.Py3sSpz.syncAnalyticSplatLighting === 'function' && activeSplatViewer) {
+      const tintMap = {
+        daylight: [1.0, 0.99, 0.96],
+        sunset: [1.05, 0.88, 0.78],
+        studio: [1.02, 1.02, 1.03],
+        night: [0.76, 0.82, 0.94],
+      };
+      global.Py3sSpz.syncAnalyticSplatLighting(activeSplatViewer, p.sunDir, tintMap[k] || tintMap.daylight);
+    }
   }
 
   function cycleSkyPreset() {
@@ -575,7 +584,25 @@
       nextViewer.splatMesh.renderOrder = 20;
       nextViewer.splatMesh.devicePixelRatio = dpr;
       if (nextViewer.splatMesh.material) {
-        global.Py3sSpz.applyCrispSplatShader(nextViewer.splatMesh.material, { solidSurface: true, alphaDiscard: 0.15, depthWrite: false });
+        const hasAnalytic = valid.some((e) => Boolean(e.analyticSurfaces));
+        global.Py3sSpz.applyCrispSplatShader(nextViewer.splatMesh.material, {
+          solidSurface: true,
+          alphaDiscard: 0.15,
+          depthWrite: hasAnalytic,
+        });
+        if (hasAnalytic && typeof global.Py3sSpz.installAnalyticSplatSurfaces === 'function') {
+          const p = SKY_PRESETS[currentSkyKey] || SKY_PRESETS.daylight;
+          const tintMap = {
+            daylight: [1.0, 0.99, 0.96],
+            sunset: [1.05, 0.88, 0.78],
+            studio: [1.02, 1.02, 1.03],
+            night: [0.76, 0.82, 0.94],
+          };
+          global.Py3sSpz.installAnalyticSplatSurfaces(THREE, nextViewer, valid, {
+            sunDir: p.sunDir,
+            lightTint: tintMap[currentSkyKey] || tintMap.daylight,
+          });
+        }
       }
     }
     if (typeof nextViewer.viewer.updateSplatMesh === 'function') nextViewer.viewer.updateSplatMesh();
@@ -656,7 +683,8 @@
       });
     }
     if (entity.edgeOverlayGroup) {
-      entity.edgeOverlayGroup.visible = true;
+      const showEdges = isXray || isPrint3d || entity.highlightTimer > 0 || entity === selectedEntity;
+      entity.edgeOverlayGroup.visible = showEdges;
       entity.edgeOverlayGroup.traverse((c) => {
         if (c.isLineSegments && c.material) {
           if (entity.highlightTimer > 0) {
@@ -759,13 +787,15 @@
     group.position.set(placement.x || 0, placement.y || 0, placement.z || 0);
     group.rotation.y = placement.yaw || 0;
 
-    // 1) Decode Section 1 (SPZ v2 gzip or splat32) into SplatBuffer + structural profile
+    // 1) Decode Section 1 (SPZ v2 gzip or splat32) into SplatBuffer + structural profile + analytic surfaces
     let splatBuffer = null;
     let structProfile = null;
+    let analyticSurfaces = null;
     if (global.Py3sSpz && unpacked.spzData && unpacked.spzData.byteLength > 0) {
       const decoded = await global.Py3sSpz.decodeContainerToG3dBuffer(G3D, unpacked);
       splatBuffer = decoded.splatBuffer;
       structProfile = decoded.structProfile;
+      analyticSurfaces = decoded.analyticSurfaces || null;
       info.splatEncoding = decoded.encoding;
     }
 
@@ -874,6 +904,7 @@
       brimMesh,
       splatBuffer,
       structProfile,
+      analyticSurfaces,
       worldBoxes,
       highlightTimer: 0,
     };
