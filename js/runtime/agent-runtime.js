@@ -327,7 +327,7 @@
       status: 'done',
       detail:
         `Hydrated ${spawnRes.count} .py3s objects (${audit.safetyScore}/100 ${audit.status}). ` +
-        `Switch to <strong>👩‍🦽 Drive Wheelchair</strong> to test 1:1 barrier collision or <strong>🖨️ Print 3D</strong> to export <code>.STL</code>!`,
+        `Switch to <strong>👩‍🦽 Drive Wheelchair</strong> to test 1:1 barrier collision or <strong>🖨️ Print 3D</strong> to export embedded <code>.3MF</code>!`,
     });
 
     return { ok: true, layout, spawnRes };

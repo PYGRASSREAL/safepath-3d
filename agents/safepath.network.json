@@ -58,7 +58,7 @@
       "title": "Assistive Layout & 3D-Print Engineer",
       "icon": "🖨️",
       "function": {
-        "description": "Compute safe wheelchair-accessible layouts (>=0.96m corridors) or realistic hazard-before audit rooms, pair raised thresholds with 3D-printable ramps, and switch to Print 3D slicer view (.STL export).",
+        "description": "Compute safe wheelchair-accessible layouts (>=0.96m corridors) or realistic hazard-before audit rooms, pair raised thresholds with 3D-printable ramps, and switch to Print 3D slicer view (embedded .3MF export).",
         "parameters": {
           "type": "object",
           "properties": {

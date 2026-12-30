@@ -13,6 +13,7 @@
   --danger: #ef4444;
   --text: #f8fafc;
   --muted: #94a3b8;
+  --agent-panel-w: 360px;
 }
 
 * {
@@ -503,13 +504,100 @@ html, body {
   color: var(--muted);
 }
 
-/* Right Agent Studio Panel (balanced 316px) */
-.agent-panel {
-  width: 316px;
-  flex: 0 0 316px;
+/* Panel Resizer Splitter & Collapse State */
+.panel-resizer {
+  position: relative;
+  flex: 0 0 8px;
+  width: 8px;
   height: 100%;
+  cursor: col-resize;
   background: rgba(9, 15, 26, 0.96);
   border-left: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: none;
+  user-select: none;
+  transition: background 0.14s ease, border-color 0.14s ease;
+  z-index: 30;
+}
+
+.panel-resizer:hover,
+.panel-resizer.is-dragging {
+  background: rgba(20, 184, 166, 0.22);
+  border-left-color: var(--teal);
+}
+
+.panel-resizer-grip {
+  width: 2px;
+  height: 44px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.45);
+  transition: background 0.14s ease, height 0.14s ease;
+}
+
+.panel-resizer:hover .panel-resizer-grip,
+.panel-resizer.is-dragging .panel-resizer-grip {
+  background: var(--teal-light);
+  height: 64px;
+}
+
+body.is-resizing-panel {
+  cursor: col-resize !important;
+  user-select: none !important;
+}
+
+body.is-resizing-panel iframe,
+body.is-resizing-panel canvas {
+  pointer-events: none;
+}
+
+.chat-reopen-btn {
+  display: none;
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 26;
+  border: 1px solid var(--border);
+  background: rgba(9, 15, 26, 0.88);
+  color: var(--teal-light);
+  border-radius: 9px;
+  padding: 5px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+.chat-reopen-btn:hover {
+  border-color: var(--teal-light);
+  background: rgba(15, 23, 42, 0.96);
+}
+
+.workspace.is-chat-collapsed .agent-panel,
+.workspace.is-chat-collapsed .panel-resizer {
+  display: none;
+}
+
+.workspace.is-chat-collapsed .chat-reopen-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.workspace.is-chat-collapsed .inspector-pill {
+  top: 48px;
+}
+
+/* Right Agent Studio Panel (resizable 280px - 640px, default 360px) */
+.agent-panel {
+  width: var(--agent-panel-w, 360px);
+  flex: 0 0 var(--agent-panel-w, 360px);
+  min-width: 280px;
+  max-width: min(640px, 62vw);
+  height: 100%;
+  background: rgba(9, 15, 26, 0.96);
   display: flex;
   flex-direction: column;
   padding: 10px;
@@ -523,10 +611,26 @@ html, body {
   gap: 6px;
 }
 
+.panel-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.panel-icon-btn {
+  padding: 4px 7px;
+  font-size: 10.5px;
+  white-space: nowrap;
+}
+
 .panel-title {
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 700;
   color: var(--teal-light);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .preset-grid {
@@ -807,7 +911,7 @@ pre.json-box {
 
 @media (max-width: 980px) {
   .agent-panel {
-    width: 280px;
-    flex: 0 0 280px;
+    width: clamp(280px, var(--agent-panel-w, 300px), 52vw);
+    flex: 0 0 clamp(280px, var(--agent-panel-w, 300px), 52vw);
   }
 }

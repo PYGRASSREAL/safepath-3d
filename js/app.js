@@ -152,9 +152,107 @@
     }
   }
 
+  function setupAgentPanelResizer() {
+    const workspace = document.querySelector('.workspace');
+    const resizer = document.getElementById('agent-panel-resizer');
+    const expandBtn = document.getElementById('btn-expand-chat');
+    const collapseBtn = document.getElementById('btn-collapse-chat');
+    const reopenBtn = document.getElementById('btn-reopen-chat');
+    if (!workspace || !resizer) return;
+
+    const STORAGE_KEY = 'safepath_chat_width_v1';
+    const DEFAULT_W = 360;
+    const WIDE_W = 520;
+    const MIN_W = 280;
+    const getMaxW = () => Math.max(MIN_W, Math.min(640, Math.floor((window.innerWidth || 1280) * 0.62)));
+    const clampW = (px) => Math.max(MIN_W, Math.min(getMaxW(), Math.round(px)));
+
+    let currentW = DEFAULT_W;
+    try {
+      const saved = Number(localStorage.getItem(STORAGE_KEY));
+      if (Number.isFinite(saved) && saved >= MIN_W) currentW = clampW(saved);
+    } catch (_) {}
+
+    const syncExpandLabel = () => {
+      if (!expandBtn) return;
+      const isWide = currentW >= 460;
+      expandBtn.textContent = isWide ? '⤡ Compact' : '⤢ Wide';
+    };
+
+    const applyWidth = (px, persist = true) => {
+      currentW = clampW(px);
+      document.documentElement.style.setProperty('--agent-panel-w', `${currentW}px`);
+      syncExpandLabel();
+      if (persist) {
+        try { localStorage.setItem(STORAGE_KEY, String(currentW)); } catch (_) {}
+      }
+      global.SafePathScene3D?.resizeViewport?.();
+    };
+
+    const setCollapsed = (collapsed) => {
+      workspace.classList.toggle('is-chat-collapsed', collapsed);
+      global.SafePathScene3D?.resizeViewport?.();
+    };
+
+    applyWidth(currentW, false);
+
+    let dragging = false;
+    let startX = 0;
+    let startW = currentW;
+
+    resizer.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0) return;
+      dragging = true;
+      startX = e.clientX;
+      startW = currentW;
+      resizer.classList.add('is-dragging');
+      document.body.classList.add('is-resizing-panel');
+      if (typeof resizer.setPointerCapture === 'function') {
+        resizer.setPointerCapture(e.pointerId);
+      }
+      e.preventDefault();
+    });
+
+    resizer.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      applyWidth(startW + (startX - e.clientX), false);
+    });
+
+    const endDrag = (e) => {
+      if (!dragging) return;
+      dragging = false;
+      resizer.classList.remove('is-dragging');
+      document.body.classList.remove('is-resizing-panel');
+      if (e && typeof resizer.releasePointerCapture === 'function') {
+        try { resizer.releasePointerCapture(e.pointerId); } catch (_) {}
+      }
+      applyWidth(currentW, true);
+    };
+    resizer.addEventListener('pointerup', endDrag);
+    resizer.addEventListener('pointercancel', endDrag);
+    resizer.addEventListener('dblclick', () => {
+      setCollapsed(false);
+      applyWidth(DEFAULT_W, true);
+    });
+
+    if (expandBtn) {
+      expandBtn.addEventListener('click', () => {
+        setCollapsed(false);
+        applyWidth(currentW >= 460 ? DEFAULT_W : WIDE_W, true);
+      });
+    }
+    if (collapseBtn) collapseBtn.addEventListener('click', () => setCollapsed(true));
+    if (reopenBtn) reopenBtn.addEventListener('click', () => setCollapsed(false));
+
+    window.addEventListener('resize', () => {
+      if (currentW > getMaxW()) applyWidth(currentW, false);
+    });
+  }
+
   async function bootstrap() {
     global.ByokSettings.initUI();
     setupModals();
+    setupAgentPanelResizer();
 
     await global.AgentRuntime.init();
     const catalog = await global.Py3sWebMCP.loadCatalog();
@@ -255,7 +353,7 @@
         `Loaded <code>safepath.network.json</code> &amp; SplatPipe <strong>SPZ v2</strong> 3DGS engine. ` +
         `Audited starter room privately in-browser: <strong>ADA Score ${a.safetyScore}/100 (${a.barrierCount} Barriers)</strong>.<br>` +
         `• Click <strong>👩‍🦽 Drive Wheelchair</strong> to hit the red barriers with 1:1 <code>.py3s</code> colliders.<br>` +
-        `• Click <strong>♿ 2. แก้เป็นบ้านปลอดภัย</strong> to add the 3D-printable ramp (<code>.3MF</code> + <code>.STL</code>) and reach <strong>100/100</strong>!`,
+        `• Click <strong>♿ 2. แก้เป็นบ้านปลอดภัย</strong> to add the 3D-printable ramp (embedded <code>.3MF</code>) and reach <strong>100/100</strong>!`,
     });
   }
 

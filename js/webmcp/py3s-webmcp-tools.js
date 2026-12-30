@@ -139,7 +139,7 @@
             radius: 0.78,
             label: `${p.nameTh || p.name} (No Ramp)`,
             detail: `Unbridged ${p.slug === '01_raised_door_threshold' ? '9cm door threshold' : '2-step stairs'} blocks 0.76m wheelchair casters.`,
-            recommendation: 'Add 16_modular_threshold_ramp (.STL 3D print) flush against barrier.',
+            recommendation: 'Add 16_modular_threshold_ramp (embedded .3MF 3D print) flush against barrier.',
           });
         }
       }
@@ -451,7 +451,7 @@
         `<td>${dims.map((d) => Number(d).toFixed(2)).join(' × ')} m</td>` +
         `<td>${((e.info?.totalBytes || 0) / 1024).toFixed(1)} KB</td>` +
         `<td><code>${escapeHtml(e.info?.crc32Hex)}</code></td>` +
-        `<td>${e.info?.hasPrint3mf ? `📦 .3MF (${(e.info.print3mfBytes / 1024).toFixed(1)} KB) · ~${grams}g PLA` : (e.info?.printableGear ? `🖨️ ~${grams}g PLA (.STL ready)` : (e.info?.walkableTop ? 'Walkable surface' : 'Solid 1:1 collider'))}</td>` +
+        `<td>${e.info?.hasPrint3mf ? `📦 .3MF (${(e.info.print3mfBytes / 1024).toFixed(1)} KB) · ~${grams}g PLA` : (e.info?.printableGear ? `🖨️ ~${grams}g PLA (.3MF ready)` : (e.info?.walkableTop ? 'Walkable surface' : 'Solid 1:1 collider'))}</td>` +
         `</tr>`;
     }).join('');
 

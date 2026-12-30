@@ -11,7 +11,7 @@ llm_config {
 networks {
   safepath_home_safety_auditor {
     front_man = "care_coordinator_agent"
-    description = "Privacy-first multi-agent home accessibility auditor inspecting 20 static .py3s binary containers via WebMCP, flagging ADA wheelchair barriers (<0.90m gaps, unbridged steps, trip hazards), and prescribing 3D-printable assistive fixes (.STL)."
+    description = "Privacy-first multi-agent home accessibility auditor inspecting 20 static .py3s binary containers via WebMCP, flagging ADA wheelchair barriers (<0.90m gaps, unbridged steps, trip hazards), and prescribing 3D-printable assistive fixes (embedded .3MF)."
 
     agents = [
       {
@@ -41,7 +41,7 @@ networks {
         name = "assistive_print3d_agent"
         role = "assistive_engineer"
         title = "Assistive Layout & 3D-Print Engineer"
-        instructions = "Compute ADA-compliant (>=0.96m clearance) room layouts, attach modular threshold ramps and safety grab bars, and prepare watertight .py3s / .STL files ready for FDM 3D printing."
+        instructions = "Compute ADA-compliant (>=0.96m clearance) room layouts, attach modular threshold ramps and safety grab bars, and prepare watertight .py3s containers with embedded .3MF ready for FDM 3D printing."
         tools = [
           "website_solve_safe_layout",
           "website_toggle_view_mode"

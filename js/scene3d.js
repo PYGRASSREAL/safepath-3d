@@ -4,7 +4,7 @@
  *   - Procedural Atmospheric Sky Dome (daylight / sunset / studio / night)
  *   - True Anisotropic 3DGS via GaussianSplats3D DropInViewer + SPZ v2 (NGSP gzip)
  *   - Crisp CAD splat shader (depthWrite=true, alphaDiscard=0.45)
- *   - 3 Layer Modes: Solid (Pure 3DGS) / Collider X-Ray (#00f0ff depth-occluded GLB edges) / Print 3D (.STL + .3MF)
+ *   - 3 Layer Modes: Solid (Pure 3DGS) / Collider X-Ray (#00f0ff depth-occluded GLB edges) / Print 3D (Embedded .3MF)
  *   - 120 kg ADA Wheelchair Von Mises Load Check in Inspector Pill
  *   - 12m x 10m warm oak room, red pulsing ADA barrier markers, 360° Orbit Rotate + Zoom, Drag & Drop .py3s
  */
@@ -425,57 +425,6 @@
     return { estGrams, estMinutes };
   }
 
-  function exportEntityToStl(entity) {
-    if (!entity || !entity.solidMesh) return;
-    const slug = entity.info?.slug || 'safepath_model';
-    const lines = [`solid ${slug}`];
-    const vA = new THREE.Vector3();
-    const vB = new THREE.Vector3();
-    const vC = new THREE.Vector3();
-    const cb = new THREE.Vector3();
-    const ab = new THREE.Vector3();
-    entity.solidMesh.updateMatrixWorld(true);
-    entity.solidMesh.traverse((child) => {
-      if (!child.isMesh || !child.geometry) return;
-      const geo = child.geometry;
-      const pos = geo.attributes.position;
-      if (!pos) return;
-      const idx = geo.index;
-      const triCount = idx ? Math.floor(idx.count / 3) : Math.floor(pos.count / 3);
-      for (let t = 0; t < triCount; t++) {
-        const i0 = idx ? idx.getX(t * 3) : t * 3;
-        const i1 = idx ? idx.getX(t * 3 + 1) : t * 3 + 1;
-        const i2 = idx ? idx.getX(t * 3 + 2) : t * 3 + 2;
-        vA.fromBufferAttribute(pos, i0).multiplyScalar(100);
-        vB.fromBufferAttribute(pos, i1).multiplyScalar(100);
-        vC.fromBufferAttribute(pos, i2).multiplyScalar(100);
-        const aZ = [vA.x, -vA.z, vA.y];
-        const bZ = [vB.x, -vB.z, vB.y];
-        const cZ = [vC.x, -vC.z, vC.y];
-        cb.set(cZ[0] - bZ[0], cZ[1] - bZ[1], cZ[2] - bZ[2]);
-        ab.set(aZ[0] - bZ[0], aZ[1] - bZ[1], aZ[2] - bZ[2]);
-        cb.cross(ab).normalize();
-        lines.push(
-          `  facet normal ${cb.x.toFixed(5)} ${cb.y.toFixed(5)} ${cb.z.toFixed(5)}`,
-          '    outer loop',
-          `      vertex ${aZ[0].toFixed(4)} ${aZ[1].toFixed(4)} ${aZ[2].toFixed(4)}`,
-          `      vertex ${bZ[0].toFixed(4)} ${bZ[1].toFixed(4)} ${bZ[2].toFixed(4)}`,
-          `      vertex ${cZ[0].toFixed(4)} ${cZ[1].toFixed(4)} ${cZ[2].toFixed(4)}`,
-          '    endloop',
-          '  endfacet'
-        );
-      }
-    });
-    lines.push(`endsolid ${slug}`);
-    const blob = new Blob([lines.join('\n')], { type: 'model/stl' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `${slug}_print3d.stl`;
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-  }
-
   function exportEntity3mf(entity) {
     const bytes = entity?.info?.unpacked?.print3mfData;
     if (!bytes || !bytes.byteLength) return;
@@ -721,12 +670,14 @@
     let totalGrams = 0;
     let mfCount = 0;
     for (const e of placedEntities) {
-      totalGrams += estimatePrintMetrics(e.info).estGrams;
+      if (e.info.hasPrint3mf || e.info.printableGear) {
+        totalGrams += estimatePrintMetrics(e.info).estGrams;
+      }
       if (e.info.hasPrint3mf) mfCount++;
     }
     el.innerHTML =
       `🖨️ <strong>PRINT 3D SLICER PREVIEW (.py3s Watertight Manifold):</strong> ` +
-      `0.20mm Layer Height · ${mfCount} Embedded <code>.3MF</code> · Est. <b>${totalGrams}g PLA</b> (Click any object to Export <code>.3MF</code> / <code>.STL</code>)`;
+      `0.20mm Layer Height · ${mfCount} Embedded <code>.3MF</code> · Est. <b>${totalGrams}g PLA</b> (Click any assistive gear item to Export <code>.3MF</code>)`;
     el.className = 'collision-telemetry is-visible is-print3d';
     setTimeout(() => {
       if (physicsMode === 'print3d') el.className = 'collision-telemetry';
@@ -1005,11 +956,14 @@
       ? `<br>🛡️ <b>120 kg Load Test:</b> ${loadInfo.peakMPa} MPa · SF <b>${loadInfo.safetyFactor}×</b> ${loadInfo.passAda ? '✅' : '⚠️'}`
       : '';
     document.getElementById('insp-title').textContent = `${info.icon || '📦'} ${info.nameTh || info.name}`;
+    const printMetaTag = (info.hasPrint3mf || info.printableGear)
+      ? ` · 🖨️ <b>~${estGrams}g PLA · ${estMinutes}m</b>`
+      : ' · 🛡️ <b>1:1 GLB Collider</b>';
     document.getElementById('insp-meta').innerHTML =
       `<code>${info.slug}.py3s</code> · <b>${info.splatEncoding || 'spz-v2'}</b> · ` +
       `SPZ: <b>${(info.spzBytes / 1024).toFixed(1)} KB</b> · GLB: <b>${(info.colliderGlbBytes / 1024).toFixed(1)} KB</b>${mfTag}<br>` +
-      `Dims: <b>${info.dimensions.map((d) => Number(d).toFixed(2)).join('×')}m</b> · ` +
-      `🖨️ <b>~${estGrams}g PLA · ${estMinutes}m</b> · CRC-32: <b>${info.crc32Hex} ✅</b>` +
+      `Dims: <b>${info.dimensions.map((d) => Number(d).toFixed(2)).join('×')}m</b>` +
+      `${printMetaTag} · CRC-32: <b>${info.crc32Hex} ✅</b>` +
       loadTag;
 
     const dlBtn = document.getElementById('btn-insp-download');
@@ -1024,8 +978,6 @@
       mfBtn.style.display = info.hasPrint3mf ? 'inline-block' : 'none';
       mfBtn.onclick = () => exportEntity3mf(entity);
     }
-    const stlBtn = document.getElementById('btn-insp-stl');
-    if (stlBtn) stlBtn.onclick = () => exportEntityToStl(entity);
     panel.classList.add('is-open');
   }
 
@@ -1122,13 +1074,21 @@
     applyEntityVisualMode(entity);
   }
 
-  window.addEventListener('resize', () => {
+  function syncViewportSize() {
     const w = Math.max(1, container.clientWidth);
     const h = Math.max(1, container.clientHeight);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
     renderer.setSize(w, h);
-  });
+    if (activeSplatViewer && activeSplatViewer.splatMesh) {
+      activeSplatViewer.splatMesh.devicePixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
+    }
+  }
+  window.addEventListener('resize', syncViewportSize);
+  if (typeof global.ResizeObserver === 'function' && container) {
+    const vpResizeObserver = new global.ResizeObserver(() => syncViewportSize());
+    vpResizeObserver.observe(container);
+  }
 
   let prevTime = performance.now();
   function animate(now) {
@@ -1181,6 +1141,7 @@
     applySkyPreset,
     cycleSkyPreset,
     exportAuditReport,
+    resizeViewport: syncViewportSize,
     runLiveAudit,
     getCurrentAudit: () => currentAudit,
     getPhysicsMode: () => physicsMode,

@@ -7,7 +7,7 @@
       "name": "safepath_home_safety_auditor",
       "front_man": "care_coordinator_agent",
       "hocon": "../agents/safepath.network.json",
-      "description": "Privacy-first Open Agentic Home Safety & ADA Wheelchair Barrier Auditor powered by .py3s 1:1 solid colliders, in-browser barrier checks, and 3D-printable assistive ramps (.STL).",
+      "description": "Privacy-first Open Agentic Home Safety & ADA Wheelchair Barrier Auditor powered by .py3s 1:1 solid colliders, in-browser barrier checks, and 3D-printable assistive ramps (embedded .3MF).",
       "tags": [
         "accessibility",
         "elderly-care",

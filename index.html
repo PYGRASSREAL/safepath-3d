@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SafePath 3D | Open Agentic Home Safety &amp; ADA Wheelchair Barrier Auditor</title>
   <link rel="icon" type="image/png" href="./assets/pygrassreal-logo.png" />
-  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./css/style.css?v=2.4.2" />
 
   <!-- Three.js r128 + OrbitControls + GLTFLoader + GaussianSplats3D (SplatPipe) -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" crossorigin="anonymous"></script>
@@ -82,8 +82,7 @@
         <div class="insp-meta" id="insp-meta"></div>
         <div class="insp-actions">
           <button type="button" class="btn-primary" id="btn-insp-download">⬇ .py3s</button>
-          <button type="button" class="btn-secondary btn-3mf" id="btn-insp-3mf" style="display:none;">⬇ .3MF</button>
-          <button type="button" class="btn-secondary" id="btn-insp-stl">🖨️ .STL</button>
+          <button type="button" class="btn-secondary btn-3mf" id="btn-insp-3mf" style="display:none;">🖨️ .3MF</button>
         </div>
       </div>
 
@@ -108,6 +107,8 @@
         </div>
       </div>
 
+      <button type="button" class="chat-reopen-btn" id="btn-reopen-chat" title="Show Multi-Agent Audit Panel">🤖 Agents ⇤</button>
+
       <!-- Bottom 20-Item Catalog Dock -->
       <div class="catalog-dock" id="catalog-dock">
         <div class="catalog-bar">
@@ -124,11 +125,19 @@
       </div>
     </section>
 
+    <div class="panel-resizer" id="agent-panel-resizer" role="separator" aria-orientation="vertical" title="ลากเพื่อปรับความกว้างช่องแชท (ดับเบิลคลิกเพื่อรีเซ็ต 360px)">
+      <span class="panel-resizer-grip"></span>
+    </div>
+
     <!-- Right Panel: Multi-Agent Runtime & Execution Trace -->
-    <aside class="agent-panel">
+    <aside class="agent-panel" id="agent-panel">
       <div class="panel-head">
         <div class="panel-title">🤖 SafePath Multi-Agent Audit</div>
-        <button type="button" class="btn-secondary" id="btn-clear-scene" style="padding:4px 9px;font-size:11px;">🧹 Clear</button>
+        <div class="panel-head-actions">
+          <button type="button" class="btn-secondary panel-icon-btn" id="btn-expand-chat" title="ขยาย/ย่อช่องแชท (360px ↔ 520px)">⤢ Wide</button>
+          <button type="button" class="btn-secondary panel-icon-btn" id="btn-clear-scene" title="ล้างฉาก">🧹 Clear</button>
+          <button type="button" class="btn-secondary panel-icon-btn" id="btn-collapse-chat" title="พับซ่อนช่องแชทเพื่อดูห้อง 3D เต็มจอ">⇥</button>
+        </div>
       </div>
 
       <div class="preset-grid">
@@ -244,7 +253,7 @@
         <div class="graph-node">
           <h4>🖨️ assistive_print3d_agent</h4>
           <div><strong>Tools:</strong> <code>website_solve_safe_layout</code>, <code>website_toggle_view_mode</code></div>
-          <p>Plans ≥0.96m ADA layouts, pairs ramps with thresholds, and exports 3D-printable <code>.STL</code> gear.</p>
+          <p>Plans ≥0.96m ADA layouts, pairs ramps with thresholds, and exports 3D-printable embedded <code>.3MF</code> gear.</p>
         </div>
       </div>
       <p style="font-size:12px;color:var(--muted);margin-bottom:0;">
@@ -264,20 +273,20 @@
         Millions of elderly residents and wheelchair users face preventable home injuries from <strong>narrow doorways, unbridged door thresholds, and curled rugs</strong>. Yet traditional 3D scans (<code>.ply</code>) are massive (50–200 MB) and act like <strong>ghosts</strong> with no solid collision data—and families hesitate to upload private bedroom photos to cloud servers.
       </p>
       <p style="font-size:13px;line-height:1.6;color:#e2e8f0;">
-        <strong>SafePath 3D</strong> runs 100% locally in your browser using <strong>20 static <code>.py3s</code> containers</strong> (<code>model/vnd.pygrassreal.py3s</code>). Each tiny KB-scale file combines 3DGS visuals, a <strong>1:1 watertight GLB physics collider</strong>, and a CRC-32 checksum—so Open Agents can audit wheelchair clearances privately, ask for human consent before changing the room, export a printable <strong>Home Safety Report</strong>, and export real <strong>3D-printable assistive ramps (<code>.STL</code>)</strong>.
+        <strong>SafePath 3D</strong> runs 100% locally in your browser using <strong>20 static <code>.py3s</code> containers</strong> (<code>model/vnd.pygrassreal.py3s</code>). Each tiny KB-scale file combines 3DGS visuals, a <strong>1:1 watertight GLB physics collider</strong>, and a CRC-32 checksum—so Open Agents can audit wheelchair clearances privately, ask for human consent before changing the room, export a printable <strong>Home Safety Report</strong>, and export real <strong>3D-printable assistive ramps (embedded <code>.3MF</code>)</strong>.
       </p>
     </div>
   </div>
 
   <!-- App Modules -->
-  <script src="./js/webmcp/py3s-codec.js?v=2.4.1"></script>
-  <script src="./js/webmcp/py3s-spz.js?v=2.4.1"></script>
-  <script src="./js/webmcp/py3s-webmcp-tools.js?v=2.4.1"></script>
-  <script src="./js/runtime/consent-gate.js?v=2.4.1"></script>
-  <script src="./js/byok-settings.js?v=2.4.1"></script>
-  <script src="./js/runtime/agent-runtime.js?v=2.4.1"></script>
-  <script src="./js/scene3d.js?v=2.4.1"></script>
-  <script src="./js/character.js?v=2.4.1"></script>
-  <script src="./js/app.js?v=2.4.1"></script>
+  <script src="./js/webmcp/py3s-codec.js?v=2.4.2"></script>
+  <script src="./js/webmcp/py3s-spz.js?v=2.4.2"></script>
+  <script src="./js/webmcp/py3s-webmcp-tools.js?v=2.4.2"></script>
+  <script src="./js/runtime/consent-gate.js?v=2.4.2"></script>
+  <script src="./js/byok-settings.js?v=2.4.2"></script>
+  <script src="./js/runtime/agent-runtime.js?v=2.4.2"></script>
+  <script src="./js/scene3d.js?v=2.4.2"></script>
+  <script src="./js/character.js?v=2.4.2"></script>
+  <script src="./js/app.js?v=2.4.2"></script>
 </body>
 </html>
