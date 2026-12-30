@@ -7,8 +7,8 @@
   <link rel="icon" type="image/png" href="./assets/pygrassreal-logo.png" />
   <link rel="agent-manifest" href="./.well-known/agent-manifest.json" />
   <link rel="help" type="text/plain" href="./llms.txt" title="SafePath 3D LLMs.txt Guide" />
-  <link rel="stylesheet" href="./css/layout.css?v=2.5.0" />
-  <link rel="stylesheet" href="./css/viewport-hud.css?v=2.5.0" />
+  <link rel="stylesheet" href="./css/layout.css?v=2.5.1" />
+  <link rel="stylesheet" href="./css/viewport-hud.css?v=2.5.1" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -64,11 +64,9 @@
     </div>
 
     <div class="top-actions">
-      <button type="button" class="nav-pill nav-pill-export" id="btn-export-report" title="Export self-contained printable HTML Safety Report">📋 Report</button>
-      <button type="button" class="nav-pill" id="btn-open-story">📖 Impact</button>
-      <button type="button" class="nav-pill" id="btn-open-manifest">📄 Manifest</button>
-      <button type="button" class="nav-pill" id="btn-open-graph">🕸️ Agents</button>
-      <button type="button" class="nav-pill" id="btn-open-byok"><span id="byok-status-badge">🔒 Zero-Key Private</span></button>
+      <button type="button" class="nav-pill nav-pill-export" id="btn-export-report" title="Download printable Home Safety Report (.html / PDF)">📋 Report</button>
+      <button type="button" class="nav-pill" id="btn-open-about" title="Project Impact, Multi-Agent Graph &amp; Open Agentic Web Manifest">ℹ️ About</button>
+      <button type="button" class="nav-pill" id="btn-open-byok" title="AI Provider &amp; Client-Side BYOK Settings"><span id="byok-status-badge">🔒 Zero-Key Private</span></button>
     </div>
   </header>
 
@@ -232,85 +230,83 @@
     </div>
   </div>
 
-  <!-- Modal: Manifest & Network JSON Viewer -->
-  <div class="modal-backdrop" id="manifest-modal">
+  <!-- Modal: Unified About & Open Agentic Specs -->
+  <div class="modal-backdrop" id="about-modal">
     <div class="modal-box">
       <div class="modal-header">
-        <h2>📄 Open Agentic Web Specification Files</h2>
-        <button type="button" class="btn-secondary" data-close-modal="manifest-modal">✕</button>
+        <h2>ℹ️ SafePath 3D — Overview &amp; Open Agentic Specs</h2>
+        <button type="button" class="btn-secondary" data-close-modal="about-modal">✕</button>
       </div>
-      <p style="font-size:12px;color:#cbd5e1;margin-top:0;">
-        Exposed publicly at <code>/.well-known/agent-manifest.json</code> and <code>./agent-manifest.json</code>.
-      </p>
-      <h4 style="margin:8px 0 4px;color:var(--teal-light);font-size:12.5px;">agent-manifest.json</h4>
-      <pre class="json-box" id="manifest-json-viewer"></pre>
-      <h4 style="margin:12px 0 4px;color:var(--teal-light);font-size:12.5px;">agents/safepath.network.json</h4>
-      <pre class="json-box" id="network-json-viewer"></pre>
+
+      <div class="about-tabs" role="tablist">
+        <button type="button" class="about-tab active" data-about-tab="impact" role="tab">♿ Impact &amp; .py3s</button>
+        <button type="button" class="about-tab" data-about-tab="agents" role="tab">🕸️ 3 Agents &amp; 7 Tools</button>
+        <button type="button" class="about-tab" data-about-tab="manifest" role="tab">📄 Manifest JSON</button>
+      </div>
+
+      <div class="about-pane is-active" data-about-pane="impact" role="tabpanel">
+        <p style="font-size:13px;line-height:1.6;color:#e2e8f0;margin-top:0;">
+          Millions of elderly residents and wheelchair users face preventable home injuries from <strong>narrow doorways, unbridged door thresholds, and curled rugs</strong>. Yet traditional 3D scans (<code>.ply</code>) are massive (50–200 MB) and act like <strong>ghosts</strong> with no solid collision data—and families hesitate to upload private bedroom photos to cloud servers.
+        </p>
+        <p style="font-size:13px;line-height:1.6;color:#e2e8f0;">
+          <strong>SafePath 3D</strong> runs 100% locally in your browser using <strong>20 static <code>.py3s</code> containers</strong> (<code>model/vnd.pygrassreal.py3s</code>). Each tiny KB-scale file combines 3DGS visuals, a <strong>1:1 watertight GLB physics collider</strong>, and a CRC-32 checksum—so Open Agents can audit wheelchair clearances privately, ask for human consent before changing the room, export a printable <strong>Home Safety Report</strong>, and export real <strong>3D-printable assistive ramps (embedded <code>.3MF</code>)</strong>.
+        </p>
+        <p style="font-size:12px;color:var(--muted);margin-bottom:0;">
+          Quick specs: <a href="./.well-known/agent-manifest.json" target="_blank" style="color:var(--teal-light);">.well-known/agent-manifest.json</a> · <a href="./llms.txt" target="_blank" style="color:var(--teal-light);">llms.txt</a>
+        </p>
+      </div>
+
+      <div class="about-pane" data-about-pane="agents" role="tabpanel">
+        <div class="graph-flow" style="margin-top:0;">
+          <div class="graph-node">
+            <h4>🧭 care_coordinator_agent</h4>
+            <div><strong>Role:</strong> <code>front_man</code></div>
+            <p>Orchestrates home safety audits, pauses at Visitor Consent Gate, and triggers room hydration.</p>
+          </div>
+          <div class="graph-node">
+            <h4>🚨 ada_barrier_auditor_agent</h4>
+            <div><strong>Tools:</strong> <code>website_list_py3s_catalog</code>, <code>website_inspect_py3s_binary</code>, <code>website_get_room_state</code>, <code>website_audit_ada_barriers</code></div>
+            <p>Verifies CRC-32 headers &amp; detects &lt;0.90m gaps, unbridged steps, and loose-rug fall risks.</p>
+          </div>
+          <div class="graph-node">
+            <h4>🖨️ assistive_print3d_agent</h4>
+            <div><strong>Tools:</strong> <code>website_get_room_state</code>, <code>website_solve_safe_layout</code>, <code>website_toggle_view_mode</code></div>
+            <p>Plans ≥0.96m ADA layouts, pairs ramps with thresholds, and exports 3D-printable embedded <code>.3MF</code> gear.</p>
+          </div>
+        </div>
+        <p style="font-size:12px;color:var(--muted);margin-bottom:0;">
+          Network config compiled from <code>agents/safepath.hocon</code> → <code>agents/safepath.network.json</code> (7 WebMCP tools).
+        </p>
+      </div>
+
+      <div class="about-pane" data-about-pane="manifest" role="tabpanel">
+        <p style="font-size:12px;color:#cbd5e1;margin-top:0;">
+          Exposed publicly at <code>/.well-known/agent-manifest.json</code> and <code>./agent-manifest.json</code>.
+        </p>
+        <h4 style="margin:8px 0 4px;color:var(--teal-light);font-size:12.5px;">agent-manifest.json</h4>
+        <pre class="json-box" id="manifest-json-viewer"></pre>
+        <h4 style="margin:12px 0 4px;color:var(--teal-light);font-size:12.5px;">agents/safepath.network.json</h4>
+        <pre class="json-box" id="network-json-viewer"></pre>
+      </div>
     </div>
   </div>
 
-  <!-- Modal: Agent Graph -->
-  <div class="modal-backdrop" id="graph-modal">
-    <div class="modal-box">
-      <div class="modal-header">
-        <h2>🕸️ Declarative Multi-Agent Network Graph</h2>
-        <button type="button" class="btn-secondary" data-close-modal="graph-modal">✕</button>
-      </div>
-      <div class="graph-flow">
-        <div class="graph-node">
-          <h4>🧭 care_coordinator_agent</h4>
-          <div><strong>Role:</strong> <code>front_man</code></div>
-          <p>Orchestrates home safety audits, pauses at Visitor Consent Gate, and triggers room hydration.</p>
-        </div>
-        <div class="graph-node">
-          <h4>🚨 ada_barrier_auditor_agent</h4>
-          <div><strong>Tools:</strong> <code>website_list_py3s_catalog</code>, <code>website_inspect_py3s_binary</code>, <code>website_get_room_state</code>, <code>website_audit_ada_barriers</code></div>
-          <p>Verifies CRC-32 headers &amp; detects &lt;0.90m gaps, unbridged steps, and loose-rug fall risks.</p>
-        </div>
-        <div class="graph-node">
-          <h4>🖨️ assistive_print3d_agent</h4>
-          <div><strong>Tools:</strong> <code>website_solve_safe_layout</code>, <code>website_toggle_view_mode</code></div>
-          <p>Plans ≥0.96m ADA layouts, pairs ramps with thresholds, and exports 3D-printable embedded <code>.3MF</code> gear.</p>
-        </div>
-      </div>
-      <p style="font-size:12px;color:var(--muted);margin-bottom:0;">
-        Network config compiled from <code>agents/safepath.hocon</code> → <code>agents/safepath.network.json</code> (7 WebMCP tools).
-      </p>
-    </div>
-  </div>
-
-  <!-- Modal: Impact & Story -->
-  <div class="modal-backdrop" id="story-modal">
-    <div class="modal-box">
-      <div class="modal-header">
-        <h2>♿ Impact: Why SafePath 3D &amp; <code>.py3s</code> Matter</h2>
-        <button type="button" class="btn-secondary" data-close-modal="story-modal">✕</button>
-      </div>
-      <p style="font-size:13px;line-height:1.6;color:#e2e8f0;">
-        Millions of elderly residents and wheelchair users face preventable home injuries from <strong>narrow doorways, unbridged door thresholds, and curled rugs</strong>. Yet traditional 3D scans (<code>.ply</code>) are massive (50–200 MB) and act like <strong>ghosts</strong> with no solid collision data—and families hesitate to upload private bedroom photos to cloud servers.
-      </p>
-      <p style="font-size:13px;line-height:1.6;color:#e2e8f0;">
-        <strong>SafePath 3D</strong> runs 100% locally in your browser using <strong>20 static <code>.py3s</code> containers</strong> (<code>model/vnd.pygrassreal.py3s</code>). Each tiny KB-scale file combines 3DGS visuals, a <strong>1:1 watertight GLB physics collider</strong>, and a CRC-32 checksum—so Open Agents can audit wheelchair clearances privately, ask for human consent before changing the room, export a printable <strong>Home Safety Report</strong>, and export real <strong>3D-printable assistive ramps (embedded <code>.3MF</code>)</strong>.
-      </p>
-    </div>
-  </div>
-
-  <!-- App Modules (Modular Architecture v2.5.0) -->
-  <script src="./js/py3s/py3s-codec.js?v=2.5.0"></script>
-  <script src="./js/py3s/stress-load.js?v=2.5.0"></script>
-  <script src="./js/viewer/analytic-splat-shader.js?v=2.5.0"></script>
-  <script src="./js/py3s/spz-decoder.js?v=2.5.0"></script>
-  <script src="./js/audit/ada-auditor.js?v=2.5.0"></script>
-  <script src="./js/audit/report-exporter.js?v=2.5.0"></script>
-  <script src="./js/webmcp/py3s-webmcp-tools.js?v=2.5.0"></script>
-  <script src="./js/runtime/consent-gate.js?v=2.5.0"></script>
-  <script src="./js/runtime/byok-settings.js?v=2.5.0"></script>
-  <script src="./js/runtime/agent-runtime.js?v=2.5.0"></script>
-  <script src="./js/viewer/sky-room.js?v=2.5.0"></script>
-  <script src="./js/viewer/splat-stage.js?v=2.5.0"></script>
-  <script src="./js/viewer/drag-controller.js?v=2.5.0"></script>
-  <script src="./js/scene3d.js?v=2.5.0"></script>
-  <script src="./js/viewer/character.js?v=2.5.0"></script>
-  <script src="./js/app.js?v=2.5.0"></script>
+  <!-- App Modules (Modular Architecture v2.5.1) -->
+  <script src="./js/py3s/py3s-codec.js?v=2.5.1"></script>
+  <script src="./js/py3s/stress-load.js?v=2.5.1"></script>
+  <script src="./js/viewer/analytic-splat-shader.js?v=2.5.1"></script>
+  <script src="./js/py3s/spz-decoder.js?v=2.5.1"></script>
+  <script src="./js/audit/ada-auditor.js?v=2.5.1"></script>
+  <script src="./js/audit/report-exporter.js?v=2.5.1"></script>
+  <script src="./js/webmcp/py3s-webmcp-tools.js?v=2.5.1"></script>
+  <script src="./js/runtime/consent-gate.js?v=2.5.1"></script>
+  <script src="./js/runtime/byok-settings.js?v=2.5.1"></script>
+  <script src="./js/runtime/agent-runtime.js?v=2.5.1"></script>
+  <script src="./js/viewer/sky-room.js?v=2.5.1"></script>
+  <script src="./js/viewer/splat-stage.js?v=2.5.1"></script>
+  <script src="./js/viewer/drag-controller.js?v=2.5.1"></script>
+  <script src="./js/scene3d.js?v=2.5.1"></script>
+  <script src="./js/viewer/character.js?v=2.5.1"></script>
+  <script src="./js/app.js?v=2.5.1"></script>
 </body>
 </html>

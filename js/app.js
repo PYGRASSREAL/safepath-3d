@@ -168,30 +168,43 @@
       });
     });
 
-    const btnStory = document.getElementById('btn-open-story');
-    if (btnStory) {
-      btnStory.addEventListener('click', () => {
-        document.getElementById('story-modal')?.classList.add('is-open');
-      });
-    }
-
-    const btnManifest = document.getElementById('btn-open-manifest');
-    if (btnManifest) {
-      btnManifest.addEventListener('click', () => {
+    const aboutModal = document.getElementById('about-modal');
+    const byokModal = document.getElementById('byok-modal');
+    const btnAbout = document.getElementById('btn-open-about');
+    if (btnAbout && aboutModal) {
+      btnAbout.addEventListener('click', () => {
         const pre = document.getElementById('manifest-json-viewer');
         const netPre = document.getElementById('network-json-viewer');
         if (pre) pre.textContent = JSON.stringify(global.AgentRuntime.getManifest(), null, 2);
         if (netPre) netPre.textContent = JSON.stringify(global.AgentRuntime.getNetwork(), null, 2);
-        document.getElementById('manifest-modal')?.classList.add('is-open');
+        aboutModal.classList.add('is-open');
       });
     }
 
-    const btnGraph = document.getElementById('btn-open-graph');
-    if (btnGraph) {
-      btnGraph.addEventListener('click', () => {
-        document.getElementById('graph-modal')?.classList.add('is-open');
+    document.querySelectorAll('[data-about-tab]').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const target = tab.dataset.aboutTab;
+        document.querySelectorAll('[data-about-tab]').forEach((t) =>
+          t.classList.toggle('active', t.dataset.aboutTab === target)
+        );
+        document.querySelectorAll('[data-about-pane]').forEach((pane) =>
+          pane.classList.toggle('is-active', pane.dataset.aboutPane === target)
+        );
       });
-    }
+    });
+
+    [aboutModal, byokModal].forEach((modal) => {
+      if (!modal) return;
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) modal.classList.remove('is-open');
+      });
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      aboutModal?.classList.remove('is-open');
+      byokModal?.classList.remove('is-open');
+    });
 
     const btnCloseInsp = document.getElementById('btn-insp-close');
     if (btnCloseInsp) {

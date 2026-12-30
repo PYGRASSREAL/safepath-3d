@@ -526,6 +526,47 @@ pre.json-box {
   color: #a5f3fc;
 }
 
+.about-tabs {
+  display: flex;
+  gap: 6px;
+  padding: 4px;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-radius: 11px;
+  margin-bottom: 14px;
+}
+
+.about-tab {
+  flex: 1 1 0;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 7px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.15s ease;
+}
+
+.about-tab:hover {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.about-tab.active {
+  background: linear-gradient(135deg, #0d9488, #14b8a6);
+  color: #041312;
+}
+
+.about-pane {
+  display: none;
+}
+
+.about-pane.is-active {
+  display: block;
+}
+
 .graph-flow {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
