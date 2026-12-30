@@ -471,14 +471,23 @@ html, body {
   border-radius: 9px;
   padding: 5px;
   color: var(--text);
-  cursor: pointer;
+  cursor: grab;
   text-align: left;
   transition: 0.15s ease;
+  user-select: none;
+  -webkit-user-drag: none;
+  touch-action: pan-x;
 }
 
 .catalog-card:hover {
   border-color: var(--teal);
   transform: translateY(-2px);
+}
+
+.catalog-card.is-dragging-card {
+  border-color: var(--cyan);
+  box-shadow: 0 0 16px rgba(34, 211, 238, 0.45);
+  opacity: 0.72;
 }
 
 .catalog-card img {
@@ -488,6 +497,21 @@ html, body {
   object-fit: contain;
   border-radius: 6px;
   display: block;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+body.is-placing-3dgs,
+body.is-placing-3dgs * {
+  cursor: grabbing !important;
+  user-select: none !important;
+}
+
+.btn-danger-sm {
+  border-color: rgba(248, 113, 113, 0.45);
+  color: #fca5a5;
+  padding: 6px 8px;
 }
 
 .catalog-card-title {

@@ -38,8 +38,8 @@
           ? '3D Print'
           : (item.walkableTop ? 'Walkable' : (item.hazardType ? 'Barrier' : 'Solid'));
         return (
-          `<button type="button" class="catalog-card" data-slug="${item.slug}" title="Add ${item.name} (${(item.fileSizeBytes / 1024).toFixed(1)} KB .py3s)">` +
-          `<img src="${item.thumbnailUrl}" alt="${item.name}" loading="lazy" />` +
+          `<button type="button" class="catalog-card" draggable="false" data-slug="${item.slug}" title="Drag onto room or click to add ${item.name} (${(item.fileSizeBytes / 1024).toFixed(1)} KB .py3s)">` +
+          `<img src="${item.thumbnailUrl}" alt="${item.name}" draggable="false" loading="lazy" />` +
           `<div class="catalog-card-title">${item.icon} ${item.nameTh}</div>` +
           `<div class="catalog-card-meta">${(item.fileSizeBytes / 1024).toFixed(1)} KB · ${metaTag}</div>` +
           `</button>`
@@ -47,19 +47,86 @@
       })
       .join('');
 
+    const dockEl = document.getElementById('catalog-dock');
     grid.querySelectorAll('.catalog-card').forEach((btn) => {
-      btn.addEventListener('click', async () => {
+      btn.addEventListener('dragstart', (e) => e.preventDefault());
+      btn.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0) return;
         const item = catalogItems.find((i) => i.slug === btn.dataset.slug);
         if (!item) return;
-        const { audit } = await global.SafePathScene3D.spawnCatalogItemInteractive(item);
-        appendTraceCard({
-          agent: 'Direct .py3s Loader',
-          icon: item.icon,
-          status: audit.barrierCount === 0 ? 'done' : 'warn',
-          detail:
-            `Added <code>${item.slug}.py3s</code> (${(item.fileSizeBytes / 1024).toFixed(1)} KB, CRC32 ${item.containerCrc32Hex}). ` +
-            `Live ADA Score: <strong>${audit.safetyScore}/100</strong> (${audit.barrierCount} barrier(s)).`,
-        });
+
+        // Warm-cache binary unpack so live 3DGS appears instantaneously when dragged upward
+        if (global.Py3sWebMCP?.inspectPy3sBinary) {
+          global.Py3sWebMCP.inspectPy3sBinary(item.slug).catch(() => {});
+        }
+
+        const startX = e.clientX;
+        const startY = e.clientY;
+        let dragStarted = false;
+        let scrollLocked = false;
+
+        const onMove = (ev) => {
+          const dx = ev.clientX - startX;
+          const dy = ev.clientY - startY;
+          const dist = Math.hypot(dx, dy);
+          if (!dragStarted && !scrollLocked) {
+            if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+              scrollLocked = true;
+              return;
+            }
+            if (dy < -6 || (dist >= 8 && Math.abs(dy) >= Math.abs(dx))) {
+              dragStarted = true;
+              btn.classList.add('is-dragging-card');
+              document.body?.classList?.add('is-placing-3dgs');
+              global.SafePathScene3D?.beginCatalogLiveDrag?.(item, ev.clientX, ev.clientY);
+            }
+          }
+          if (dragStarted) {
+            global.SafePathScene3D?.updateCatalogLiveDrag?.(ev.clientX, ev.clientY);
+          }
+        };
+
+        const onEnd = async (ev) => {
+          window.removeEventListener('pointermove', onMove);
+          window.removeEventListener('pointerup', onEnd);
+          window.removeEventListener('pointercancel', onEnd);
+          btn.classList.remove('is-dragging-card');
+          document.body?.classList?.remove('is-placing-3dgs');
+
+          const dist = Math.hypot((ev.clientX ?? startX) - startX, (ev.clientY ?? startY) - startY);
+          if (dragStarted) {
+            const dockRect = dockEl ? dockEl.getBoundingClientRect() : null;
+            const droppedOnDock = Boolean(dockRect && ev.clientY >= dockRect.top + 10);
+            const shouldCommit = ev.type !== 'pointercancel' && !droppedOnDock;
+            const res = await global.SafePathScene3D?.endCatalogLiveDrag?.(shouldCommit);
+            if (res?.committed && res.entity) {
+              const px = res.entity.group.position.x.toFixed(2);
+              const pz = res.entity.group.position.z.toFixed(2);
+              appendTraceCard({
+                agent: 'Live 3DGS Placer',
+                icon: item.icon,
+                status: res.audit.barrierCount === 0 ? 'done' : 'warn',
+                detail:
+                  `Placed <code>${item.slug}.py3s</code> live at (${px}m, ${pz}m) · CRC32 ${item.containerCrc32Hex}. ` +
+                  `Live ADA Score: <strong>${res.audit.safetyScore}/100</strong> (${res.audit.barrierCount} barrier(s)).`,
+              });
+            }
+          } else if (!scrollLocked && dist < 7 && ev.type === 'pointerup') {
+            const { audit } = await global.SafePathScene3D.spawnCatalogItemInteractive(item);
+            appendTraceCard({
+              agent: 'Direct .py3s Loader',
+              icon: item.icon,
+              status: audit.barrierCount === 0 ? 'done' : 'warn',
+              detail:
+                `Added <code>${item.slug}.py3s</code> (${(item.fileSizeBytes / 1024).toFixed(1)} KB, CRC32 ${item.containerCrc32Hex}). ` +
+                `Live ADA Score: <strong>${audit.safetyScore}/100</strong> (${audit.barrierCount} barrier(s)).`,
+            });
+          }
+        };
+
+        window.addEventListener('pointermove', onMove);
+        window.addEventListener('pointerup', onEnd);
+        window.addEventListener('pointercancel', onEnd);
       });
     });
   }

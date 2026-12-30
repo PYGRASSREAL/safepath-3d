@@ -467,6 +467,139 @@
     }
   }
 
+  // Glowing floor placement ring shown during live 3DGS drag-and-drop & floor repositioning
+  const dragTargetRing = new THREE.Mesh(
+    new THREE.RingGeometry(0.42, 0.56, 36),
+    new THREE.MeshBasicMaterial({ color: 0x22d3ee, side: THREE.DoubleSide, transparent: true, opacity: 0.88, depthWrite: false })
+  );
+  dragTargetRing.rotation.x = -Math.PI / 2;
+  dragTargetRing.position.set(0, 0.036, 0);
+  dragTargetRing.visible = false;
+  scene.add(dragTargetRing);
+
+  const tmpDragEuler = new THREE.Euler();
+  const floorPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+  const tmpFloorHit = new THREE.Vector3();
+  const raycaster = new THREE.Raycaster();
+  const pointer = new THREE.Vector2();
+  let catalogDrag = null;
+  let floorDrag = null;
+  let dragSeq = 0;
+
+  function clampRoomPos(x, z) {
+    return {
+      x: Math.max(-5.35, Math.min(5.35, x)),
+      z: Math.max(-4.35, Math.min(4.35, z)),
+    };
+  }
+
+  function screenToFloor(clientX, clientY) {
+    const rect = renderer.domElement.getBoundingClientRect();
+    if (!rect || rect.width < 1 || rect.height < 1) return { x: 0, z: 0 };
+    pointer.x = ((clientX - rect.left) / rect.width) * 2 - 1;
+    pointer.y = -((clientY - rect.top) / rect.height) * 2 + 1;
+    raycaster.setFromCamera(pointer, camera);
+    const hit = raycaster.ray.intersectPlane(floorPlane, tmpFloorHit);
+    if (!hit) {
+      return clampRoomPos(controls.target.x, controls.target.z);
+    }
+    return clampRoomPos(hit.x, hit.z);
+  }
+
+  function syncEntitySplatTransform(entity) {
+    if (!entity || !activeSplatViewer || entity.splatSceneIndex < 0) return;
+    if (typeof activeSplatViewer.getSplatScene !== 'function') return;
+    const sc = activeSplatViewer.getSplatScene(entity.splatSceneIndex);
+    if (!sc) return;
+    sc.position.copy(entity.group.position);
+    sc.quaternion.setFromEuler(tmpDragEuler.set(0, entity.group.rotation.y || 0, 0));
+    sc.scale.set(1, 1, 1);
+    if (typeof sc.updateMatrix === 'function') sc.updateMatrix();
+    if (typeof sc.updateMatrixWorld === 'function') sc.updateMatrixWorld(true);
+    if (sc.transform && sc.matrixWorld && typeof sc.transform.copy === 'function') {
+      sc.transform.copy(sc.matrixWorld);
+    }
+    const transformsUni = activeSplatViewer.splatMesh?.material?.uniforms?.transforms;
+    if (transformsUni && Array.isArray(transformsUni.value) && transformsUni.value[entity.splatSceneIndex]) {
+      transformsUni.value[entity.splatSceneIndex].copy(sc.transform);
+      activeSplatViewer.splatMesh.material.uniformsNeedUpdate = true;
+    }
+  }
+
+  function updateDragRingAt(x, z, entity = null) {
+    dragTargetRing.position.set(x, 0.036, z);
+    if (entity && entity.info?.dimensions) {
+      const span = Math.max(0.75, Math.hypot(entity.info.dimensions[0], entity.info.dimensions[2]) * 0.56);
+      dragTargetRing.scale.setScalar(span);
+    } else {
+      dragTargetRing.scale.setScalar(1.0);
+    }
+    const bc = currentAudit?.barrierCount ?? 0;
+    if (dragTargetRing.material?.color?.setHex) {
+      dragTargetRing.material.color.setHex(bc === 0 ? 0x10b981 : (entity?.info?.hazardType ? 0xf87171 : 0x22d3ee));
+    }
+    dragTargetRing.visible = true;
+  }
+
+  function updateEntityPoseLive(entity, rawX, rawZ, yaw = entity.group.rotation.y, showRing = true) {
+    if (!entity) return;
+    let { x, z } = clampRoomPos(rawX, rawZ);
+    if (entity.info?.slug === '16_modular_threshold_ramp') {
+      const thr = placedEntities.find(
+        (e) => e !== entity && (e.info.slug === '01_raised_door_threshold' || e.info.slug === '02_entry_two_step_stairs')
+      );
+      if (thr && Math.hypot(x - thr.group.position.x, z - (thr.group.position.z + 0.77)) < 0.92) {
+        x = thr.group.position.x;
+        z = thr.group.position.z + 0.77;
+      }
+    }
+    x = Number(x.toFixed(2));
+    z = Number(z.toFixed(2));
+    yaw = Number(yaw.toFixed(3));
+    entity.group.position.set(x, 0, z);
+    entity.group.rotation.y = yaw;
+    if (entity.placement) {
+      entity.placement.x = x;
+      entity.placement.z = z;
+      entity.placement.yaw = yaw;
+    }
+    const baseBounds = entity.info.bounds || { min: [-0.5, 0, -0.5], max: [0.5, 1, 0.5] };
+    const subBoxes = (entity.info.subBoxes && entity.info.subBoxes.length)
+      ? entity.info.subBoxes
+      : [{ min: baseBounds.min, max: baseBounds.max, walkable: false }];
+    entity.worldBoxes = computeWorldBoxes(subBoxes, baseBounds, x, 0, z, yaw);
+    syncEntitySplatTransform(entity);
+    runLiveAudit();
+    if (showRing) updateDragRingAt(x, z, entity);
+    if (entity === selectedEntity) updateInspectorPanel(entity);
+  }
+
+  async function removeEntity(entity) {
+    if (!entity) return;
+    placedObjectsGroup.remove(entity.group);
+    placedEntities = placedEntities.filter((e) => e !== entity);
+    strobeLights = strobeLights.filter((l) => l.parent !== entity.group);
+    if (selectedEntity === entity) {
+      selectedEntity = null;
+      updateInspectorPanel(null);
+    }
+    await rebuildDropInViewer();
+    placedEntities.forEach(applyEntityVisualMode);
+    runLiveAudit();
+  }
+
+  function rotateEntityLive(entity, deltaRad = Math.PI / 4) {
+    if (!entity) return;
+    updateEntityPoseLive(
+      entity,
+      entity.group.position.x,
+      entity.group.position.z,
+      (entity.group.rotation.y || 0) + deltaRad,
+      Boolean(catalogDrag || floorDrag)
+    );
+    triggerFrontSortNow();
+  }
+
   async function rebuildDropInViewer() {
     if (!G3D || !global.Py3sSpz) return;
     const mySeq = ++splatMountSeq;
@@ -567,6 +700,11 @@
       try { if (typeof prev.dispose === 'function') prev.dispose(); } catch (_) {}
     }
     activeSplatViewer = nextViewer;
+    placedEntities.forEach((e) => { e.splatSceneIndex = -1; });
+    valid.forEach((e, idx) => {
+      e.splatSceneIndex = idx;
+      syncEntitySplatTransform(e);
+    });
     splatHolder.visible = physicsMode !== 'print3d';
     lastSortCamPos.set(Infinity, Infinity, Infinity);
     triggerFrontSortNow();
@@ -858,6 +996,7 @@
       wireGroup,
       brimMesh,
       splatBuffer,
+      splatSceneIndex: -1,
       structProfile,
       analyticSurfaces,
       worldBoxes,
@@ -916,6 +1055,121 @@
     updateInspectorPanel(entity);
     const audit = runLiveAudit();
     return { entity, audit };
+  }
+
+  function beginCatalogLiveDrag(item, clientX, clientY) {
+    if (catalogDrag) endCatalogLiveDrag(false);
+    const hit = screenToFloor(clientX, clientY);
+    const drag = {
+      id: ++dragSeq,
+      item,
+      latestX: clientX,
+      latestY: clientY,
+      yaw: 0,
+      entity: null,
+      ended: false,
+      commitOnEnd: false,
+      resolveEnd: null,
+    };
+    catalogDrag = drag;
+    controls.enabled = false;
+    updateDragRingAt(hit.x, hit.z, null);
+
+    (async () => {
+      let entity = null;
+      try {
+        entity = await spawnSingleEntity({
+          slug: item.slug,
+          name: item.name,
+          nameTh: item.nameTh,
+          icon: item.icon,
+          x: Number(hit.x.toFixed(2)),
+          y: 0,
+          z: Number(hit.z.toFixed(2)),
+          yaw: 0,
+        });
+      } catch (err) {
+        console.warn('Live drag spawn warning:', err);
+        if (catalogDrag === drag) {
+          catalogDrag = null;
+          controls.enabled = true;
+          dragTargetRing.visible = false;
+        }
+        if (drag.resolveEnd) drag.resolveEnd({ committed: false });
+        return;
+      }
+
+      drag.entity = entity;
+      if (catalogDrag !== drag || (drag.ended && !drag.commitOnEnd)) {
+        await removeEntity(entity);
+        if (drag.resolveEnd) drag.resolveEnd({ committed: false });
+        return;
+      }
+
+      await rebuildDropInViewer();
+      if (catalogDrag !== drag || (drag.ended && !drag.commitOnEnd)) {
+        await removeEntity(entity);
+        if (drag.resolveEnd) drag.resolveEnd({ committed: false });
+        return;
+      }
+
+      const prevSel = selectedEntity;
+      selectedEntity = entity;
+      if (prevSel && prevSel !== entity) applyEntityVisualMode(prevSel);
+      placedEntities.forEach(applyEntityVisualMode);
+      const latestHit = screenToFloor(drag.latestX, drag.latestY);
+      updateEntityPoseLive(entity, latestHit.x, latestHit.z, drag.yaw, !drag.ended);
+
+      if (drag.ended && drag.commitOnEnd) {
+        catalogDrag = null;
+        controls.enabled = true;
+        dragTargetRing.visible = false;
+        updateInspectorPanel(entity);
+        triggerFrontSortNow();
+        if (drag.resolveEnd) drag.resolveEnd({ committed: true, entity, audit: currentAudit });
+      }
+    })();
+  }
+
+  function updateCatalogLiveDrag(clientX, clientY) {
+    if (!catalogDrag) return;
+    catalogDrag.latestX = clientX;
+    catalogDrag.latestY = clientY;
+    const hit = screenToFloor(clientX, clientY);
+    if (catalogDrag.entity) {
+      updateEntityPoseLive(catalogDrag.entity, hit.x, hit.z, catalogDrag.yaw, true);
+    } else {
+      updateDragRingAt(hit.x, hit.z, null);
+    }
+  }
+
+  function endCatalogLiveDrag(commit = true) {
+    const drag = catalogDrag;
+    if (!drag) return Promise.resolve({ committed: false });
+    drag.ended = true;
+    drag.commitOnEnd = Boolean(commit);
+    controls.enabled = true;
+    dragTargetRing.visible = false;
+
+    if (!drag.entity) {
+      if (!commit) {
+        catalogDrag = null;
+        return Promise.resolve({ committed: false });
+      }
+      return new Promise((resolve) => {
+        drag.resolveEnd = resolve;
+      });
+    }
+
+    catalogDrag = null;
+    if (!commit) {
+      return removeEntity(drag.entity).then(() => ({ committed: false }));
+    }
+    const finalHit = screenToFloor(drag.latestX, drag.latestY);
+    updateEntityPoseLive(drag.entity, finalHit.x, finalHit.z, drag.yaw, false);
+    updateInspectorPanel(drag.entity);
+    triggerFrontSortNow();
+    return Promise.resolve({ committed: true, entity: drag.entity, audit: currentAudit });
   }
 
   function updateHudSceneStats() {
@@ -978,6 +1232,10 @@
       mfBtn.style.display = info.hasPrint3mf ? 'inline-block' : 'none';
       mfBtn.onclick = () => exportEntity3mf(entity);
     }
+    const rotBtn = document.getElementById('btn-insp-rotate');
+    if (rotBtn) rotBtn.onclick = () => rotateEntityLive(entity, Math.PI / 4);
+    const delBtn = document.getElementById('btn-insp-delete');
+    if (delBtn) delBtn.onclick = () => { removeEntity(entity); };
     panel.classList.add('is-open');
   }
 
@@ -992,31 +1250,87 @@
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
-  // Click picking (guarded by < 5px drag distance)
-  const raycaster = new THREE.Raycaster();
-  const pointer = new THREE.Vector2();
-  let downX = 0;
-  let downY = 0;
+  // Capture-phase picking + direct 60fps floor dragging of placed 3DGS objects
   renderer.domElement.addEventListener('pointerdown', (ev) => {
-    if (ev.button === 0) { downX = ev.clientX; downY = ev.clientY; }
-  });
-  renderer.domElement.addEventListener('pointerup', (ev) => {
-    if (ev.button !== 0 || Math.hypot(ev.clientX - downX, ev.clientY - downY) >= 5) return;
+    if (ev.button !== 0 || catalogDrag) return;
+    if (appMode !== 'design') return;
     const rect = renderer.domElement.getBoundingClientRect();
     pointer.x = ((ev.clientX - rect.left) / rect.width) * 2 - 1;
     pointer.y = -((ev.clientY - rect.top) / rect.height) * 2 + 1;
     raycaster.setFromCamera(pointer, camera);
     const hits = raycaster.intersectObjects(placedObjectsGroup.children, true);
-    if (hits.length > 0) {
-      let cur = hits[0].object;
-      while (cur && !cur.userData.entity) cur = cur.parent;
-      if (cur && cur.userData.entity) {
-        const prev = selectedEntity;
-        selectedEntity = cur.userData.entity;
-        if (prev) applyEntityVisualMode(prev);
-        applyEntityVisualMode(selectedEntity);
-        updateInspectorPanel(selectedEntity);
+    if (hits.length === 0) return;
+    let cur = hits[0].object;
+    while (cur && !cur.userData.entity) cur = cur.parent;
+    const entity = cur?.userData?.entity;
+    if (!entity) return;
+
+    const hitFloor = screenToFloor(ev.clientX, ev.clientY);
+    floorDrag = {
+      entity,
+      startX: ev.clientX,
+      startY: ev.clientY,
+      moved: false,
+      offsetX: entity.group.position.x - hitFloor.x,
+      offsetZ: entity.group.position.z - hitFloor.z,
+    };
+    controls.enabled = false;
+  }, true);
+
+  window.addEventListener('pointermove', (ev) => {
+    if (!floorDrag) return;
+    const dist = Math.hypot(ev.clientX - floorDrag.startX, ev.clientY - floorDrag.startY);
+    if (!floorDrag.moved && dist >= 5) {
+      floorDrag.moved = true;
+      const prev = selectedEntity;
+      selectedEntity = floorDrag.entity;
+      if (prev && prev !== selectedEntity) applyEntityVisualMode(prev);
+      applyEntityVisualMode(selectedEntity);
+      if (document.body?.classList?.add) document.body.classList.add('is-placing-3dgs');
+    }
+    if (floorDrag.moved) {
+      const hitFloor = screenToFloor(ev.clientX, ev.clientY);
+      updateEntityPoseLive(
+        floorDrag.entity,
+        hitFloor.x + floorDrag.offsetX,
+        hitFloor.z + floorDrag.offsetZ,
+        floorDrag.entity.group.rotation.y,
+        true
+      );
+    }
+  });
+
+  const endFloorDrag = () => {
+    if (!floorDrag) return;
+    const d = floorDrag;
+    floorDrag = null;
+    controls.enabled = true;
+    dragTargetRing.visible = false;
+    if (document.body?.classList?.remove) document.body.classList.remove('is-placing-3dgs');
+    const prev = selectedEntity;
+    selectedEntity = d.entity;
+    if (prev && prev !== selectedEntity) applyEntityVisualMode(prev);
+    applyEntityVisualMode(selectedEntity);
+    updateInspectorPanel(selectedEntity);
+    if (d.moved) triggerFrontSortNow();
+  };
+  window.addEventListener('pointerup', endFloorDrag);
+  window.addEventListener('pointercancel', endFloorDrag);
+
+  window.addEventListener('keydown', (ev) => {
+    const tag = (document.activeElement?.tagName || '').toUpperCase();
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+    if (ev.key === 'r' || ev.key === 'R') {
+      if (catalogDrag) {
+        catalogDrag.yaw += Math.PI / 4;
+        if (catalogDrag.entity) rotateEntityLive(catalogDrag.entity, Math.PI / 4);
+      } else if (selectedEntity) {
+        rotateEntityLive(selectedEntity, Math.PI / 4);
       }
+    } else if (ev.key === 'Escape' && catalogDrag) {
+      endCatalogLiveDrag(false);
+    } else if ((ev.key === 'Delete' || ev.key === 'Backspace') && selectedEntity && appMode === 'design') {
+      removeEntity(selectedEntity);
     }
   });
 
@@ -1057,7 +1371,8 @@
         emitsLight: false,
         unpacked,
       };
-      const entity = await spawnSingleEntity({ slug, x: 0, y: 0, z: 1.5, yaw: 0 }, info);
+      const dropPos = screenToFloor(e.clientX, e.clientY);
+      const entity = await spawnSingleEntity({ slug, x: Number(dropPos.x.toFixed(2)), y: 0, z: Number(dropPos.z.toFixed(2)), yaw: 0 }, info);
       await rebuildDropInViewer();
       selectedEntity = entity;
       placedEntities.forEach(applyEntityVisualMode);
@@ -1135,6 +1450,11 @@
     controls,
     spawnPlacements,
     spawnCatalogItemInteractive,
+    beginCatalogLiveDrag,
+    updateCatalogLiveDrag,
+    endCatalogLiveDrag,
+    rotateSelectedEntity: (deltaRad = Math.PI / 4) => rotateEntityLive(selectedEntity, deltaRad),
+    deleteSelectedEntity: () => removeEntity(selectedEntity),
     clearScene,
     setPhysicsMode,
     setAppMode,
