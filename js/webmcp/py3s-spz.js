@@ -525,7 +525,7 @@
         );
     }
 
-    mat.vertexShader = vDecls + vShader.replace(vHook, `
+    const patchedVert = vShader.replace(vHook, `
     vBoxTile = 0.0;
     vBoxTileUv = vec2(0.0);
     vBoxWorldPos = vec3(0.0);
@@ -667,16 +667,16 @@
           vPosition = vec2(0.0);
           gl_Position = vec4(ndc, 0.0, 1.0);
         } else if (obbCnt > 0 && bestObbErr < 0.08) {
-          vec3 d = abs(abs(bestLp) - bestExt);
+          vec3 obbDist = abs(abs(bestLp) - bestExt);
           vec3 nAxis, tU, tV;
           vec2 uv, edge, halfCell;
           float faceSign, extAxis;
-          if (d.x <= d.y && d.x <= d.z) {
+          if (obbDist.x <= obbDist.y && obbDist.x <= obbDist.z) {
             faceSign = bestLp.x >= 0.0 ? 1.0 : -1.0;
             nAxis = bestU * faceSign; extAxis = bestExt.x;
             tU = bestV; tV = bestW; uv = vec2(bestLp.y, bestLp.z);
             edge = vec2(bestExt.y, bestExt.z); halfCell = max(vec2(bestCell.y, bestCell.z), vec2(1e-5));
-          } else if (d.y <= d.z) {
+          } else if (obbDist.y <= obbDist.z) {
             faceSign = bestLp.y >= 0.0 ? 1.0 : -1.0;
             nAxis = bestV * faceSign; extAxis = bestExt.y;
             tU = bestW; tV = bestU; uv = vec2(bestLp.z, bestLp.x);
@@ -694,7 +694,7 @@
             gl_Position = vec4(0.0, 0.0, 2.0, 1.0);
             return;
           }
-          vec2 corner = clamp(uv + vPosition.xy * (halfCell * 1.004), -edge, edge);
+          vec2 corner = clamp(uv + vPosition.xy * (halfCell * 1.02), -edge, edge);
           vec3 boxLocalPos = bestCenter + nAxis * extAxis + tU * corner.x + tV * corner.y;
           vBoxTileUv = (corner - uv) / halfCell;
           vBoxTile = 1.0;
@@ -708,6 +708,9 @@
       }
     }
     ${vHook}`);
+    mat.vertexShader = patchedVert.includes('#include <common>')
+      ? patchedVert.replace('#include <common>', `#include <common>\n${vDecls}`)
+      : (vDecls + patchedVert);
 
     const fDecls = [
       'uniform mat4 projectionMatrix;',
@@ -731,44 +734,44 @@
       }\n`,
     ].join('\n');
 
-    mat.fragmentShader = fDecls + mat.fragmentShader.replace(fHook, `float outFragDepth = gl_FragCoord.z;
+    const patchedFrag = mat.fragmentShader.replace(fHook, `float outFragDepth = gl_FragCoord.z;
     ${fHook}
     if (vBoxTile > 0.5) {
       if (max(abs(vBoxTileUv.x), abs(vBoxTileUv.y)) > 1.003) discard;
       color = shadeAnalyticSurface(vColor.rgb, vBoxWorldNorm, vBoxWorldPos);
       opacity = 1.0;
-      outFragDepth = clamp(gl_FragCoord.z + 0.000025, 0.0, 0.999999);
+      outFragDepth = gl_FragCoord.z;
     } else if (vCylRayOrig.w > 0.5) {
-      vec3 o = vCylRayOrig.xyz;
-      vec3 d = vCylRayDir;
+      vec3 cOrig = vCylRayOrig.xyz;
+      vec3 cDir = vCylRayDir;
       float tBest = 1.0e20;
       vec3 qNorm = vec3(0.0, 1.0, 0.0);
-      float a = dot(d.xz, d.xz);
-      float b = dot(o.xz, d.xz);
-      float c = dot(o.xz, o.xz) - 1.0;
-      if (a > 1.0e-8) {
-        float disc = b * b - a * c;
+      float ca = dot(cDir.xz, cDir.xz);
+      float cb = dot(cOrig.xz, cDir.xz);
+      float cc = dot(cOrig.xz, cOrig.xz) - 1.0;
+      if (ca > 1.0e-8) {
+        float disc = cb * cb - ca * cc;
         if (disc >= 0.0) {
           float sq = sqrt(disc);
-          float t0 = (-b - sq) / a;
-          float t1 = (-b + sq) / a;
-          if (t0 > 0.001 && abs(o.y + t0 * d.y) <= 1.0) {
+          float t0 = (-cb - sq) / ca;
+          float t1 = (-cb + sq) / ca;
+          if (t0 > 0.001 && abs(cOrig.y + t0 * cDir.y) <= 1.0) {
             tBest = t0;
-            vec2 hx = o.xz + t0 * d.xz;
+            vec2 hx = cOrig.xz + t0 * cDir.xz;
             qNorm = vec3(hx.x, 0.0, hx.y);
-          } else if (t1 > 0.001 && abs(o.y + t1 * d.y) <= 1.0) {
+          } else if (t1 > 0.001 && abs(cOrig.y + t1 * cDir.y) <= 1.0) {
             tBest = t1;
-            vec2 hx = o.xz + t1 * d.xz;
+            vec2 hx = cOrig.xz + t1 * cDir.xz;
             qNorm = vec3(hx.x, 0.0, hx.y);
           }
         }
       }
-      if (abs(d.y) > 1.0e-6) {
+      if (abs(cDir.y) > 1.0e-6) {
         for (int cap = 0; cap < 2; cap++) {
           float sy = cap == 0 ? 1.0 : -1.0;
-          float tc = (sy - o.y) / d.y;
+          float tc = (sy - cOrig.y) / cDir.y;
           if (tc > 0.001 && tc < tBest) {
-            vec2 pxz = o.xz + tc * d.xz;
+            vec2 pxz = cOrig.xz + tc * cDir.xz;
             if (dot(pxz, pxz) <= 1.0) {
               tBest = tc;
               qNorm = vec3(0.0, sy, 0.0);
@@ -781,8 +784,8 @@
       float clipW = projectionMatrix[2][3] * (-tBest) + projectionMatrix[3][3];
       float ndcZ = clipZ / max(clipW, 1.0e-5);
       if (ndcZ < -1.0 || ndcZ > 1.0) discard;
-      outFragDepth = clamp(0.5 * ndcZ + 0.5 + 0.000025, 0.0, 0.999999);
-      if (dot(d, qNorm) > 0.0) qNorm = -qNorm;
+      outFragDepth = clamp(0.5 * ndcZ + 0.5, 0.0, 0.999999);
+      if (dot(cDir, qNorm) > 0.0) qNorm = -qNorm;
       vec3 nWorld = normalize(vCylNorm0 * qNorm.x + vCylNorm1 * qNorm.y + vCylNorm2 * qNorm.z);
       vec3 worldPos = cameraPosition + tBest * vCylWorldRay;
       color = shadeAnalyticSurface(vColor.rgb, nWorld, worldPos);
@@ -794,6 +797,9 @@
       gl_FragDepthEXT = outFragDepth;
     #endif
   }`);
+    mat.fragmentShader = patchedFrag.includes('#include <common>')
+      ? patchedFrag.replace('#include <common>', `#include <common>\n${fDecls}`)
+      : (fDecls + patchedFrag);
 
     mat.depthTest = true;
     mat.depthWrite = true;

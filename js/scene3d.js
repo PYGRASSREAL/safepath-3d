@@ -81,6 +81,16 @@
   const SKY_ORDER = ['daylight', 'sunset', 'studio', 'night'];
   let currentSkyKey = 'daylight';
 
+  // --- Scene State ---
+  let placedEntities = [];
+  let activeSplatViewer = null;
+  let splatMountSeq = 0;
+  let physicsMode = 'solid'; // 'solid' | 'xray' | 'print3d'
+  let appMode = 'design'; // 'design' | 'play'
+  let selectedEntity = null;
+  let currentAudit = { safetyScore: 100, status: 'ADA SAFE', barrierCount: 0, barriers: [], advisories: [] };
+  let strobeLights = [];
+
   const skyDomeMat = new THREE.ShaderMaterial({
     uniforms: {
       uZenith: { value: new THREE.Color(0x1e60a8) },
@@ -478,16 +488,6 @@
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
-  // --- Scene State ---
-  let placedEntities = [];
-  let activeSplatViewer = null;
-  let splatMountSeq = 0;
-  let physicsMode = 'solid'; // 'solid' | 'xray' | 'print3d'
-  let appMode = 'design'; // 'design' | 'play'
-  let selectedEntity = null;
-  let currentAudit = { safetyScore: 100, status: 'ADA SAFE', barrierCount: 0, barriers: [], advisories: [] };
-  let strobeLights = [];
-
   // Splat sorting tracker (from SplatPipe splat-viewer.js)
   const lastSortCamPos = new THREE.Vector3(Infinity, Infinity, Infinity);
   const lastSortCamDir = new THREE.Vector3(0, 0, -1);
@@ -584,24 +584,28 @@
       nextViewer.splatMesh.renderOrder = 20;
       nextViewer.splatMesh.devicePixelRatio = dpr;
       if (nextViewer.splatMesh.material) {
-        const hasAnalytic = valid.some((e) => Boolean(e.analyticSurfaces));
-        global.Py3sSpz.applyCrispSplatShader(nextViewer.splatMesh.material, {
-          solidSurface: true,
-          alphaDiscard: 0.15,
-          depthWrite: hasAnalytic,
-        });
-        if (hasAnalytic && typeof global.Py3sSpz.installAnalyticSplatSurfaces === 'function') {
-          const p = SKY_PRESETS[currentSkyKey] || SKY_PRESETS.daylight;
-          const tintMap = {
-            daylight: [1.0, 0.99, 0.96],
-            sunset: [1.05, 0.88, 0.78],
-            studio: [1.02, 1.02, 1.03],
-            night: [0.76, 0.82, 0.94],
-          };
-          global.Py3sSpz.installAnalyticSplatSurfaces(THREE, nextViewer, valid, {
-            sunDir: p.sunDir,
-            lightTint: tintMap[currentSkyKey] || tintMap.daylight,
+        try {
+          const hasAnalytic = valid.some((e) => Boolean(e.analyticSurfaces));
+          global.Py3sSpz.applyCrispSplatShader(nextViewer.splatMesh.material, {
+            solidSurface: true,
+            alphaDiscard: 0.15,
+            depthWrite: hasAnalytic,
           });
+          if (hasAnalytic && typeof global.Py3sSpz.installAnalyticSplatSurfaces === 'function') {
+            const p = SKY_PRESETS[currentSkyKey] || SKY_PRESETS.daylight;
+            const tintMap = {
+              daylight: [1.0, 0.99, 0.96],
+              sunset: [1.05, 0.88, 0.78],
+              studio: [1.02, 1.02, 1.03],
+              night: [0.76, 0.82, 0.94],
+            };
+            global.Py3sSpz.installAnalyticSplatSurfaces(THREE, nextViewer, valid, {
+              sunDir: p.sunDir,
+              lightTint: tintMap[currentSkyKey] || tintMap.daylight,
+            });
+          }
+        } catch (shaderErr) {
+          console.warn('Analytic splat shader patch warning:', shaderErr);
         }
       }
     }
