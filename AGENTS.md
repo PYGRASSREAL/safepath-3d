@@ -3,7 +3,7 @@
 Static zero-build ES5/ES6 browser app for the **Open Agentic Web Challenge** (GitHub Pages compatible, zero COOP/COEP headers required).
 
 ## Directory & Module Map
-- `index.html` — Entry HTML, `<link rel="agent-manifest">`, `<link rel="help" href="./llms.txt">`, JSON-LD, top nav, resizable chat panel, modals, and ordered `<script>` tags (`?v=2.6.0`).
+- `index.html` — Entry HTML, `<link rel="agent-manifest">`, `<link rel="help" href="./llms.txt">`, JSON-LD, top nav, resizable chat panel, modals, and ordered `<script>` tags (`?v=2.6.1`).
 - `llms.txt` — Concise AI/crawler discovery summary of agents, WebMCP tools, and `.py3s` v2.0 format.
 - `.well-known/agent-manifest.json`, `agent-manifest.json` — Open Agentic Web discovery manifests.
 - `agents/` — `safepath.hocon`, `safepath.network.json` (3 agents, 7 WebMCP tools), `links.json`, `catalog_20.json` (20 assets).
@@ -20,7 +20,7 @@ Static zero-build ES5/ES6 browser app for the **Open Agentic Web Challenge** (Gi
   - `sky-room.js` (`window.SafePathSkyRoom`) — 4-preset procedural sky dome, 12m×10m oak floor/walls, pulsing ADA barrier markers.
   - `splat-stage.js` (`window.SafePathSplatStage`) — `DropInViewer` lifecycle (`renderOrder=0` group / `20` splatMesh, `halfPrecisionCovariancesOnGPU: false`), front sorting, Three.js r128-safe `syncEntitySplatTransform`.
   - `gumball-gizmo.js` (`window.SafePathGumball`) — Self-contained 2-mode 3D Gumball gizmo (`move` X/Z/XZ + `rotate` Y-axis ring only — no Scale), rendered in a second-pass `overlayScene` after `clearDepth()` so handles never clip inside Analytic 3DGS.
-  - `drag-controller.js` (`window.SafePathDragController`) — Live 60 FPS catalog 3DGS drag-and-drop, Gumball-first capture-phase picking & floor repositioning, empty-floor click deselect, external `.py3s` file drop, `G`/`M`/`R`/`Del`/`Esc` shortcuts.
+  - `drag-controller.js` (`window.SafePathDragController`) — Live 60 FPS catalog 3DGS drag-and-drop, click-to-select on placed 3DGS bodies (moving/rotating strictly via Gumball/Rotate handles), empty-floor click deselect, external `.py3s` file drop, `G`/`M`/`R`/`Del`/`Esc` shortcuts.
   - `character.js` (`window.SafePathCharacter`) — Playable 0.76m ADA wheelchair with 1:1 `.py3s` GLB collision & ramp climbing.
 - `js/audit/`
   - `ada-auditor.js` (`window.SafePathAdaAuditor`) — ADA clearance checks (`< 0.90m`), presets, `solveSafeLayout`, and `fixCurrentRoomLayout`.

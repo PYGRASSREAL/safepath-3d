@@ -41,7 +41,7 @@
     const raycaster = new THREE.Raycaster();
     const pointer = new THREE.Vector2();
     let catalogDrag = null;
-    let floorDrag = null;
+    let pickCandidate = null;
     let emptyClick = null;
     let dragSeq = 0;
 
@@ -119,7 +119,7 @@
         entity.group.position.x,
         entity.group.position.z,
         (entity.group.rotation.y || 0) + deltaRad,
-        Boolean(catalogDrag || floorDrag)
+        Boolean(catalogDrag)
       );
       splatStage.triggerFrontSortNow();
     }
@@ -245,7 +245,7 @@
       return Promise.resolve({ committed: true, entity: drag.entity, audit: getCurrentAudit() });
     }
 
-    // Capture-phase picking: Gumball handles always take priority over floor drag & OrbitControls
+    // Capture-phase picking: Gumball/Rotate handles exclusively move/rotate; 3DGS bodies are click-to-select only
     renderer.domElement.addEventListener('pointerdown', (ev) => {
       if (ev.button !== 0 || catalogDrag || getAppMode() !== 'design') return;
       if (gumball && gumball.tryBeginDrag(ev)) {
@@ -259,54 +259,27 @@
       const hits = raycaster.intersectObjects(placedObjectsGroup.children, true);
       if (hits.length === 0) {
         emptyClick = { x: ev.clientX, y: ev.clientY };
+        pickCandidate = null;
         return;
       }
       let cur = hits[0].object;
       while (cur && !cur.userData.entity) cur = cur.parent;
       const entity = cur?.userData?.entity;
-      if (!entity) return;
-
-      const hitFloor = screenToFloor(ev.clientX, ev.clientY);
-      floorDrag = {
-        entity,
-        startX: ev.clientX,
-        startY: ev.clientY,
-        moved: false,
-        offsetX: entity.group.position.x - hitFloor.x,
-        offsetZ: entity.group.position.z - hitFloor.z,
-      };
-      controls.enabled = false;
+      if (!entity) {
+        pickCandidate = null;
+        return;
+      }
+      pickCandidate = { entity, startX: ev.clientX, startY: ev.clientY };
+      emptyClick = null;
     }, true);
 
     window.addEventListener('pointermove', (ev) => {
-      if (!floorDrag) {
-        if (!catalogDrag && gumball && !gumball.isDragging()) {
-          gumball.updateHover(ev);
-        }
-        return;
-      }
-      const dist = Math.hypot(ev.clientX - floorDrag.startX, ev.clientY - floorDrag.startY);
-      if (!floorDrag.moved && dist >= 5) {
-        floorDrag.moved = true;
-        const prev = getSelectedEntity();
-        setSelectedEntity(floorDrag.entity);
-        if (prev && prev !== floorDrag.entity) applyEntityVisualMode(prev);
-        applyEntityVisualMode(floorDrag.entity);
-        if (document.body?.classList?.add) document.body.classList.add('is-placing-3dgs');
-      }
-      if (floorDrag.moved) {
-        const hitFloor = screenToFloor(ev.clientX, ev.clientY);
-        updateEntityPoseLive(
-          floorDrag.entity,
-          hitFloor.x + floorDrag.offsetX,
-          hitFloor.z + floorDrag.offsetZ,
-          floorDrag.entity.group.rotation.y,
-          true
-        );
+      if (!catalogDrag && gumball && !gumball.isDragging()) {
+        gumball.updateHover(ev);
       }
     });
 
-    const endFloorDrag = (ev) => {
+    const onPointerEnd = (ev) => {
       if (emptyClick) {
         const moved = Math.hypot((ev?.clientX ?? emptyClick.x) - emptyClick.x, (ev?.clientY ?? emptyClick.y) - emptyClick.y);
         emptyClick = null;
@@ -314,21 +287,20 @@
           onDeselect();
         }
       }
-      if (!floorDrag) return;
-      const d = floorDrag;
-      floorDrag = null;
-      controls.enabled = true;
-      dragTargetRing.visible = false;
-      if (document.body?.classList?.remove) document.body.classList.remove('is-placing-3dgs');
-      const prev = getSelectedEntity();
-      setSelectedEntity(d.entity);
-      if (prev && prev !== d.entity) applyEntityVisualMode(prev);
-      applyEntityVisualMode(d.entity);
-      updateInspectorPanel(d.entity);
-      if (d.moved) splatStage.triggerFrontSortNow();
+      if (!pickCandidate) return;
+      const p = pickCandidate;
+      pickCandidate = null;
+      const dist = Math.hypot((ev?.clientX ?? p.startX) - p.startX, (ev?.clientY ?? p.startY) - p.startY);
+      if (ev?.type === 'pointerup' && dist < 5) {
+        const prev = getSelectedEntity();
+        setSelectedEntity(p.entity);
+        if (prev && prev !== p.entity) applyEntityVisualMode(prev);
+        applyEntityVisualMode(p.entity);
+        updateInspectorPanel(p.entity);
+      }
     };
-    window.addEventListener('pointerup', endFloorDrag);
-    window.addEventListener('pointercancel', endFloorDrag);
+    window.addEventListener('pointerup', onPointerEnd);
+    window.addEventListener('pointercancel', onPointerEnd);
 
     window.addEventListener('keydown', (ev) => {
       const tag = (document.activeElement?.tagName || '').toUpperCase();

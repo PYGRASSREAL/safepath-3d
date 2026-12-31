@@ -8,7 +8,7 @@
   const HANDLE_COLORS = {
     x: { base: 0xef4444, hover: 0xfca5a5, active: 0xfde047 },
     z: { base: 0x3b82f6, hover: 0x93c5fd, active: 0xfde047 },
-    xz: { base: 0x22d3ee, hover: 0x67e8f9, active: 0xfde047, baseOp: 0.40, hoverOp: 0.72, activeOp: 0.80 },
+    xz: { base: 0x22d3ee, hover: 0x67e8f9, active: 0xfde047, centerBase: 0xf8fafc, baseOp: 0.40, hoverOp: 0.72, activeOp: 0.80 },
     rotY: { base: 0x10b981, hover: 0x5eead4, active: 0xfacc15, knobBase: 0x2dd4bf },
   };
 
@@ -82,8 +82,8 @@
     const xCone = registerVisual('x', new THREE.Mesh(new THREE.ConeGeometry(0.088, 0.26, 16), xMat));
     xCone.position.set(1.06, 0, 0);
     xCone.rotation.z = -Math.PI / 2;
-    const xHit = tagHit(new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, 1.28, 8), hitMat), 'x', moveHitTargets);
-    xHit.position.set(0.62, 0, 0);
+    const xHit = tagHit(new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 1.04, 10), hitMat), 'x', moveHitTargets);
+    xHit.position.set(0.74, 0, 0);
     xHit.rotation.z = -Math.PI / 2;
     moveGroup.add(xShaft, xCone, xHit);
 
@@ -94,8 +94,8 @@
     const zCone = registerVisual('z', new THREE.Mesh(new THREE.ConeGeometry(0.088, 0.26, 16), zMat));
     zCone.position.set(0, 0, 1.06);
     zCone.rotation.x = Math.PI / 2;
-    const zHit = tagHit(new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, 1.28, 8), hitMat), 'z', moveHitTargets);
-    zHit.position.set(0, 0, 0.62);
+    const zHit = tagHit(new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 1.04, 10), hitMat), 'z', moveHitTargets);
+    zHit.position.set(0, 0, 0.74);
     zHit.rotation.x = Math.PI / 2;
     moveGroup.add(zShaft, zCone, zHit);
 
@@ -113,12 +113,12 @@
       new THREE.LineBasicMaterial({ color: 0x67e8f9, transparent: true, opacity: 0.95, depthTest: false, depthWrite: false })
     );
     xzOutline.renderOrder = 9992;
-    const centerPivot = new THREE.Mesh(new THREE.SphereGeometry(0.095, 14, 14), makeMat(0xf8fafc, 0.98));
+    const centerPivot = registerVisual('xz', new THREE.Mesh(new THREE.SphereGeometry(0.095, 14, 14), makeMat(HANDLE_COLORS.xz.centerBase, 0.98)), 'center');
     centerPivot.renderOrder = 9993;
-    const xzPadHit = tagHit(new THREE.Mesh(new THREE.PlaneGeometry(0.44, 0.44), hitMat), 'xz', moveHitTargets);
+    const xzPadHit = tagHit(new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.42), hitMat), 'xz', moveHitTargets);
     xzPadHit.position.set(0.38, 0, 0.38);
     xzPadHit.rotation.x = -Math.PI / 2;
-    const centerHit = tagHit(new THREE.Mesh(new THREE.SphereGeometry(0.17, 10, 10), hitMat), 'xz', moveHitTargets);
+    const centerHit = tagHit(new THREE.Mesh(new THREE.SphereGeometry(0.17, 12, 12), hitMat), 'xz', moveHitTargets);
     moveGroup.add(xzPad, xzOutline, centerPivot, xzPadHit, centerHit);
 
     // --- Rotate Group (Smooth 360° Y-Axis Ring ONLY) ---
@@ -202,6 +202,8 @@
           if (kind === 'pad') {
             mesh.material.color.setHex(isActive ? cfg.active : (isHover ? cfg.hover : cfg.base));
             mesh.material.opacity = isActive ? cfg.activeOp : (isHover ? cfg.hoverOp : cfg.baseOp);
+          } else if (kind === 'center') {
+            mesh.material.color.setHex(isActive ? cfg.active : (isHover ? cfg.hover : cfg.centerBase));
           } else if (kind === 'knob') {
             mesh.material.color.setHex(isActive ? cfg.active : (isHover ? cfg.hover : cfg.knobBase));
           } else {
@@ -422,7 +424,7 @@
       }
 
       if (typeof onTransformPose === 'function') {
-        onTransformPose(entity, nextX, nextZ, nextYaw, handle !== 'rotY');
+        onTransformPose(entity, nextX, nextZ, nextYaw, false);
       }
       syncFromEntity();
 
