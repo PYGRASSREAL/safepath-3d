@@ -7,8 +7,8 @@
   <link rel="icon" type="image/png" href="./assets/pygrassreal-logo.png" />
   <link rel="agent-manifest" href="./.well-known/agent-manifest.json" />
   <link rel="help" type="text/plain" href="./llms.txt" title="SafePath 3D LLMs.txt Guide" />
-  <link rel="stylesheet" href="./css/layout.css?v=2.5.3" />
-  <link rel="stylesheet" href="./css/viewport-hud.css?v=2.5.3" />
+  <link rel="stylesheet" href="./css/layout.css?v=2.6.0" />
+  <link rel="stylesheet" href="./css/viewport-hud.css?v=2.6.0" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -84,6 +84,7 @@
       </div>
 
       <div class="collision-telemetry" id="collision-telemetry"></div>
+      <div class="gumball-readout" id="gumball-readout"></div>
 
       <!-- Selected .py3s Inspector Pill -->
       <div class="inspector-pill" id="py3s-inspector-pill">
@@ -92,10 +93,13 @@
           <button type="button" class="btn-secondary" id="btn-insp-close" style="padding:2px 8px;">✕</button>
         </div>
         <div class="insp-meta" id="insp-meta"></div>
+        <div class="gumball-mode-seg" role="group" aria-label="Transform Gizmo Mode">
+          <button type="button" class="gumball-mode-btn active" data-gumball-mode="move" title="เลื่อนตำแหน่ง X/Z ด้วย Gumball (G)">✥ Gumball</button>
+          <button type="button" class="gumball-mode-btn" data-gumball-mode="rotate" title="หมุนวัตถุอิสระ 360° (R · กด Shift ล็อกทีละ 15°)">↻ Rotate</button>
+        </div>
         <div class="insp-actions">
           <button type="button" class="btn-primary" id="btn-insp-download">⬇ .py3s</button>
           <button type="button" class="btn-secondary btn-3mf" id="btn-insp-3mf" style="display:none;">🖨️ .3MF</button>
-          <button type="button" class="btn-secondary" id="btn-insp-rotate" title="Rotate 45° (R)">↻ 45°</button>
           <button type="button" class="btn-secondary btn-danger-sm" id="btn-insp-delete" title="Remove from room (Del)">🗑️</button>
         </div>
       </div>
@@ -134,7 +138,7 @@
             <button type="button" class="cat-tab" data-cat-tab="assistive_3dprint">♿ 3D Print (5)</button>
           </div>
           <div class="catalog-bar-right">
-            <span class="catalog-drag-tip">✋ ลากวาง 3DGS · <code>R</code> หมุน 45°</span>
+            <span class="catalog-drag-tip">✋ คลิกวัตถุใช้ Gumball (G) / Rotate (R)</span>
             <button type="button" class="cat-tab" id="btn-toggle-dock">🎒 Hide Catalog ▼</button>
           </div>
         </div>
@@ -292,22 +296,23 @@
     </div>
   </div>
 
-  <!-- App Modules (Modular Architecture v2.5.3) -->
-  <script src="./js/py3s/py3s-codec.js?v=2.5.3"></script>
-  <script src="./js/py3s/stress-load.js?v=2.5.3"></script>
-  <script src="./js/viewer/analytic-splat-shader.js?v=2.5.3"></script>
-  <script src="./js/py3s/spz-decoder.js?v=2.5.3"></script>
-  <script src="./js/audit/ada-auditor.js?v=2.5.3"></script>
-  <script src="./js/audit/report-exporter.js?v=2.5.3"></script>
-  <script src="./js/webmcp/py3s-webmcp-tools.js?v=2.5.3"></script>
-  <script src="./js/runtime/consent-gate.js?v=2.5.3"></script>
-  <script src="./js/runtime/byok-settings.js?v=2.5.3"></script>
-  <script src="./js/runtime/agent-runtime.js?v=2.5.3"></script>
-  <script src="./js/viewer/sky-room.js?v=2.5.3"></script>
-  <script src="./js/viewer/splat-stage.js?v=2.5.3"></script>
-  <script src="./js/viewer/drag-controller.js?v=2.5.3"></script>
-  <script src="./js/scene3d.js?v=2.5.3"></script>
-  <script src="./js/viewer/character.js?v=2.5.3"></script>
-  <script src="./js/app.js?v=2.5.3"></script>
+  <!-- App Modules (Modular Architecture v2.6.0) -->
+  <script src="./js/py3s/py3s-codec.js?v=2.6.0"></script>
+  <script src="./js/py3s/stress-load.js?v=2.6.0"></script>
+  <script src="./js/viewer/analytic-splat-shader.js?v=2.6.0"></script>
+  <script src="./js/py3s/spz-decoder.js?v=2.6.0"></script>
+  <script src="./js/audit/ada-auditor.js?v=2.6.0"></script>
+  <script src="./js/audit/report-exporter.js?v=2.6.0"></script>
+  <script src="./js/webmcp/py3s-webmcp-tools.js?v=2.6.0"></script>
+  <script src="./js/runtime/consent-gate.js?v=2.6.0"></script>
+  <script src="./js/runtime/byok-settings.js?v=2.6.0"></script>
+  <script src="./js/runtime/agent-runtime.js?v=2.6.0"></script>
+  <script src="./js/viewer/sky-room.js?v=2.6.0"></script>
+  <script src="./js/viewer/splat-stage.js?v=2.6.0"></script>
+  <script src="./js/viewer/gumball-gizmo.js?v=2.6.0"></script>
+  <script src="./js/viewer/drag-controller.js?v=2.6.0"></script>
+  <script src="./js/scene3d.js?v=2.6.0"></script>
+  <script src="./js/viewer/character.js?v=2.6.0"></script>
+  <script src="./js/app.js?v=2.6.0"></script>
 </body>
 </html>

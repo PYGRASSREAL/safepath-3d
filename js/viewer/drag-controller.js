@@ -23,6 +23,8 @@
       setSelectedEntity,
       getAppMode,
       getCurrentAudit,
+      gumball,
+      onDeselect,
     } = ctx;
 
     const dragTargetRing = new THREE.Mesh(
@@ -40,6 +42,7 @@
     const pointer = new THREE.Vector2();
     let catalogDrag = null;
     let floorDrag = null;
+    let emptyClick = null;
     let dragSeq = 0;
 
     function clampRoomPos(x, z) {
@@ -103,6 +106,7 @@
         : [{ min: baseBounds.min, max: baseBounds.max, walkable: false }];
       entity.worldBoxes = computeWorldBoxes(subBoxes, baseBounds, x, 0, z, yaw);
       splatStage.syncEntitySplatTransform(entity);
+      if (gumball) gumball.syncFromEntity();
       runLiveAudit();
       if (showRing) updateDragRingAt(x, z, entity);
       if (entity === getSelectedEntity()) updateInspectorPanel(entity);
@@ -135,6 +139,7 @@
         resolveEnd: null,
       };
       catalogDrag = drag;
+      if (gumball) gumball.setHidden(true);
       controls.enabled = false;
       updateDragRingAt(hit.x, hit.z, null);
 
@@ -151,6 +156,7 @@
             catalogDrag = null;
             controls.enabled = true;
             dragTargetRing.visible = false;
+            if (gumball) gumball.setHidden(false);
           }
           if (drag.resolveEnd) drag.resolveEnd({ committed: false });
           return;
@@ -159,6 +165,7 @@
         drag.entity = entity;
         if (catalogDrag !== drag || (drag.ended && !drag.commitOnEnd)) {
           await removeEntity(entity);
+          if (gumball) gumball.setHidden(false);
           if (drag.resolveEnd) drag.resolveEnd({ committed: false });
           return;
         }
@@ -166,6 +173,7 @@
         await splatStage.rebuildDropInViewer(getPlacedEntities());
         if (catalogDrag !== drag || (drag.ended && !drag.commitOnEnd)) {
           await removeEntity(entity);
+          if (gumball) gumball.setHidden(false);
           if (drag.resolveEnd) drag.resolveEnd({ committed: false });
           return;
         }
@@ -181,6 +189,10 @@
           catalogDrag = null;
           controls.enabled = true;
           dragTargetRing.visible = false;
+          if (gumball) {
+            gumball.setHidden(false);
+            gumball.attach(entity);
+          }
           updateInspectorPanel(entity);
           splatStage.triggerFrontSortNow();
           if (drag.resolveEnd) drag.resolveEnd({ committed: true, entity, audit: getCurrentAudit() });
@@ -211,29 +223,44 @@
       if (!drag.entity) {
         if (!commit) {
           catalogDrag = null;
+          if (gumball) gumball.setHidden(false);
           return Promise.resolve({ committed: false });
         }
         return new Promise((resolve) => { drag.resolveEnd = resolve; });
       }
 
       catalogDrag = null;
-      if (!commit) return removeEntity(drag.entity).then(() => ({ committed: false }));
+      if (!commit) {
+        if (gumball) gumball.setHidden(false);
+        return removeEntity(drag.entity).then(() => ({ committed: false }));
+      }
       const finalHit = screenToFloor(drag.latestX, drag.latestY);
       updateEntityPoseLive(drag.entity, finalHit.x, finalHit.z, drag.yaw, false);
+      if (gumball) {
+        gumball.setHidden(false);
+        gumball.attach(drag.entity);
+      }
       updateInspectorPanel(drag.entity);
       splatStage.triggerFrontSortNow();
       return Promise.resolve({ committed: true, entity: drag.entity, audit: getCurrentAudit() });
     }
 
-    // Capture-phase picking + direct 60 FPS floor dragging of placed 3DGS objects
+    // Capture-phase picking: Gumball handles always take priority over floor drag & OrbitControls
     renderer.domElement.addEventListener('pointerdown', (ev) => {
       if (ev.button !== 0 || catalogDrag || getAppMode() !== 'design') return;
+      if (gumball && gumball.tryBeginDrag(ev)) {
+        ev.stopPropagation();
+        return;
+      }
       const rect = renderer.domElement.getBoundingClientRect();
       pointer.x = ((ev.clientX - rect.left) / rect.width) * 2 - 1;
       pointer.y = -((ev.clientY - rect.top) / rect.height) * 2 + 1;
       raycaster.setFromCamera(pointer, camera);
       const hits = raycaster.intersectObjects(placedObjectsGroup.children, true);
-      if (hits.length === 0) return;
+      if (hits.length === 0) {
+        emptyClick = { x: ev.clientX, y: ev.clientY };
+        return;
+      }
       let cur = hits[0].object;
       while (cur && !cur.userData.entity) cur = cur.parent;
       const entity = cur?.userData?.entity;
@@ -252,7 +279,12 @@
     }, true);
 
     window.addEventListener('pointermove', (ev) => {
-      if (!floorDrag) return;
+      if (!floorDrag) {
+        if (!catalogDrag && gumball && !gumball.isDragging()) {
+          gumball.updateHover(ev);
+        }
+        return;
+      }
       const dist = Math.hypot(ev.clientX - floorDrag.startX, ev.clientY - floorDrag.startY);
       if (!floorDrag.moved && dist >= 5) {
         floorDrag.moved = true;
@@ -274,7 +306,14 @@
       }
     });
 
-    const endFloorDrag = () => {
+    const endFloorDrag = (ev) => {
+      if (emptyClick) {
+        const moved = Math.hypot((ev?.clientX ?? emptyClick.x) - emptyClick.x, (ev?.clientY ?? emptyClick.y) - emptyClick.y);
+        emptyClick = null;
+        if (moved < 4 && getSelectedEntity() && ev?.type === 'pointerup' && typeof onDeselect === 'function') {
+          onDeselect();
+        }
+      }
       if (!floorDrag) return;
       const d = floorDrag;
       floorDrag = null;
@@ -295,15 +334,21 @@
       const tag = (document.activeElement?.tagName || '').toUpperCase();
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
       const sel = getSelectedEntity();
-      if (ev.key === 'r' || ev.key === 'R') {
+      if ((ev.key === 'g' || ev.key === 'G' || ev.key === 'm' || ev.key === 'M') && !catalogDrag && sel && getAppMode() === 'design') {
+        if (gumball) gumball.setMode('move');
+      } else if (ev.key === 'r' || ev.key === 'R') {
         if (catalogDrag) {
           catalogDrag.yaw += Math.PI / 4;
           if (catalogDrag.entity) rotateEntityLive(catalogDrag.entity, Math.PI / 4);
-        } else if (sel) {
-          rotateEntityLive(sel, Math.PI / 4);
+        } else if (sel && getAppMode() === 'design' && gumball) {
+          gumball.setMode('rotate');
         }
-      } else if (ev.key === 'Escape' && catalogDrag) {
-        endCatalogLiveDrag(false);
+      } else if (ev.key === 'Escape') {
+        if (catalogDrag) {
+          endCatalogLiveDrag(false);
+        } else if (sel && typeof onDeselect === 'function') {
+          onDeselect();
+        }
       } else if ((ev.key === 'Delete' || ev.key === 'Backspace') && sel && getAppMode() === 'design') {
         removeEntity(sel);
       }

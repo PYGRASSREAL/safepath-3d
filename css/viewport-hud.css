@@ -170,6 +170,69 @@
   gap: 6px;
 }
 
+/* 2-Mode Gumball Segmented Control & Live Readout */
+.gumball-mode-seg {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 3px;
+  margin-bottom: 8px;
+  border-radius: 9px;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+}
+
+.gumball-mode-btn {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  border-radius: 6px;
+  padding: 5px 8px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.14s ease;
+  white-space: nowrap;
+}
+
+.gumball-mode-btn:hover {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.gumball-mode-btn.active {
+  color: #ecfeff;
+  background: linear-gradient(135deg, rgba(20, 184, 166, 0.35), rgba(34, 211, 238, 0.28));
+  border-color: rgba(45, 212, 191, 0.65);
+  box-shadow: 0 0 10px rgba(34, 211, 238, 0.22);
+}
+
+.gumball-readout {
+  position: absolute;
+  top: 52px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-6px);
+  z-index: 26;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #fef9c3;
+  background: rgba(9, 15, 26, 0.90);
+  border: 1px solid rgba(250, 204, 21, 0.65);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.42);
+  backdrop-filter: blur(8px);
+  pointer-events: none;
+  opacity: 0;
+  transition: 0.12s ease;
+  white-space: nowrap;
+}
+
+.gumball-readout.is-visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
 /* WASD Wheelchair HUD (Play Mode) */
 .wasd-hud {
   position: absolute;

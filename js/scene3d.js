@@ -24,6 +24,7 @@
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.toneMapping = THREE.NoToneMapping;
+  renderer.autoClear = false;
   container.appendChild(renderer.domElement);
 
   const controls = new THREE.OrbitControls(camera, renderer.domElement);
@@ -441,13 +442,44 @@
   function setAppMode(mode) {
     appMode = mode;
     controls.enabled = true;
+    if (gumball) {
+      gumball.setHidden(mode !== 'design');
+      if (mode === 'design' && selectedEntity) gumball.attach(selectedEntity);
+    }
     if (global.SafePathCharacter) global.SafePathCharacter.setPlayMode(mode === 'play', camera, controls);
+  }
+
+  function syncGumballModeButtons(mode) {
+    document.querySelectorAll('[data-gumball-mode]').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.gumballMode === mode);
+    });
+  }
+
+  function setGumballMode(mode) {
+    if (mode !== 'move' && mode !== 'rotate') return;
+    if (gumball) gumball.setMode(mode);
+    syncGumballModeButtons(mode);
+  }
+
+  function getGumballMode() {
+    return gumball ? gumball.getMode() : 'move';
+  }
+
+  function closeInspector() {
+    const prev = selectedEntity;
+    selectedEntity = null;
+    if (prev) applyEntityVisualMode(prev);
+    updateInspectorPanel(null);
   }
 
   function updateInspectorPanel(entity) {
     const panel = document.getElementById('py3s-inspector-pill');
     if (!panel) return;
-    if (!entity) { panel.classList.remove('is-open'); return; }
+    if (!entity) {
+      if (gumball) gumball.attach(null);
+      panel.classList.remove('is-open');
+      return;
+    }
     const { info } = entity;
     const { estGrams, estMinutes } = estimatePrintMetrics(info);
     const loadInfo = global.SafePathStress ? global.SafePathStress.computeWheelchairLoadSafety(entity.structProfile, 120) : null;
@@ -463,12 +495,30 @@
     dlBtn.onclick = () => { const a = document.createElement('a'); a.href = info.py3sUrl; a.download = `${info.slug}.py3s`; a.click(); };
     const mfBtn = document.getElementById('btn-insp-3mf');
     if (mfBtn) { mfBtn.style.display = info.hasPrint3mf ? 'inline-block' : 'none'; mfBtn.onclick = () => exportEntity3mf(entity); }
-    const rotBtn = document.getElementById('btn-insp-rotate');
-    if (rotBtn) rotBtn.onclick = () => dragCtrl.rotateEntityLive(entity, Math.PI / 4);
     const delBtn = document.getElementById('btn-insp-delete');
     if (delBtn) delBtn.onclick = () => { removeEntity(entity); };
+    syncGumballModeButtons(getGumballMode());
+    if (gumball) {
+      gumball.attach(entity);
+      gumball.setHidden(appMode !== 'design');
+    }
     panel.classList.add('is-open');
   }
+
+  const gumball = global.SafePathGumball
+    ? global.SafePathGumball.createGumball(THREE, {
+        camera,
+        controls,
+        renderer,
+        onTransformPose: (entity, x, z, yaw, showRing) => dragCtrl.updateEntityPoseLive(entity, x, z, yaw, showRing),
+        onDragEnd: () => splatStage.triggerFrontSortNow(),
+        onModeChange: (mode) => syncGumballModeButtons(mode),
+      })
+    : null;
+
+  document.querySelectorAll('[data-gumball-mode]').forEach((btn) => {
+    btn.addEventListener('click', () => setGumballMode(btn.dataset.gumballMode));
+  });
 
   const dragCtrl = global.SafePathDragController.createDragController(THREE, {
     scene, camera, controls, renderer, placedObjectsGroup, computeWorldBoxes, splatStage,
@@ -478,6 +528,8 @@
     setSelectedEntity: (e) => { selectedEntity = e; },
     getAppMode: () => appMode,
     getCurrentAudit: () => currentAudit,
+    gumball,
+    onDeselect: closeInspector,
   });
 
   function exportAuditReport() {
@@ -524,7 +576,15 @@
     }
     controls.update();
     splatStage.triggerFrontSortIfReady(now);
+    if (typeof renderer.clear === 'function') renderer.clear();
     renderer.render(scene, camera);
+    if (gumball) {
+      gumball.updateScale(camera);
+      if (gumball.isVisible()) {
+        if (typeof renderer.clearDepth === 'function') renderer.clearDepth();
+        renderer.render(gumball.overlayScene, camera);
+      }
+    }
   }
   requestAnimationFrame(animate);
 
@@ -536,6 +596,8 @@
     endCatalogLiveDrag: dragCtrl.endCatalogLiveDrag,
     rotateSelectedEntity: (deltaRad = Math.PI / 4) => dragCtrl.rotateEntityLive(selectedEntity, deltaRad),
     deleteSelectedEntity: () => removeEntity(selectedEntity),
+    setGumballMode,
+    getGumballMode,
     clearScene, setPhysicsMode, setAppMode,
     applySkyPreset: skyRoom.applySkyPreset,
     cycleSkyPreset: skyRoom.cycleSkyPreset,
@@ -546,11 +608,6 @@
     getAppMode: () => appMode,
     getPlacedEntities: () => placedEntities,
     highlightCollision,
-    closeInspector: () => {
-      const prev = selectedEntity;
-      selectedEntity = null;
-      if (prev) applyEntityVisualMode(prev);
-      updateInspectorPanel(null);
-    },
+    closeInspector,
   };
 })(window);
